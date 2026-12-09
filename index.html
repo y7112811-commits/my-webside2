@@ -18,7 +18,31 @@
     <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1mtjKVvd3VSee9FbZF5llL53azLBa4oh3">
 
     <!-- SEO & Verification Tags -->
-    <meta name="description" content="y@$h is a modern secure private chat platform Discover ChatingFly, a free online chatting platform. Connect with friends using usernames, send friend requests, and enjoy simple online conversations. Try temporary username access.">
+    <meta name="description" content="y@$h is a modern secure private chat platform Discover ChatingFly, a free online chatting platform.  ChatingFly 💬
+Chat Without Phone Number.
+ChatingFly is a username-based online chatting platform designed to make communication simple, private and easy.
+🚀 About ChatingFly
+ChatingFly allows users to connect with other people using usernames instead of phone numbers, email addresses or traditional account details.
+Key Features
+Username Registration – Create an account using a unique username.
+No Phone Number – Chat without sharing your mobile number.
+Private Messaging – Send text messages directly.
+Photo Sharing – Share photos with other users.
+Video Calling – Connect face-to-face.
+File Sharing – Send files to other users.
+Simple Interface – Clean and easy-to-use design.
+User Discovery – Find and connect with people using their usernames.
+🎯 Our Mission
+To make online communication accessible, simple and independent of phone numbers.
+Brand Identity
+Name: ChatingFly
+Founder: Yashraj
+Tagline: Chat Without Phone Number.
+Website: ChatingFly⁠�
+Brand: y@$h
+Our Vision
+To build a simple global communication platform where anyone can connect with anyone using just a username.
+ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with friends using usernames, send friend requests, and enjoy simple online conversations. Try temporary username access.">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="mV_h-5qmy0iRmEXqIIbiWXjZdqP9OBab4vvnjRcYXCM" />
 
@@ -176,55 +200,6 @@
             min-height: 16px;
         }
 
-        /* Join Request Banner */
-        .join-request-box {
-            display: none;
-            background: rgba(124, 58, 237, 0.16);
-            border: 1px solid rgba(255, 64, 129, 0.45);
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 12px;
-            animation: slideIn 0.25s ease;
-        }
-
-        .join-req-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .join-req-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13.5px;
-        }
-
-        .join-req-actions { display: flex; gap: 8px; }
-
-        .btn-req-accept {
-            background: #10B981;
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 6px 12px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-req-decline {
-            background: rgba(239, 68, 68, 0.2);
-            color: #FCA5A5;
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 10px;
-            padding: 6px 10px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
         /* Separate User Threads Bar */
         .threads-bar {
             display: flex;
@@ -270,22 +245,22 @@
             border-radius: 10px;
         }
 
-        /* P2P Request Input Row */
-        .p2p-request-row {
+        /* Direct Username Input Row */
+        .direct-user-row {
             display: flex;
             align-items: center;
             gap: 8px;
             margin-bottom: 10px;
         }
 
-        .p2p-request-row input {
+        .direct-user-row input {
             margin: 0 !important;
             padding: 9px 13px !important;
             font-size: 13px !important;
             border-radius: 13px !important;
         }
 
-        .p2p-req-btn {
+        .direct-connect-btn {
             display: flex;
             align-items: center;
             gap: 6px;
@@ -293,15 +268,15 @@
             border: 1px solid rgba(6, 182, 212, 0.45);
             color: var(--accent);
             border-radius: 13px;
-            padding: 8px 12px;
-            font-size: 12px;
+            padding: 8px 13px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             transition: background 0.2s, transform 0.15s;
         }
-        .p2p-req-btn:hover { background: rgba(6, 182, 212, 0.26); transform: scale(1.02); }
-        .p2p-req-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .direct-connect-btn:hover { background: rgba(6, 182, 212, 0.26); transform: scale(1.02); }
+        .direct-connect-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
 
         /* Chat Header */
         .chat-header {
@@ -569,52 +544,35 @@
                 <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarSelect(this)">
             </div>
 
-            <input type="text" id="my-id" placeholder="Create your ID (e.g. yash123)" onkeypress="if(event.key==='Enter') startNode()">
+            <input type="text" id="my-id" placeholder="Create your username (e.g. yash123)" onkeypress="if(event.key==='Enter') startNode()">
             <button class="primary-btn" onclick="startNode()">Go Online</button>
             <div class="status-subtext" id="setup-status"></div>
         </div>
 
-        <!-- Step 2: Initial P2P Join Request -->
+        <!-- Step 2: Direct Username Connect -->
         <div id="connect-section" style="display:none;">
             <div class="status-subtext" id="my-online-badge" style="margin-bottom:10px; color:#10B981; font-weight:600;"></div>
-            <input type="text" id="friend-id" placeholder="Enter User ID to send P2P join request" onkeypress="if(event.key==='Enter') requestJoinPeer()">
-            <button class="primary-btn" onclick="requestJoinPeer()">Send P2P Join Request</button>
-            <div class="status-subtext" id="connect-status">Direct P2P only · Waiting for join request or incoming request...</div>
+            <input type="text" id="friend-id" placeholder="Enter username to chat directly" onkeypress="if(event.key==='Enter') connectDirectInitial()">
+            <button class="primary-btn" onclick="connectDirectInitial()">Connect Direct</button>
+            <div class="status-subtext" id="connect-status">Enter a username to connect directly via P2P</div>
         </div>
 
         <!-- Step 3: Separate 1-on-1 P2P User Chats -->
         <div id="chat-section" style="display:none;">
-            <!-- Incoming P2P Join Request Box -->
-            <div class="join-request-box" id="join-request-box">
-                <div class="join-req-top">
-                    <div class="join-req-info">
-                        <div class="avatar" id="req-avatar" style="width:36px;height:36px;font-size:14px;">?</div>
-                        <div>
-                            <div style="font-weight:700;" id="req-peer-name">User</div>
-                            <div style="font-size:11.5px; color:#CBD5E1;">Direct P2P request to join you</div>
-                        </div>
-                    </div>
-                    <div class="join-req-actions">
-                        <button class="btn-req-decline" onclick="respondJoinRequest(false)">Decline</button>
-                        <button class="btn-req-accept" onclick="respondJoinRequest(true)">Accept</button>
-                    </div>
-                </div>
-            </div>
-
             <!-- Separate User Chat Tabs -->
             <div class="threads-bar" id="threads-bar"></div>
 
-            <!-- Direct P2P Request Icon + Input -->
-            <div class="p2p-request-row">
-                <input type="text" id="add-peer-id" placeholder="User ID for P2P join request..." onkeypress="if(event.key==='Enter') sendP2PRequestFromBar()">
-                <button class="p2p-req-btn" onclick="sendP2PRequestFromBar()" title="Send Direct P2P Join Request">
+            <!-- Direct Username Input + Connect Icon -->
+            <div class="direct-user-row">
+                <input type="text" id="add-peer-id" placeholder="Enter username to open chat..." onkeypress="if(event.key==='Enter') connectDirectFromBar()">
+                <button class="direct-connect-btn" onclick="connectDirectFromBar()" title="Connect Direct">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="8.5" cy="7" r="4"></circle>
                         <line x1="20" y1="8" x2="20" y2="14"></line>
                         <line x1="23" y1="11" x2="17" y2="11"></line>
                     </svg>
-                    <span>P2P Request</span>
+                    <span>Chat</span>
                 </button>
             </div>
 
@@ -803,13 +761,10 @@
         let peer = null;
         let myAvatarData = null;
 
-        // Direct 1-on-1 P2P peers only (No group chat)
+        // Direct 1-on-1 P2P peers & threads
         const peers = {};
         const threads = {};
         let activeThread = null;
-
-        const joinRequestQueue = [];
-        let currentJoinReq = null;
 
         let incomingCallObj = null;
         let incomingCallIsVideo = true;
@@ -890,18 +845,23 @@
             peer.on('open', () => {
                 document.getElementById('setup').style.display = 'none';
                 document.getElementById('connect-section').style.display = 'block';
-                document.getElementById('my-online-badge').textContent = `P2P Node Active: @${myId}`;
+                document.getElementById('my-online-badge').textContent = `Online as @${myId}`;
                 safeTrackEvent('Go online');
             });
 
             peer.on('error', err => {
-                document.getElementById('setup-status').textContent = `P2P error: ${err.type || 'Try another ID'}`;
+                document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
             });
 
+            // Direct incoming P2P connection
             peer.on('connection', conn => {
-                handleIncomingJoinRequest(conn);
+                document.getElementById('connect-section').style.display = 'none';
+                document.getElementById('chat-section').style.display = 'block';
+                bindPeerConnection(conn.peer, conn, true);
+                if (!activeThread) switchThread(conn.peer);
             });
 
+            // Direct incoming call
             peer.on('call', call => {
                 incomingCallObj = call;
                 incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
@@ -917,115 +877,77 @@
             });
         }
 
-        function handleIncomingJoinRequest(conn) {
-            let reqAvatar = null;
-            conn.on('data', data => {
-                if (data.type === 'join_request') {
-                    reqAvatar = data.avatar || null;
-                    if (currentJoinReq && currentJoinReq.conn.peer === conn.peer) return;
-                    joinRequestQueue.push({ conn, avatar: reqAvatar });
-                    processJoinQueue();
-                } else if (peers[conn.peer] && peers[conn.peer].accepted) {
-                    handlePeerData(conn.peer, data);
-                }
-            });
-        }
-
-        function processJoinQueue() {
-            if (currentJoinReq || !joinRequestQueue.length) return;
-            currentJoinReq = joinRequestQueue.shift();
-            const peerName = currentJoinReq.conn.peer;
-
-            document.getElementById('connect-section').style.display = 'none';
-            document.getElementById('chat-section').style.display = 'block';
-
-            document.getElementById('req-peer-name').textContent = `@${peerName}`;
-            const reqAvatarEl = document.getElementById('req-avatar');
-            if (currentJoinReq.avatar) {
-                reqAvatarEl.innerHTML = `<img src="${currentJoinReq.avatar}" alt="User">`;
-            } else {
-                reqAvatarEl.textContent = peerName.charAt(0).toUpperCase();
-            }
-            document.getElementById('join-request-box').style.display = 'block';
-            playPopSound();
-        }
-
-        function respondJoinRequest(accepted) {
-            if (!currentJoinReq) return;
-            const { conn, avatar } = currentJoinReq;
-            const peerId = conn.peer;
-
-            document.getElementById('join-request-box').style.display = 'none';
-            currentJoinReq = null;
-
-            if (accepted) {
-                conn.send({ type: 'join_accepted', avatar: myAvatarData });
-                registerAcceptedPeer(peerId, conn, avatar, true);
-                switchThread(peerId);
-                confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
-            } else {
-                conn.send({ type: 'join_declined' });
-                conn.close();
-            }
-
-            processJoinQueue();
-        }
-
-        function requestJoinPeer() {
+        function connectDirectInitial() {
             const fid = document.getElementById('friend-id').value.trim();
             if (!fid || fid === myId) return;
-            document.getElementById('connect-status').textContent = `Sending direct P2P join request to @${fid}...`;
+            document.getElementById('connect-status').textContent = `Connecting directly to @${fid}...`;
             safeTrackEvent('conect_frind');
-            initiateDirectP2PRequest(fid, false);
+            openDirectUsernameChat(fid, true);
         }
 
-        function sendP2PRequestFromBar() {
+        function connectDirectFromBar() {
             const input = document.getElementById('add-peer-id');
             const fid = input.value.trim();
             if (!fid || fid === myId) return;
             input.value = '';
-            initiateDirectP2PRequest(fid, true);
+            openDirectUsernameChat(fid, false);
         }
 
-        function initiateDirectP2PRequest(fid, isFromChatBar) {
+        function openDirectUsernameChat(fid, isInitial) {
+            ensureThread(fid);
+            switchThread(fid);
+
             if (peers[fid] && peers[fid].conn && peers[fid].conn.open) {
-                switchThread(fid);
+                if (isInitial) {
+                    document.getElementById('connect-section').style.display = 'none';
+                    document.getElementById('chat-section').style.display = 'block';
+                }
                 return;
             }
 
             const conn = peer.connect(fid, { reliable: true });
-            let avatarFromPeer = null;
+            bindPeerConnection(fid, conn, false);
+
+            if (isInitial) {
+                document.getElementById('connect-section').style.display = 'none';
+                document.getElementById('chat-section').style.display = 'block';
+            }
+        }
+
+        function bindPeerConnection(peerId, conn, isIncoming) {
+            ensureThread(peerId);
+            if (!peers[peerId]) {
+                peers[peerId] = { conn, avatar: null, online: false };
+            } else {
+                peers[peerId].conn = conn;
+            }
 
             conn.on('open', () => {
-                conn.send({ type: 'join_request', avatar: myAvatarData });
-                if (!isFromChatBar) {
-                    document.getElementById('connect-status').textContent = `P2P join request sent to @${fid}. Waiting for acceptance...`;
-                } else {
-                    ensureThread(fid);
-                    switchThread(fid);
-                    addSystemMessage(fid, `Direct P2P join request sent to @${fid}. Waiting for acceptance...`);
+                peers[peerId].online = true;
+                if (myAvatarData) {
+                    conn.send({ type: 'profile', avatar: myAvatarData });
                 }
+                if (!isIncoming) {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
+                }
+                addSystemMessage(peerId, `Connected directly with @${peerId}`);
+                safeTrackEvent('chat_started');
+                if (activeThread === peerId) updateHeaderUI();
             });
 
             conn.on('data', data => {
-                if (data.type === 'join_accepted') {
-                    avatarFromPeer = data.avatar || null;
-                    document.getElementById('connect-section').style.display = 'none';
-                    document.getElementById('chat-section').style.display = 'block';
-                    registerAcceptedPeer(fid, conn, avatarFromPeer, false);
-                    switchThread(fid);
-                    confetti({ particleCount: 80, spread: 65, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
-                } else if (data.type === 'join_declined') {
-                    document.getElementById('connect-status').textContent = `@${fid} declined your P2P join request.`;
-                    if (threads[fid]) addSystemMessage(fid, `@${fid} declined your P2P join request.`);
-                    conn.close();
-                } else if (peers[fid] && peers[fid].accepted) {
-                    handlePeerData(fid, data);
-                }
+                handlePeerData(peerId, data);
+            });
+
+            conn.on('close', () => {
+                if (peers[peerId]) peers[peerId].online = false;
+                addSystemMessage(peerId, `@${peerId} disconnected.`);
+                if (activeThread === peerId) updateHeaderUI();
             });
 
             conn.on('error', () => {
-                document.getElementById('connect-status').textContent = `Direct P2P connection failed with @${fid}.`;
+                if (peers[peerId]) peers[peerId].online = false;
+                if (activeThread === peerId) updateHeaderUI();
             });
         }
 
@@ -1039,31 +961,6 @@
                 pill.innerHTML = `@${peerId} <span class="unread-badge" id="badge-${peerId}" style="display:none;">0</span>`;
                 document.getElementById('threads-bar').appendChild(pill);
             }
-        }
-
-        function registerAcceptedPeer(peerId, conn, avatar, isReceiver) {
-            peers[peerId] = {
-                conn,
-                avatar: avatar || (peers[peerId] ? peers[peerId].avatar : null),
-                online: true,
-                accepted: true
-            };
-            ensureThread(peerId);
-
-            conn.on('close', () => {
-                if (peers[peerId]) peers[peerId].online = false;
-                addSystemMessage(peerId, `P2P connection closed. @${peerId} went offline.`);
-                if (activeThread === peerId) updateHeaderUI();
-            });
-
-            conn.on('error', () => {
-                if (peers[peerId]) peers[peerId].online = false;
-                if (activeThread === peerId) updateHeaderUI();
-            });
-
-            addSystemMessage(peerId, isReceiver ? `Accepted @${peerId}'s P2P join request.` : `Connected via direct P2P with @${peerId}.`);
-            safeTrackEvent('chat_started');
-            updateHeaderUI();
         }
 
         function switchThread(peerId) {
@@ -1099,9 +996,9 @@
             }
 
             const info = peers[activeThread];
-            const isOnline = !!(info && info.accepted && info.online);
+            const isOnline = !!(info && info.online && info.conn && info.conn.open);
             titleEl.textContent = `@${activeThread}`;
-            subEl.textContent = isOnline ? 'Direct P2P · Online' : 'Offline';
+            subEl.textContent = isOnline ? 'Direct P2P · Online' : 'Connecting / Offline';
             callActions.style.display = isOnline ? 'flex' : 'none';
             dotEl.classList.toggle('offline', !isOnline);
 
@@ -1117,7 +1014,11 @@
         }
 
         function handlePeerData(fromPeerId, data) {
-            if (data.type === 'text') {
+            if (data.type === 'profile' && data.avatar) {
+                if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true };
+                peers[fromPeerId].avatar = data.avatar;
+                if (activeThread === fromPeerId) updateHeaderUI();
+            } else if (data.type === 'text') {
                 hideTyping();
                 pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false });
                 playPopSound();
@@ -1164,7 +1065,7 @@
         function getActiveConnection() {
             if (!activeThread || !peers[activeThread]) return null;
             const p = peers[activeThread];
-            return (p.accepted && p.conn && p.conn.open) ? p.conn : null;
+            return (p.conn && p.conn.open) ? p.conn : null;
         }
 
         function generateMsgId() {
@@ -1178,7 +1079,7 @@
 
             const conn = getActiveConnection();
             if (!conn) {
-                addSystemMessage(activeThread, 'Cannot send: User is offline.');
+                addSystemMessage(activeThread, 'Cannot send: Peer not connected yet.');
                 return;
             }
 
@@ -1248,7 +1149,7 @@
             if (!stagedImages.length || !activeThread) return;
             const conn = getActiveConnection();
             if (!conn) {
-                addSystemMessage(activeThread, 'Cannot send photos: User is offline.');
+                addSystemMessage(activeThread, 'Cannot send photos: Peer not connected.');
                 return;
             }
 
@@ -1265,7 +1166,7 @@
         // Voice Recording + Voice Changer
         async function startVoiceRecording() {
             if (!getActiveConnection()) {
-                addSystemMessage(activeThread, 'Cannot record: User is offline.');
+                addSystemMessage(activeThread, 'Cannot record: Peer not connected.');
                 return;
             }
             try {
