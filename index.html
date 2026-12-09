@@ -11,7 +11,6 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-S9PG9LNNWR');
     </script>
 
@@ -33,16 +32,18 @@
             --primary: #FF4081;
             --secondary: #7C3AED;
             --accent: #06B6D4;
-            --glass-bg: rgba(0, 0, 0, 0.4);
+            --glass-bg: rgba(15, 23, 42, 0.72);
             --text-light: #E2E8F0;
+            --wa-green: #00A884;
+            --wa-dark: #0B141A;
         }
 
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
         body { 
             background: var(--bg-dark);
-            background-image: radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.15), transparent 25%),
-                              radial-gradient(circle at 85% 30%, rgba(255, 64, 129, 0.15), transparent 25%);
+            background-image: radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.18), transparent 28%),
+                              radial-gradient(circle at 85% 30%, rgba(255, 64, 129, 0.18), transparent 28%);
             color: var(--text-light); 
             padding: 15px; 
             margin: 0;
@@ -54,7 +55,7 @@
             position: relative;
         }
 
-        /* --- CORNER WATERMARKS (Responsive) --- */
+        /* --- CORNER WATERMARKS --- */
         .watermark-corner {
             position: fixed;
             font-weight: 900;
@@ -66,30 +67,28 @@
             letter-spacing: 2px;
             font-size: clamp(12px, 2.5vw, 22px); 
         }
-
         .wm-tl { top: 15px; left: 15px; }
         .wm-tr { top: 15px; right: 15px; }
         .wm-bl { bottom: 15px; left: 15px; }
         .wm-br { bottom: 15px; right: 15px; }
 
-        /* Glassmorphism Container - Mobile First / Fluid */
+        /* Glassmorphism Container */
         .glass-container {
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
+            border-radius: 26px;
             padding: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 64, 129, 0.05);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             position: relative;
             z-index: 1;
             margin-bottom: 40px;
-            transition: all 0.4s ease;
+            transition: all 0.35s ease;
         }
 
-        /* Headers & Inputs */
         h2 {
             text-align: center;
             font-size: 24px;
@@ -100,47 +99,93 @@
             margin: 0 0 20px 0;
         }
 
+        /* Profile Picture Setup */
+        .profile-picker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .profile-preview {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,64,129,0.2), rgba(124,58,237,0.3));
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .profile-preview:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        .profile-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-badge-edit {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.65);
+            font-size: 10px;
+            text-align: center;
+            padding: 3px 0;
+            color: #fff;
+            font-weight: 600;
+        }
+
         input[type="text"] { 
-            padding: 14px; 
+            padding: 13px 16px; 
             width: 100%; 
-            border-radius: 12px; 
-            border: 1px solid rgba(255, 255, 255, 0.1); 
-            background: rgba(0, 0, 0, 0.5); 
+            border-radius: 14px; 
+            border: 1px solid rgba(255, 255, 255, 0.12); 
+            background: rgba(0, 0, 0, 0.45); 
             color: #fff; 
             font-size: 15px;
-            transition: all 0.3s;
-            margin-bottom: 15px;
+            transition: all 0.25s;
+            margin-bottom: 14px;
         }
 
         input[type="text"]:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(255, 64, 129, 0.3);
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.25);
             outline: none;
         }
 
         .primary-btn { 
             padding: 14px;
             width: 100%;
-            border-radius: 12px;
+            border-radius: 14px;
             border: none;
             background: linear-gradient(135deg, var(--primary), var(--secondary)); 
             color: white; 
-            font-weight: bold; 
+            font-weight: 700; 
             font-size: 15px;
             cursor: pointer; 
-            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
-            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.35);
+            transition: transform 0.2s, opacity 0.2s;
         }
-        .primary-btn:hover { transform: translateY(-2px); }
+        .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
-        /* Active Chat Header (Avatar & Status) */
+        /* Instagram-Style Chat Header */
         .chat-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 15px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 14px;
         }
         
         .user-info {
@@ -151,20 +196,28 @@
 
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .avatar {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--secondary), var(--accent));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 18px;
             position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
         }
 
         .status-dot {
@@ -182,7 +235,6 @@
         .status-dot.offline {
             background: #EF4444; 
             animation: none; 
-            box-shadow: none;
         }
 
         @keyframes pulse-green {
@@ -193,87 +245,234 @@
 
         .conn-quality {
             font-size: 11px;
-            color: var(--accent);
+            color: #94A3B8;
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
+        /* Clean Instagram Vector Buttons */
+        .ig-icon-btn {
+            background: transparent;
+            border: none;
+            color: #F8FAFC;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .ig-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.06);
+        }
+
+        .ig-icon-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
         /* Chat Box & Messages */
         #chat-box { 
-            height: 330px; 
+            height: 340px; 
             overflow-y: auto; 
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            padding-right: 5px;
-            margin-bottom: 15px;
+            gap: 10px;
+            padding-right: 4px;
+            margin-bottom: 12px;
             scroll-behavior: smooth;
         }
-        #chat-box::-webkit-scrollbar { width: 5px; }
-        #chat-box::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+        #chat-box::-webkit-scrollbar { width: 4px; }
+        #chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+        .msg-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .msg-wrapper.you {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .msg-wrapper.friend {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .msg-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
         .msg { 
-            padding: 12px 16px; 
-            border-radius: 18px; 
+            padding: 10px 15px; 
+            border-radius: 20px; 
             font-size: 14px;
-            max-width: 80%;
+            line-height: 1.4;
             word-wrap: break-word;
-            animation: slideIn 0.3s ease-out forwards;
+            animation: slideIn 0.25s ease-out forwards;
             position: relative;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
         .msg-you {
-            align-self: flex-end;
+            background: linear-gradient(135deg, #833AB4, #FD1D1D, #F56040);
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             border-bottom-right-radius: 4px;
             color: #fff;
         }
 
         .msg-friend {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255,255,255,0.06);
             border-bottom-left-radius: 4px;
+            color: #F1F5F9;
+        }
+
+        .msg-unsent {
+            background: transparent !important;
+            border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+            color: #94A3B8 !important;
+            font-style: italic;
+            font-size: 12.5px;
+            padding: 7px 13px;
         }
 
         .msg-system {
             align-self: center;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px dashed rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.35);
             color: #94A3B8;
-            font-size: 12px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            box-shadow: none;
+            font-size: 11.5px;
+            padding: 5px 12px;
+            border-radius: 12px;
             max-width: 90%;
             text-align: center;
         }
 
-        .msg img {
-            max-width: 100%;
-            border-radius: 8px;
-            margin-top: 5px;
+        /* Unsend Action Button on Hover */
+        .unsend-btn {
+            opacity: 0;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #94A3B8;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: opacity 0.2s, color 0.2s, background 0.2s;
+            white-space: nowrap;
         }
-        .msg img:hover { transform: scale(1.02); }
+
+        .msg-wrapper.you:hover .unsend-btn {
+            opacity: 1;
+        }
+
+        .unsend-btn:hover {
+            color: #EF4444;
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        /* Image & Multi-Image Grid */
+        .msg-img-grid {
+            display: grid;
+            gap: 4px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 2px;
+        }
+        .msg-img-grid.multi {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .msg-img-grid img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+            transition: opacity 0.2s;
+        }
+        .msg-img-grid img:hover { opacity: 0.9; }
+
+        /* View Once (One-Time Image) Pill */
+        .view-once-pill {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 14px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13.5px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.15s;
+        }
+        .view-once-pill:hover { transform: scale(1.02); }
+        .view-once-pill.opened {
+            opacity: 0.55;
+            cursor: default;
+            font-weight: 400;
+            font-style: italic;
+        }
+        .once-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.8px dashed currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Voice Note Bubble */
+        .voice-bubble {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 195px;
+        }
+        .voice-bubble audio {
+            height: 32px;
+            width: 185px;
+            filter: invert(1) hue-rotate(180deg);
+            opacity: 0.9;
+        }
+        .voice-tag {
+            font-size: 10px;
+            opacity: 0.75;
+            display: block;
+            margin-top: 3px;
+        }
 
         /* Typing Indicator */
         .typing-indicator {
             display: none;
             align-self: flex-start;
             background: rgba(255, 255, 255, 0.1);
-            padding: 12px 16px;
+            padding: 10px 14px;
             border-radius: 18px;
             border-bottom-left-radius: 4px;
-            margin-top: -5px;
         }
         .typing-indicator span {
             display: inline-block;
@@ -291,81 +490,239 @@
             40% { transform: scale(1); }
         }
 
-        /* Controls */
-        .chat-controls {
+        /* Instagram Pill Input Bar */
+        .ig-input-bar {
             display: flex;
-            gap: 10px;
             align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 26px;
+            padding: 4px 6px 4px 10px;
+            gap: 4px;
         }
 
-        .icon-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--accent);
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
+        .ig-input-bar input[type="text"] {
+            background: transparent;
+            border: none;
+            margin: 0;
+            padding: 9px 6px;
+            font-size: 14.5px;
+            box-shadow: none !important;
+        }
+
+        .ig-send-text {
+            background: transparent;
+            border: none;
+            color: #38BDF8;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .ig-send-text:hover { opacity: 0.8; }
+
+        /* Voice Recorder Drawer */
+        .voice-recorder-bar {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 64, 129, 0.4);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            animation: slideIn 0.2s ease;
+        }
+
+        .rec-top {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 18px;
-            transition: all 0.3s;
-            flex-shrink: 0;
+            justify-content: space-between;
         }
-        .icon-btn:hover { background: rgba(6, 182, 212, 0.2); }
-        
-        .icon-btn.send {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border: none;
-            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #EF4444;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .rec-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #EF4444;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0.2; } }
+
+        .voice-effects-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .effect-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #CBD5E1;
+            font-size: 11.5px;
+            padding: 5px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .effect-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Multi-Image Preview Staging Modal */
+        .staging-bar {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .staging-thumbs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .staging-thumbs img {
+            width: 58px;
+            height: 58px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .staging-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .view-once-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #E2E8F0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .view-once-toggle.active {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         /* Modals */
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
+            background: rgba(11, 20, 26, 0.92);
+            backdrop-filter: blur(12px);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
         
-        .call-modal {
-            background: var(--glass-bg);
-            padding: 30px;
-            border-radius: 20px;
+        /* WhatsApp Incoming Call Modal */
+        .wa-incoming-card {
+            background: #1F2C34;
+            padding: 34px 28px;
+            border-radius: 28px;
             text-align: center;
-            border: 1px solid var(--primary);
-            animation: pulse-modal 2s infinite;
+            width: 90%;
+            max-width: 340px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.08);
         }
-        @keyframes pulse-modal {
-            0% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0.4); }
-            70% { box-shadow: 0 0 0 20px rgba(255, 64, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0); }
+        .wa-incoming-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: 700;
+            overflow: hidden;
+            box-shadow: 0 0 0 8px rgba(0, 168, 132, 0.15);
         }
+        .wa-incoming-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .wa-call-actions {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 28px;
+        }
+        .wa-circle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .wa-circle-btn:hover { transform: scale(1.08); }
+        .wa-accept { background: #00A884; box-shadow: 0 6px 20px rgba(0,168,132,0.4); }
+        .wa-decline { background: #EF4444; box-shadow: 0 6px 20px rgba(239,68,68,0.4); }
 
-        .call-modal h3 { margin: 0 0 20px 0; font-size: 20px; }
-        .call-actions { display: flex; gap: 15px; justify-content: center; }
-        .btn-accept { background: #10B981; border: none; padding: 10px 20px; border-radius: 10px; color: white; cursor: pointer;}
-        .btn-decline { background: #EF4444; border: none; padding: 10px 20px; border-radius: 10px; color: white; cursor: pointer;}
-
+        /* Image Modal */
         .image-modal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            max-width: 92%;
+            max-height: 86%;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.85);
+            user-select: none;
         }
         .close-img {
             position: absolute;
-            top: 20px; right: 30px;
-            font-size: 40px; color: white; cursor: pointer;
+            top: 20px; right: 28px;
+            font-size: 38px; color: white; cursor: pointer;
+        }
+        .once-warning-banner {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
         }
 
-        /* --- WHATSAPP STYLE VIDEO SECTION --- */
+        /* --- WHATSAPP STYLE FULLSCREEN CALL UI --- */
         #video-section { 
             display: none; 
             position: fixed;
@@ -373,54 +730,130 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: #000;
+            background: #0B141A;
             z-index: 2000;
+            flex-direction: column;
+            justify-content: space-between;
         }
         
         #remote-video { 
+            position: absolute;
+            top: 0; left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            z-index: 1;
         }
 
+        /* WhatsApp Top Call Header */
+        .wa-call-top {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding-top: 48px;
+            background: linear-gradient(to bottom, rgba(11,20,26,0.85), transparent);
+        }
+
+        .wa-e2e-badge {
+            font-size: 12px;
+            color: #8696A0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .wa-call-name {
+            font-size: 26px;
+            font-weight: 600;
+            color: #E9EDEF;
+            margin: 0;
+        }
+
+        .wa-call-timer {
+            font-size: 14px;
+            color: #00A884;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Audio Call Center Avatar */
+        .wa-audio-center {
+            position: relative;
+            z-index: 2;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+        }
+
+        .wa-audio-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1F2C34, #2A3942);
+            border: 3px solid rgba(0, 168, 132, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            font-weight: 700;
+            color: #fff;
+            overflow: hidden;
+            box-shadow: 0 0 0 18px rgba(0, 168, 132, 0.08);
+        }
+        .wa-audio-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Picture-in-Picture Local Video */
         #local-video { 
             position: absolute;
-            bottom: 40px;
+            bottom: 125px;
             right: 20px;
-            width: 120px;
-            height: 160px;
+            width: 112px;
+            height: 158px;
             border-radius: 16px;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            z-index: 2001;
-            background: #222;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+            z-index: 4;
+            background: #1F2C34;
         }
 
-        .btn-end-call {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #EF4444;
-            color: white;
+        /* WhatsApp Bottom Control Dock */
+        .wa-call-dock {
+            position: relative;
+            z-index: 4;
+            background: #1F2C34;
+            margin: 0 auto 28px;
+            padding: 14px 26px;
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .wa-dock-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             border: none;
-            padding: 15px 35px;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: bold;
+            background: rgba(255, 255, 255, 0.1);
+            color: #E9EDEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.5);
-            z-index: 2002;
-            transition: all 0.2s;
+            transition: background 0.2s, transform 0.15s;
         }
+        .wa-dock-btn:hover { background: rgba(255, 255, 255, 0.18); }
+        .wa-dock-btn.active-toggle { background: #E9EDEF; color: #0B141A; }
+        .wa-dock-btn.end { background: #EF4444; color: #fff; width: 56px; height: 56px; }
+        .wa-dock-btn.end:hover { background: #DC2626; }
 
-        .btn-end-call:hover {
-            background: #DC2626;
-            transform: translateX(-50%) translateY(-2px);
-        }
-
-        /* --- GLOBAL FOOTER --- */
+        /* Footer */
         footer {
             position: absolute;
             bottom: 12px;
@@ -428,7 +861,6 @@
             text-align: center;
             z-index: 10;
         }
-
         .footer-links {
             display: flex;
             flex-wrap: wrap;
@@ -436,7 +868,6 @@
             gap: 15px;
             padding: 0 15px;
         }
-
         .footer-links a {
             color: #94A3B8;
             text-decoration: none;
@@ -444,11 +875,7 @@
             transition: color 0.2s;
             position: relative;
         }
-
-        .footer-links a:hover {
-            color: var(--accent);
-        }
-        
+        .footer-links a:hover { color: var(--accent); }
         .footer-links a:not(:last-child)::after {
             content: "·";
             position: absolute;
@@ -456,109 +883,151 @@
             color: rgba(255, 255, 255, 0.2);
         }
 
-        /* --- DESKTOP VIEWPORT OPTIMIZATIONS (Screen UI Adjustments) --- */
         @media (min-width: 768px) {
-            .glass-container {
-                max-width: 600px;
-                padding: 35px;
-                border-radius: 28px;
-            }
-            
-            h2 {
-                font-size: 30px;
-                margin-bottom: 25px;
-            }
-
-            #chat-box {
-                height: 440px;
-            }
-
-            input[type="text"] {
-                padding: 16px;
-                font-size: 16px;
-            }
-
-            .primary-btn {
-                padding: 16px;
-                font-size: 16px;
-            }
-
-            .avatar {
-                width: 48px;
-                height: 48px;
-                font-size: 20px;
-            }
-
-            .icon-btn {
-                width: 50px;
-                height: 50px;
-                font-size: 20px;
-            }
-        }
-
-        @media (min-width: 1200px) {
-            .glass-container {
-                max-width: 680px;
-                padding: 40px;
-            }
-
-            #chat-box {
-                height: 480px;
-            }
+            .glass-container { max-width: 600px; padding: 30px; }
+            #chat-box { height: 430px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Responsive Corner Watermarks -->
+    <!-- Corner Watermarks -->
     <div class="watermark-corner wm-tl">y@$h</div>
     <div class="watermark-corner wm-tr">y@$h</div>
     <div class="watermark-corner wm-bl">y@$h</div>
     <div class="watermark-corner wm-br">y@$h</div>
 
     <div class="glass-container">
-        <h2>ChatingFly ✨</h2>
+        <h2>ChatingFly</h2>
 
+        <!-- Step 1: Profile & ID Setup -->
         <div id="setup">
+            <div class="profile-picker">
+                <div class="profile-preview" onclick="document.getElementById('avatar-input').click()" title="Upload Profile Photo">
+                    <img id="my-avatar-preview" style="display:none;" alt="Avatar">
+                    <svg id="my-avatar-placeholder" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <div class="profile-badge-edit">PHOTO</div>
+                </div>
+                <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarSelect(this)">
+            </div>
+
             <input type="text" id="my-id" placeholder="Create your ID (e.g. yash123)">
             <button class="primary-btn" onclick="startNode()">Go Online</button>
         </div>
 
+        <!-- Step 2: Connect to Friend -->
         <div id="connect-section" style="display:none;">
-            <input type="text" id="friend-id" placeholder="Friend's ID">
+            <input type="text" id="friend-id" placeholder="Enter Friend's ID">
             <button class="primary-btn" onclick="connectToFriend()">Connect via P2P</button>
         </div>
 
+        <!-- Step 3: Instagram-Inspired Chat Interface -->
         <div id="chat-section" style="display:none;">
-            <!-- Active Header -->
             <div class="chat-header">
                 <div class="user-info">
-                    <div class="avatar" id="friend-avatar">? <div class="status-dot" id="status-indicator"></div></div>
+                    <div class="avatar" id="friend-avatar">
+                        <span id="friend-avatar-letter">?</span>
+                        <img id="friend-avatar-img" style="display:none;" alt="Friend">
+                        <div class="status-dot" id="status-indicator"></div>
+                    </div>
                     <div>
-                        <div style="font-weight: 600; font-size: 15px;" id="friend-name-display">Connected</div>
-                        <div class="conn-quality" id="signal-quality">📊 Signal: Good</div>
+                        <div style="font-weight: 700; font-size: 15.5px;" id="friend-name-display">Connected</div>
+                        <div class="conn-quality" id="signal-quality">Active now</div>
                     </div>
                 </div>
+
+                <!-- Clean Instagram Audio & Video Call Icons -->
                 <div class="header-actions">
-                    <button class="icon-btn" onclick="startVoiceCall()" title="Voice Call">🎤</button>
-                    <button class="icon-btn" onclick="startVideoCall()" title="Video Call">📞</button>
+                    <button class="ig-icon-btn" onclick="startVoiceCall()" title="Audio Call">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </button>
+                    <button class="ig-icon-btn" onclick="startVideoCall()" title="Video Call">
+                        <svg viewBox="0 0 24 24">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="3" ry="3"></rect>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
-            <div id="chat-box"></div>
-            
-            <div class="typing-indicator" id="typing-indicator">
-                <span></span><span></span><span></span>
+            <div id="chat-box">
+                <div class="typing-indicator" id="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
 
-            <div class="chat-controls">
-                <button class="icon-btn" onclick="document.getElementById('file-input').click()" title="Send Image">🖼️</button>
-                <input type="file" id="file-input" style="display:none" onchange="sendFile(this)" accept="image/*">
-                
-                <input type="text" id="msg-input" placeholder="Type a message..." style="margin:0;" 
+            <!-- Multiple Image Staging + View Once Toggle -->
+            <div class="staging-bar" id="staging-bar">
+                <div class="staging-thumbs" id="staging-thumbs"></div>
+                <div class="staging-actions">
+                    <button class="view-once-toggle" id="view-once-btn" onclick="toggleViewOnce()">
+                        <span class="once-circle">1</span> View Once: OFF
+                    </button>
+                    <div style="display:flex; gap:8px;">
+                        <button class="effect-chip" onclick="cancelStaging()">Cancel</button>
+                        <button class="effect-chip active" onclick="sendStagedImages()">Send Photos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Recorder + Real-Time Voice Changer -->
+            <div class="voice-recorder-bar" id="voice-recorder-bar">
+                <div class="rec-top">
+                    <div class="rec-indicator">
+                        <span class="rec-dot"></span>
+                        <span id="rec-timer">Recording 0:00</span>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="effect-chip" onclick="cancelVoiceRecording()">Cancel</button>
+                        <button class="effect-chip active" onclick="stopAndSendVoice()">Send Audio</button>
+                    </div>
+                </div>
+                <div style="font-size:11px; color:#94A3B8;">Voice Changer Effect:</div>
+                <div class="voice-effects-row" id="voice-effects-row">
+                    <button class="effect-chip active" data-effect="normal" onclick="selectVoiceEffect(this)">Normal</button>
+                    <button class="effect-chip" data-effect="deep" onclick="selectVoiceEffect(this)">Deep / Bass</button>
+                    <button class="effect-chip" data-effect="chipmunk" onclick="selectVoiceEffect(this)">High Pitch</button>
+                    <button class="effect-chip" data-effect="robot" onclick="selectVoiceEffect(this)">Robot</button>
+                </div>
+            </div>
+
+            <!-- Instagram-Style Bottom Input Pill -->
+            <div class="ig-input-bar">
+                <!-- Gallery / Multi-Image Icon -->
+                <button class="ig-icon-btn" onclick="document.getElementById('file-input').click()" title="Send Photos">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                </button>
+                <input type="file" id="file-input" style="display:none" multiple accept="image/*" onchange="stageFiles(this)">
+
+                <!-- Voice Message Mic Icon -->
+                <button class="ig-icon-btn" onclick="startVoiceRecording()" title="Voice Message">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+
+                <input type="text" id="msg-input" placeholder="Message..." 
                        oninput="sendTyping()" onkeypress="if(event.key === 'Enter') sendMessage()">
-                
-                <button class="icon-btn send" onclick="sendMessage()" title="Send">➤</button>
+
+                <!-- Clean Send Icon -->
+                <button class="ig-icon-btn" onclick="sendMessage()" title="Send" style="color:#38BDF8;">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
@@ -573,68 +1042,159 @@
         </div>
     </footer>
 
-    <!-- Fullscreen Video Section -->
+    <!-- WhatsApp-Style Fullscreen Call UI -->
     <div id="video-section">
+        <div class="wa-call-top">
+            <div class="wa-e2e-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                End-to-end encrypted
+            </div>
+            <h3 class="wa-call-name" id="wa-call-peer-name">Friend</h3>
+            <div class="wa-call-timer" id="wa-call-timer">Calling...</div>
+        </div>
+
+        <!-- Center Avatar for Audio Calls -->
+        <div class="wa-audio-center" id="wa-audio-center">
+            <div class="wa-audio-avatar" id="wa-audio-avatar">?</div>
+        </div>
+
         <video id="remote-video" autoplay playsinline></video>
         <video id="local-video" autoplay muted playsinline></video>
-        <button class="btn-end-call" onclick="endCall()">End Call</button>
+
+        <!-- Bottom Floating Controls -->
+        <div class="wa-call-dock">
+            <button class="wa-dock-btn" id="btn-toggle-cam" onclick="toggleCallCamera()" title="Toggle Camera">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+            </button>
+            <button class="wa-dock-btn" id="btn-toggle-mic" onclick="toggleCallMic()" title="Mute Mic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                </svg>
+            </button>
+            <button class="wa-dock-btn end" onclick="endCall()" title="End Call">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
+                    <line x1="23" y1="1" x2="1" y2="23"></line>
+                </svg>
+            </button>
+        </div>
     </div>
 
-    <!-- Incoming Call Modal -->
+    <!-- WhatsApp-Style Incoming Call Modal -->
     <div class="overlay" id="call-modal">
-        <div class="call-modal">
-            <h3 id="incoming-call-title">📞 Incoming Call...</h3>
-            <div class="call-actions">
-                <button class="btn-accept" onclick="acceptCall()">Accept</button>
-                <button class="btn-decline" onclick="declineCall()">Decline</button>
+        <div class="wa-incoming-card">
+            <div class="wa-incoming-avatar" id="incoming-avatar">?</div>
+            <h3 id="incoming-caller-name" style="margin:0 0 6px; font-size:22px;">Incoming Call</h3>
+            <p id="incoming-call-type" style="margin:0; color:#8696A0; font-size:14px;">ChatingFly Call</p>
+            <div class="wa-call-actions">
+                <button class="wa-circle-btn wa-decline" onclick="declineCall()" title="Decline">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <button class="wa-circle-btn wa-accept" onclick="acceptCall()" title="Accept">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
 
     <!-- Image Viewer Modal -->
-    <div class="overlay image-modal" id="image-modal" onclick="this.style.display='none'">
+    <div class="overlay image-modal" id="image-modal" onclick="closeImageModal()">
+        <div class="once-warning-banner" id="once-banner" style="display:none;">View Once Photo · Will disappear after closing</div>
         <span class="close-img">&times;</span>
-        <img id="full-image" src="" alt="Full Screen">
+        <img id="full-image" src="" alt="Full Screen" onclick="event.stopPropagation()">
     </div>
 
     <script>
-        // Safe Analytics Helper (Prevents breaking if GA blocks/fails and prevents duplicate firing)
         let trackedEvents = {};
         function safeTrackEvent(eventName, params = {}) {
             try {
-                if (typeof gtag === 'function') {
-                    // Prevent duplicate event firing for one-time milestone triggers if desired, 
-                    // or let standard GA4 handle it. Here we use standard safe execution.
-                    gtag('event', eventName, params);
-                }
-            } catch (err) {
-                console.warn('Analytics unavailable:', err);
-            }
+                if (typeof gtag === 'function') gtag('event', eventName, params);
+            } catch (err) {}
         }
 
         let peer = null;
         let conn = null;
         let incomingCallObj = null;
+        let incomingCallIsVideo = true;
         let localStream = null;
         let typingTimeout = null;
         let activeCall = null;
-        let isVideoCallActive = true;
+        let myAvatarData = null;
+        let friendAvatarData = null;
 
-        // Sound Engine (Web Audio API)
+        // Staging & View Once state
+        let stagedImages = [];
+        let isViewOnce = false;
+
+        // Voice Recording & Changer state
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recTimerInterval = null;
+        let recSeconds = 0;
+        let selectedVoiceEffect = 'normal';
+        let voiceRecCancelled = false;
+
+        // Call Timer & Controls state
+        let callTimerInterval = null;
+        let callSeconds = 0;
+        let isMicMuted = false;
+        let isCamOff = false;
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playPopSound() {
-            if(audioCtx.state === 'suspended') audioCtx.resume();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(600, audioCtx.currentTime);
             osc.frequency.exponentialRampToValueAtTime(1000, audioCtx.currentTime + 0.1);
-            gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
             osc.connect(gainNode);
             gainNode.connect(audioCtx.destination);
             osc.start();
             osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // 1. Profile Image Handler (Compressed for fast P2P transfer)
+        function handleAvatarSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const size = 160;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    myAvatarData = canvas.toDataURL('image/jpeg', 0.8);
+
+                    const preview = document.getElementById('my-avatar-preview');
+                    preview.src = myAvatarData;
+                    preview.style.display = 'block';
+                    document.getElementById('my-avatar-placeholder').style.display = 'none';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function startNode() {
@@ -644,8 +1204,6 @@
             peer.on('open', () => {
                 document.getElementById('setup').style.display = 'none';
                 document.getElementById('connect-section').style.display = 'block';
-
-                // 1. Track User Registration ("Go online")
                 if (!trackedEvents['Go online']) {
                     safeTrackEvent('Go online');
                     trackedEvents['Go online'] = true;
@@ -654,6 +1212,16 @@
             peer.on('connection', c => setupConnection(c));
             peer.on('call', call => {
                 incomingCallObj = call;
+                incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
+                document.getElementById('incoming-caller-name').textContent = call.peer;
+                document.getElementById('incoming-call-type').textContent = incomingCallIsVideo ? 'Incoming Video Call' : 'Incoming Audio Call';
+                
+                const incAvatar = document.getElementById('incoming-avatar');
+                if (friendAvatarData) {
+                    incAvatar.innerHTML = `<img src="${friendAvatarData}" alt="Caller">`;
+                } else {
+                    incAvatar.textContent = call.peer.charAt(0).toUpperCase();
+                }
                 document.getElementById('call-modal').style.display = 'flex';
             });
         }
@@ -661,10 +1229,7 @@
         function connectToFriend() {
             const fid = document.getElementById('friend-id').value.trim();
             if (!fid) return;
-
-            // 2. Track User Search ("conect_frind")
             safeTrackEvent('conect_frind');
-
             setupConnection(peer.connect(fid, { reliable: true }));
         }
 
@@ -674,27 +1239,40 @@
                 document.getElementById('connect-section').style.display = 'none';
                 document.getElementById('chat-section').style.display = 'block';
                 document.getElementById('friend-name-display').textContent = conn.peer;
-                
                 document.getElementById('status-indicator').classList.remove('offline');
-                document.getElementById('signal-quality').textContent = "📊 Signal: Good";
-                
-                document.getElementById('friend-avatar').innerHTML = conn.peer.charAt(0).toUpperCase() + '<div class="status-dot" id="status-indicator"></div>';
-                
-                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
+                document.getElementById('signal-quality').textContent = 'Active now';
+                document.getElementById('friend-avatar-letter').textContent = conn.peer.charAt(0).toUpperCase();
 
-                // 3. Track Chat Connection ("chat_started")
+                // Share our profile avatar immediately
+                if (myAvatarData) {
+                    conn.send({ type: 'profile', avatar: myAvatarData });
+                }
+
+                confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
                 safeTrackEvent('chat_started');
             });
 
             conn.on('data', data => {
-                if (data.type === 'text') {
+                if (data.type === 'profile' && data.avatar) {
+                    friendAvatarData = data.avatar;
+                    const imgEl = document.getElementById('friend-avatar-img');
+                    imgEl.src = friendAvatarData;
+                    imgEl.style.display = 'block';
+                    document.getElementById('friend-avatar-letter').style.display = 'none';
+                } else if (data.type === 'text') {
                     hideTyping();
-                    renderMsg(data.text, 'friend');
+                    renderMsg(data.text, 'friend', data.id);
                     playPopSound();
-                } else if (data.type === 'image') {
+                } else if (data.type === 'images') {
                     hideTyping();
-                    renderImgMsg(data.img, 'friend');
+                    renderImagesMsg(data.images, 'friend', data.id, data.viewOnce);
                     playPopSound();
+                } else if (data.type === 'audio') {
+                    hideTyping();
+                    renderAudioMsg(data.audio, data.effect, 'friend', data.id);
+                    playPopSound();
+                } else if (data.type === 'unsend') {
+                    markMessageUnsent(data.id);
                 } else if (data.type === 'typing') {
                     showTyping();
                 }
@@ -706,64 +1284,267 @@
 
         function handleOffline() {
             document.getElementById('friend-name-display').textContent = 'Offline';
-            document.getElementById('signal-quality').textContent = "❌ Connection Lost";
-            
+            document.getElementById('signal-quality').textContent = 'Disconnected';
             const dot = document.getElementById('status-indicator');
-            if (dot) {
-                dot.classList.add('offline');
-            }
-
+            if (dot) dot.classList.add('offline');
             hideTyping();
-            renderMsg('Connection closed. User went offline.', 'system');
+            renderSystemMsg('Connection closed. User went offline.');
             endCall();
         }
 
-        // Messaging
+        function generateMsgId() {
+            return 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        }
+
+        // 2. Text Messaging + Unsend
         function sendMessage() {
             const input = document.getElementById('msg-input');
             const text = input.value.trim();
             if (!text || !conn) return;
-            
-            if (conn.open) {
-                conn.send({ type: 'text', text: text });
-                renderMsg(text, 'you');
-                input.value = '';
 
-                // 4. Track Messages ("message_sent")
+            if (conn.open) {
+                const msgId = generateMsgId();
+                conn.send({ type: 'text', text: text, id: msgId });
+                renderMsg(text, 'you', msgId);
+                input.value = '';
                 safeTrackEvent('message_sent');
             } else {
-                renderMsg("Message failed: User is offline.", "system");
+                renderSystemMsg('Message failed: User is offline.');
             }
         }
 
-        function sendFile(input) {
-            const file = input.files[0];
-            if (!file || !conn) return;
-            
-            if (conn.open) {
+        function unsendMessage(msgId) {
+            if (conn && conn.open) {
+                conn.send({ type: 'unsend', id: msgId });
+            }
+            markMessageUnsent(msgId);
+        }
+
+        function markMessageUnsent(msgId) {
+            const wrapper = document.getElementById(msgId);
+            if (!wrapper) return;
+            const bubble = wrapper.querySelector('.msg');
+            if (bubble) {
+                bubble.className = 'msg msg-unsent';
+                bubble.innerHTML = 'Message unsent';
+            }
+            const unsendBtn = wrapper.querySelector('.unsend-btn');
+            if (unsendBtn) unsendBtn.remove();
+        }
+
+        // 3. Multiple Image Sharing & View Once ("1") Option
+        function stageFiles(input) {
+            const files = Array.from(input.files);
+            if (!files.length) return;
+            stagedImages = [];
+            const thumbsContainer = document.getElementById('staging-thumbs');
+            thumbsContainer.innerHTML = '';
+
+            let loaded = 0;
+            files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = e => {
-                    conn.send({ type: 'image', img: e.target.result });
-                    renderImgMsg(e.target.result, 'you');
-
-                    // 5. Track Photo Sharing ("photo_shared")
-                    safeTrackEvent('photo_shared');
+                    stagedImages.push(e.target.result);
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    thumbsContainer.appendChild(img);
+                    loaded++;
+                    if (loaded === files.length) {
+                        document.getElementById('staging-bar').style.display = 'flex';
+                    }
                 };
                 reader.readAsDataURL(file);
-            } else {
-                renderMsg("File transfer failed: User is offline.", "system");
+            });
+            input.value = '';
+        }
+
+        function toggleViewOnce() {
+            isViewOnce = !isViewOnce;
+            const btn = document.getElementById('view-once-btn');
+            btn.classList.toggle('active', isViewOnce);
+            btn.innerHTML = `<span class="once-circle">1</span> View Once: ${isViewOnce ? 'ON' : 'OFF'}`;
+        }
+
+        function cancelStaging() {
+            stagedImages = [];
+            isViewOnce = false;
+            document.getElementById('staging-bar').style.display = 'none';
+            const btn = document.getElementById('view-once-btn');
+            btn.classList.remove('active');
+            btn.innerHTML = `<span class="once-circle">1</span> View Once: OFF`;
+        }
+
+        function sendStagedImages() {
+            if (!stagedImages.length || !conn || !conn.open) return;
+            const msgId = generateMsgId();
+            conn.send({
+                type: 'images',
+                images: stagedImages,
+                viewOnce: isViewOnce,
+                id: msgId
+            });
+            renderImagesMsg(stagedImages, 'you', msgId, isViewOnce);
+            safeTrackEvent('photo_shared');
+            cancelStaging();
+        }
+
+        // 4. Voice Recording + Real-Time Web Audio Voice Changer
+        async function startVoiceRecording() {
+            if (!conn || !conn.open) {
+                renderSystemMsg('Cannot record: User is offline.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedChunks = [];
+                voiceRecCancelled = false;
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data.size > 0) recordedChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    clearInterval(recTimerInterval);
+                    document.getElementById('voice-recorder-bar').style.display = 'none';
+                    if (voiceRecCancelled || !recordedChunks.length) return;
+
+                    const rawBlob = new Blob(recordedChunks, { type: 'audio/webm' });
+                    const processedDataUrl = await applyVoiceChangerEffect(rawBlob, selectedVoiceEffect);
+                    const msgId = generateMsgId();
+
+                    if (conn && conn.open) {
+                        conn.send({
+                            type: 'audio',
+                            audio: processedDataUrl,
+                            effect: selectedVoiceEffect,
+                            id: msgId
+                        });
+                        renderAudioMsg(processedDataUrl, selectedVoiceEffect, 'you', msgId);
+                    }
+                };
+
+                mediaRecorder.start();
+                recSeconds = 0;
+                document.getElementById('rec-timer').textContent = 'Recording 0:00';
+                document.getElementById('voice-recorder-bar').style.display = 'flex';
+
+                recTimerInterval = setInterval(() => {
+                    recSeconds++;
+                    const m = Math.floor(recSeconds / 60);
+                    const s = String(recSeconds % 60).padStart(2, '0');
+                    document.getElementById('rec-timer').textContent = `Recording ${m}:${s}`;
+                }, 1000);
+            } catch (err) {
+                alert('Microphone permission is required for voice messages.');
             }
         }
 
-        // Typing Indicator Logic
+        function selectVoiceEffect(btn) {
+            document.querySelectorAll('#voice-effects-row .effect-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            selectedVoiceEffect = btn.dataset.effect;
+        }
+
+        function cancelVoiceRecording() {
+            voiceRecCancelled = true;
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        }
+
+        function stopAndSendVoice() {
+            voiceRecCancelled = false;
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        }
+
+        async function applyVoiceChangerEffect(blob, effect) {
+            if (effect === 'normal') {
+                return await blobToDataURL(blob);
+            }
+            try {
+                const arrayBuffer = await blob.arrayBuffer();
+                const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
+
+                let rate = 1.0;
+                if (effect === 'deep') rate = 0.76;
+                if (effect === 'chipmunk') rate = 1.35;
+                if (effect === 'robot') rate = 0.95;
+
+                const newLength = Math.ceil(audioBuffer.length / rate);
+                const offlineCtx = new OfflineAudioContext(audioBuffer.numberOfChannels, newLength, audioBuffer.sampleRate);
+                const source = offlineCtx.createBufferSource();
+                source.buffer = audioBuffer;
+                source.playbackRate.value = rate;
+
+                if (effect === 'robot') {
+                    const filter = offlineCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 900;
+                    filter.Q.value = 4.5;
+                    source.connect(filter);
+                    filter.connect(offlineCtx.destination);
+                } else {
+                    source.connect(offlineCtx.destination);
+                }
+
+                source.start(0);
+                const renderedBuffer = await offlineCtx.startRendering();
+                const wavBlob = audioBufferToWav(renderedBuffer);
+                return await blobToDataURL(wavBlob);
+            } catch (err) {
+                return await blobToDataURL(blob);
+            }
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function audioBufferToWav(buffer) {
+            const numOfChan = buffer.numberOfChannels;
+            const length = buffer.length * numOfChan * 2 + 44;
+            const out = new ArrayBuffer(length);
+            const view = new DataView(out);
+            const channels = [];
+            let sample = 0, offset = 0, pos = 0;
+
+            function setUint16(data) { view.setUint16(pos, data, true); pos += 2; }
+            function setUint32(data) { view.setUint32(pos, data, true); pos += 4; }
+
+            setUint32(0x46464952); setUint32(length - 8); setUint32(0x45564157);
+            setUint32(0x20746d66); setUint32(16); setUint16(1); setUint16(numOfChan);
+            setUint32(buffer.sampleRate); setUint32(buffer.sampleRate * 2 * numOfChan);
+            setUint16(numOfChan * 2); setUint16(16); setUint32(0x61746164);
+            setUint32(length - pos - 4);
+
+            for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
+            while (pos < length) {
+                for (let i = 0; i < numOfChan; i++) {
+                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                    sample = (sample < 0 ? sample * 0x8000 : sample * 0x7FFF) | 0;
+                    view.setInt16(pos, sample, true);
+                    pos += 2;
+                }
+                offset++;
+            }
+            return new Blob([out], { type: 'audio/wav' });
+        }
+
+        // Typing Indicator
         function sendTyping() {
             if (conn && conn.open) conn.send({ type: 'typing' });
         }
         function showTyping() {
             const ind = document.getElementById('typing-indicator');
             ind.style.display = 'block';
-            document.getElementById('chat-box').appendChild(ind);
-            document.getElementById('chat-box').scrollTop = 9999;
+            const box = document.getElementById('chat-box');
+            box.appendChild(ind);
+            box.scrollTop = box.scrollHeight;
             clearTimeout(typingTimeout);
             typingTimeout = setTimeout(hideTyping, 2000);
         }
@@ -771,84 +1552,209 @@
             document.getElementById('typing-indicator').style.display = 'none';
         }
 
-        // Rendering UI
-        function renderMsg(text, sender) {
+        // Rendering Messages
+        function createWrapper(sender, msgId) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `msg-wrapper ${sender}`;
+            if (msgId) wrapper.id = msgId;
+
+            const row = document.createElement('div');
+            row.className = 'msg-row';
+
+            if (sender === 'you' && msgId) {
+                const unsendBtn = document.createElement('button');
+                unsendBtn.className = 'unsend-btn';
+                unsendBtn.textContent = 'Unsend';
+                unsendBtn.onclick = () => unsendMessage(msgId);
+                row.appendChild(unsendBtn);
+            }
+
+            wrapper.appendChild(row);
+            return { wrapper, row };
+        }
+
+        function appendToChat(el) {
             const box = document.getElementById('chat-box');
+            box.insertBefore(el, document.getElementById('typing-indicator'));
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function renderSystemMsg(text) {
+            const div = document.createElement('div');
+            div.className = 'msg-system';
+            div.textContent = text;
+            appendToChat(div);
+        }
+
+        function renderMsg(text, sender, msgId) {
+            const { wrapper, row } = createWrapper(sender, msgId);
             const div = document.createElement('div');
             div.className = `msg msg-${sender}`;
             div.textContent = text;
-            box.insertBefore(div, document.getElementById('typing-indicator'));
-            box.scrollTop = box.scrollHeight;
+            row.appendChild(div);
+            appendToChat(wrapper);
         }
 
-        function renderImgMsg(src, sender) {
-            const box = document.getElementById('chat-box');
+        function renderImagesMsg(images, sender, msgId, viewOnce) {
+            const { wrapper, row } = createWrapper(sender, msgId);
             const div = document.createElement('div');
             div.className = `msg msg-${sender}`;
-            const img = document.createElement('img');
-            img.src = src;
-            img.onclick = () => openImage(src);
-            div.appendChild(img);
-            box.insertBefore(div, document.getElementById('typing-indicator'));
-            box.scrollTop = box.scrollHeight;
+
+            if (viewOnce) {
+                const pill = document.createElement('div');
+                pill.className = 'view-once-pill';
+                pill.innerHTML = `<span class="once-circle">1</span> <span>${images.length > 1 ? images.length + ' View Once Photos' : 'View Once Photo'}</span>`;
+                
+                if (sender === 'friend') {
+                    let opened = false;
+                    pill.onclick = () => {
+                        if (opened) return;
+                        opened = true;
+                        openImage(images[0], true);
+                        pill.classList.add('opened');
+                        pill.innerHTML = `<span class="once-circle">1</span> <span>Opened</span>`;
+                    };
+                } else {
+                    pill.style.cursor = 'default';
+                }
+                div.appendChild(pill);
+            } else {
+                const grid = document.createElement('div');
+                grid.className = `msg-img-grid ${images.length > 1 ? 'multi' : ''}`;
+                images.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.onclick = () => openImage(src, false);
+                    grid.appendChild(img);
+                });
+                div.appendChild(grid);
+            }
+
+            row.appendChild(div);
+            appendToChat(wrapper);
         }
 
-        function openImage(src) {
+        function renderAudioMsg(audioSrc, effect, sender, msgId) {
+            const { wrapper, row } = createWrapper(sender, msgId);
+            const div = document.createElement('div');
+            div.className = `msg msg-${sender}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'voice-bubble';
+            const audioEl = document.createElement('audio');
+            audioEl.controls = true;
+            audioEl.src = audioSrc;
+            bubble.appendChild(audioEl);
+            div.appendChild(bubble);
+
+            if (effect && effect !== 'normal') {
+                const tag = document.createElement('span');
+                tag.className = 'voice-tag';
+                tag.textContent = `Voice effect: ${effect}`;
+                div.appendChild(tag);
+            }
+
+            row.appendChild(div);
+            appendToChat(wrapper);
+        }
+
+        function openImage(src, isOnce) {
             document.getElementById('full-image').src = src;
+            document.getElementById('once-banner').style.display = isOnce ? 'block' : 'none';
             document.getElementById('image-modal').style.display = 'flex';
         }
 
-        // Call Logic (Voice & Video)
+        function closeImageModal() {
+            document.getElementById('image-modal').style.display = 'none';
+            document.getElementById('full-image').src = '';
+        }
+
+        // 5. WhatsApp-Style Voice & Video Call Logic
+        function setupCallScreenUI(peerName, isVideo) {
+            const videoSection = document.getElementById('video-section');
+            videoSection.style.display = 'flex';
+            document.getElementById('wa-call-peer-name').textContent = peerName;
+            document.getElementById('wa-call-timer').textContent = 'Ringing...';
+
+            isMicMuted = false;
+            isCamOff = !isVideo;
+            document.getElementById('btn-toggle-mic').classList.remove('active-toggle');
+            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', !isVideo);
+
+            if (isVideo) {
+                document.getElementById('remote-video').style.display = 'block';
+                document.getElementById('local-video').style.display = 'block';
+                document.getElementById('wa-audio-center').style.display = 'none';
+            } else {
+                document.getElementById('remote-video').style.display = 'none';
+                document.getElementById('local-video').style.display = 'none';
+                const audioCenter = document.getElementById('wa-audio-center');
+                audioCenter.style.display = 'flex';
+                const audioAvatar = document.getElementById('wa-audio-avatar');
+                if (friendAvatarData) {
+                    audioAvatar.innerHTML = `<img src="${friendAvatarData}" alt="Peer">`;
+                } else {
+                    audioAvatar.textContent = peerName.charAt(0).toUpperCase();
+                }
+            }
+        }
+
+        function startCallTimer() {
+            clearInterval(callTimerInterval);
+            callSeconds = 0;
+            document.getElementById('wa-call-timer').textContent = '00:00';
+            callTimerInterval = setInterval(() => {
+                callSeconds++;
+                const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                const secs = String(callSeconds % 60).padStart(2, '0');
+                document.getElementById('wa-call-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
         async function startVoiceCall() {
             if (!conn || !conn.open) {
-                renderMsg("Cannot call: User is offline.", "system");
+                renderSystemMsg('Cannot call: User is offline.');
                 return;
             }
-            isVideoCallActive = false;
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
-                document.getElementById('video-section').style.display = 'block';
-                document.getElementById('local-video').style.display = 'none'; // Hide own video preview for voice calls
-                
-                activeCall = peer.call(conn.peer, localStream);
+                setupCallScreenUI(conn.peer, false);
+                activeCall = peer.call(conn.peer, localStream, { metadata: { video: false } });
                 handleCall(activeCall, false);
             } catch (err) {
-                alert("Microphone permission denied or unavailable.");
+                alert('Microphone permission denied or unavailable.');
             }
         }
 
         async function startVideoCall() {
             if (!conn || !conn.open) {
-                renderMsg("Cannot call: User is offline.", "system");
+                renderSystemMsg('Cannot call: User is offline.');
                 return;
             }
-            isVideoCallActive = true;
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
                 document.getElementById('local-video').srcObject = localStream;
-                document.getElementById('local-video').style.display = 'block';
-                document.getElementById('video-section').style.display = 'block';
-                
-                activeCall = peer.call(conn.peer, localStream);
+                setupCallScreenUI(conn.peer, true);
+                activeCall = peer.call(conn.peer, localStream, { metadata: { video: true } });
                 handleCall(activeCall, true);
             } catch (err) {
-                alert("Camera/Microphone permission denied or unavailable.");
+                alert('Camera/Microphone permission denied or unavailable.');
             }
         }
 
         async function acceptCall() {
             document.getElementById('call-modal').style.display = 'none';
             try {
-                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-                document.getElementById('local-video').srcObject = localStream;
-                document.getElementById('local-video').style.display = 'block';
-                document.getElementById('video-section').style.display = 'block';
-                
+                localStream = await navigator.mediaDevices.getUserMedia({ video: incomingCallIsVideo, audio: true });
+                if (incomingCallIsVideo) {
+                    document.getElementById('local-video').srcObject = localStream;
+                }
+                setupCallScreenUI(incomingCallObj.peer, incomingCallIsVideo);
                 activeCall = incomingCallObj;
                 activeCall.answer(localStream);
-                handleCall(activeCall, true);
+                handleCall(activeCall, incomingCallIsVideo);
             } catch (err) {
-                alert("Media permissions are required to answer calls.");
+                alert('Media permissions are required to answer calls.');
             }
         }
 
@@ -860,18 +1766,31 @@
         function handleCall(call, isVideo) {
             call.on('stream', stream => {
                 document.getElementById('remote-video').srcObject = stream;
-                
-                // 6. Track Video Calls ("video_call_started") - Triggered upon successful stream connection if video is active
-                if (isVideo) {
-                    safeTrackEvent('video_call_started');
-                }
+                startCallTimer();
+                if (isVideo) safeTrackEvent('video_call_started');
             });
-            call.on('close', () => {
-                endCall();
-            });
+            call.on('close', () => endCall());
+        }
+
+        function toggleCallMic() {
+            if (!localStream) return;
+            isMicMuted = !isMicMuted;
+            localStream.getAudioTracks().forEach(track => track.enabled = !isMicMuted);
+            document.getElementById('btn-toggle-mic').classList.toggle('active-toggle', isMicMuted);
+        }
+
+        function toggleCallCamera() {
+            if (!localStream) return;
+            const videoTracks = localStream.getVideoTracks();
+            if (!videoTracks.length) return;
+            isCamOff = !isCamOff;
+            videoTracks.forEach(track => track.enabled = !isCamOff);
+            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', isCamOff);
+            document.getElementById('local-video').style.opacity = isCamOff ? '0.2' : '1';
         }
 
         function endCall() {
+            clearInterval(callTimerInterval);
             if (activeCall) {
                 activeCall.close();
                 activeCall = null;
