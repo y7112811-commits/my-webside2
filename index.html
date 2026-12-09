@@ -176,7 +176,7 @@
             min-height: 16px;
         }
 
-        /* Join Request Banner / Card */
+        /* Join Request Banner */
         .join-request-box {
             display: none;
             background: rgba(124, 58, 237, 0.16);
@@ -201,10 +201,7 @@
             font-size: 13.5px;
         }
 
-        .join-req-actions {
-            display: flex;
-            gap: 8px;
-        }
+        .join-req-actions { display: flex; gap: 8px; }
 
         .btn-req-accept {
             background: #10B981;
@@ -228,7 +225,7 @@
             cursor: pointer;
         }
 
-        /* Instagram Threads Bar (Group + Separate User Chats + Add User) */
+        /* Separate User Threads Bar */
         .threads-bar {
             display: flex;
             align-items: center;
@@ -237,6 +234,7 @@
             padding-bottom: 10px;
             margin-bottom: 10px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
+            min-height: 38px;
         }
         .threads-bar::-webkit-scrollbar { height: 3px; }
         .threads-bar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
@@ -255,7 +253,6 @@
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s;
-            position: relative;
         }
 
         .thread-pill.active {
@@ -273,31 +270,38 @@
             border-radius: 10px;
         }
 
-        .add-peer-inline {
+        /* P2P Request Input Row */
+        .p2p-request-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             margin-bottom: 10px;
         }
 
-        .add-peer-inline input {
+        .p2p-request-row input {
             margin: 0 !important;
-            padding: 8px 12px !important;
+            padding: 9px 13px !important;
             font-size: 13px !important;
-            border-radius: 12px !important;
+            border-radius: 13px !important;
         }
 
-        .add-peer-btn {
-            background: rgba(6, 182, 212, 0.18);
-            border: 1px solid rgba(6, 182, 212, 0.4);
+        .p2p-req-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(6, 182, 212, 0.16);
+            border: 1px solid rgba(6, 182, 212, 0.45);
             color: var(--accent);
-            border-radius: 12px;
+            border-radius: 13px;
             padding: 8px 12px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
         }
+        .p2p-req-btn:hover { background: rgba(6, 182, 212, 0.26); transform: scale(1.02); }
+        .p2p-req-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
 
         /* Chat Header */
         .chat-header {
@@ -309,16 +313,8 @@
             margin-bottom: 12px;
         }
         
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 6px;
-        }
+        .user-info { display: flex; align-items: center; gap: 11px; }
+        .header-actions { display: flex; gap: 6px; }
 
         .avatar {
             width: 42px;
@@ -333,96 +329,47 @@
             position: relative;
             flex-shrink: 0;
         }
-
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-        }
+        .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
         .status-dot {
-            width: 11px;
-            height: 11px;
-            background: #10B981;
-            border: 2px solid var(--bg-dark);
-            border-radius: 50%;
-            position: absolute;
-            bottom: 0;
-            right: 0;
+            width: 11px; height: 11px; background: #10B981;
+            border: 2px solid var(--bg-dark); border-radius: 50%;
+            position: absolute; bottom: 0; right: 0;
         }
         .status-dot.offline { background: #EF4444; }
 
-        .conn-quality {
-            font-size: 11px;
-            color: #94A3B8;
-        }
+        .conn-quality { font-size: 11px; color: #94A3B8; }
 
         /* Instagram Vector Buttons */
         .ig-icon-btn {
-            background: transparent;
-            border: none;
-            color: #F8FAFC;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.15s;
-            flex-shrink: 0;
+            background: transparent; border: none; color: #F8FAFC;
+            width: 38px; height: 38px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: background 0.2s, transform 0.15s; flex-shrink: 0;
         }
         .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.06); }
         .ig-icon-btn svg {
-            width: 21px;
-            height: 21px;
-            stroke: currentColor;
-            stroke-width: 1.9;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.9;
+            fill: none; stroke-linecap: round; stroke-linejoin: round;
         }
 
         /* Chat Box */
         #chat-box { 
-            height: 300px; 
-            overflow-y: auto; 
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            padding-right: 4px;
-            margin-bottom: 12px;
-            scroll-behavior: smooth;
+            height: 300px; overflow-y: auto; display: flex; flex-direction: column;
+            gap: 9px; padding-right: 4px; margin-bottom: 12px; scroll-behavior: smooth;
         }
         #chat-box::-webkit-scrollbar { width: 4px; }
         #chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
 
-        .sender-label {
-            font-size: 10.5px;
-            color: #94A3B8;
-            margin-bottom: 2px;
-            padding-left: 4px;
-        }
-
-        .msg-wrapper {
-            display: flex;
-            flex-direction: column;
-            max-width: 80%;
-            position: relative;
-        }
+        .msg-wrapper { display: flex; flex-direction: column; max-width: 80%; position: relative; }
         .msg-wrapper.you { align-self: flex-end; align-items: flex-end; }
         .msg-wrapper.friend { align-self: flex-start; align-items: flex-start; }
 
         .msg-row { display: flex; align-items: center; gap: 6px; }
 
         .msg { 
-            padding: 10px 14px; 
-            border-radius: 20px; 
-            font-size: 14px;
-            line-height: 1.4;
-            word-wrap: break-word;
-            animation: slideIn 0.22s ease-out forwards;
+            padding: 10px 14px; border-radius: 20px; font-size: 14px;
+            line-height: 1.4; word-wrap: break-word; animation: slideIn 0.22s ease-out forwards;
         }
 
         @keyframes slideIn {
@@ -432,104 +379,58 @@
         
         .msg-you {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-bottom-right-radius: 4px;
-            color: #fff;
+            border-bottom-right-radius: 4px; color: #fff;
         }
 
         .msg-friend {
             background: rgba(255, 255, 255, 0.11);
             border: 1px solid rgba(255,255,255,0.06);
-            border-bottom-left-radius: 4px;
-            color: #F1F5F9;
+            border-bottom-left-radius: 4px; color: #F1F5F9;
         }
 
         .msg-unsent {
             background: transparent !important;
             border: 1px dashed rgba(255, 255, 255, 0.2) !important;
-            color: #94A3B8 !important;
-            font-style: italic;
-            font-size: 12px;
-            padding: 6px 12px;
+            color: #94A3B8 !important; font-style: italic; font-size: 12px; padding: 6px 12px;
         }
 
         .msg-system {
-            align-self: center;
-            background: rgba(0, 0, 0, 0.35);
-            color: #94A3B8;
-            font-size: 11.5px;
-            padding: 5px 12px;
-            border-radius: 12px;
-            max-width: 90%;
-            text-align: center;
+            align-self: center; background: rgba(0, 0, 0, 0.35); color: #94A3B8;
+            font-size: 11.5px; padding: 5px 12px; border-radius: 12px; max-width: 90%; text-align: center;
         }
 
         .unsend-btn {
-            opacity: 0;
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #94A3B8;
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 10px;
-            cursor: pointer;
+            opacity: 0; background: rgba(255, 255, 255, 0.08); border: none; color: #94A3B8;
+            font-size: 11px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
             transition: opacity 0.2s, color 0.2s;
         }
         .msg-wrapper.you:hover .unsend-btn { opacity: 1; }
         .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); }
 
-        .msg-img-grid {
-            display: grid;
-            gap: 4px;
-            border-radius: 14px;
-            overflow: hidden;
-        }
+        .msg-img-grid { display: grid; gap: 4px; border-radius: 14px; overflow: hidden; }
         .msg-img-grid.multi { grid-template-columns: repeat(2, 1fr); }
-        .msg-img-grid img {
-            width: 100%;
-            max-height: 210px;
-            object-fit: cover;
-            cursor: pointer;
-            display: block;
-        }
+        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; }
 
         .view-once-pill {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 9px 13px;
-            border-radius: 18px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            border: 1px solid rgba(255,255,255,0.2);
+            display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 18px;
+            cursor: pointer; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);
         }
         .view-once-pill.opened { opacity: 0.55; cursor: default; font-weight: 400; font-style: italic; }
         .once-circle {
-            width: 20px; height: 20px; border-radius: 50%;
-            border: 1.8px dashed currentColor;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 11px; font-weight: 800;
+            width: 20px; height: 20px; border-radius: 50%; border: 1.8px dashed currentColor;
+            display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
         }
 
-        .voice-bubble audio {
-            height: 30px;
-            width: 180px;
-            filter: invert(1) hue-rotate(180deg);
-        }
+        .voice-bubble audio { height: 30px; width: 180px; filter: invert(1) hue-rotate(180deg); }
         .voice-tag { font-size: 10px; opacity: 0.75; display: block; margin-top: 2px; }
 
         .typing-indicator {
-            display: none;
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 10px 14px;
-            border-radius: 18px;
-            border-bottom-left-radius: 4px;
+            display: none; align-self: flex-start; background: rgba(255, 255, 255, 0.1);
+            padding: 10px 14px; border-radius: 18px; border-bottom-left-radius: 4px;
         }
         .typing-indicator span {
-            display: inline-block; width: 6px; height: 6px;
-            background: var(--accent); border-radius: 50%; margin: 0 2px;
-            animation: typingBounce 1.4s infinite ease-in-out both;
+            display: inline-block; width: 6px; height: 6px; background: var(--accent);
+            border-radius: 50%; margin: 0 2px; animation: typingBounce 1.4s infinite ease-in-out both;
         }
         .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
         .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
@@ -539,38 +440,26 @@
         }
 
         .ig-input-bar {
-            display: flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 26px;
-            padding: 4px 6px 4px 10px;
-            gap: 4px;
+            display: flex; align-items: center; background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 4px 6px 4px 10px; gap: 4px;
         }
         .ig-input-bar input[type="text"] {
-            background: transparent; border: none; margin: 0;
-            padding: 8px 6px; font-size: 14px; box-shadow: none !important;
+            background: transparent; border: none; margin: 0; padding: 8px 6px; font-size: 14px; box-shadow: none !important;
         }
 
         /* Drawers for Staging & Voice Changer */
         .staging-bar, .voice-recorder-bar {
-            display: none;
-            flex-direction: column;
-            gap: 9px;
-            background: rgba(15, 23, 42, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 18px;
-            padding: 11px 13px;
-            margin-bottom: 10px;
+            display: none; flex-direction: column; gap: 9px; background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 18px; padding: 11px 13px; margin-bottom: 10px;
         }
         .staging-thumbs { display: flex; gap: 8px; overflow-x: auto; }
         .staging-thumbs img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; }
         .staging-actions, .rec-top { display: flex; align-items: center; justify-content: space-between; }
 
         .view-once-toggle {
-            display: flex; align-items: center; gap: 6px;
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
-            color: #E2E8F0; padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2); color: #E2E8F0; padding: 5px 11px;
+            border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer;
         }
         .view-once-toggle.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: var(--accent); }
 
@@ -593,8 +482,7 @@
         }
         .wa-incoming-card {
             background: #1F2C34; padding: 32px 26px; border-radius: 28px;
-            text-align: center; width: 90%; max-width: 340px;
-            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center; width: 90%; max-width: 340px; border: 1px solid rgba(255,255,255,0.08);
         }
         .wa-incoming-avatar {
             width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 12px;
@@ -686,24 +574,24 @@
             <div class="status-subtext" id="setup-status"></div>
         </div>
 
-        <!-- Step 2: Connect to First Friend (or wait for incoming request) -->
+        <!-- Step 2: Initial P2P Join Request -->
         <div id="connect-section" style="display:none;">
             <div class="status-subtext" id="my-online-badge" style="margin-bottom:10px; color:#10B981; font-weight:600;"></div>
-            <input type="text" id="friend-id" placeholder="Enter Friend's ID to send join request" onkeypress="if(event.key==='Enter') requestJoinPeer()">
-            <button class="primary-btn" onclick="requestJoinPeer()">Send Join Request</button>
-            <div class="status-subtext" id="connect-status">Waiting for connections or requests...</div>
+            <input type="text" id="friend-id" placeholder="Enter User ID to send P2P join request" onkeypress="if(event.key==='Enter') requestJoinPeer()">
+            <button class="primary-btn" onclick="requestJoinPeer()">Send P2P Join Request</button>
+            <div class="status-subtext" id="connect-status">Direct P2P only · Waiting for join request or incoming request...</div>
         </div>
 
-        <!-- Step 3: Multi-User Chat (Group + Separate Chats) -->
+        <!-- Step 3: Separate 1-on-1 P2P User Chats -->
         <div id="chat-section" style="display:none;">
-            <!-- Incoming Join Request Box -->
+            <!-- Incoming P2P Join Request Box -->
             <div class="join-request-box" id="join-request-box">
                 <div class="join-req-top">
                     <div class="join-req-info">
                         <div class="avatar" id="req-avatar" style="width:36px;height:36px;font-size:14px;">?</div>
                         <div>
                             <div style="font-weight:700;" id="req-peer-name">User</div>
-                            <div style="font-size:11.5px; color:#CBD5E1;">Requested to join your chat</div>
+                            <div style="font-size:11.5px; color:#CBD5E1;">Direct P2P request to join you</div>
                         </div>
                     </div>
                     <div class="join-req-actions">
@@ -713,30 +601,34 @@
                 </div>
             </div>
 
-            <!-- Thread Switcher: Group Chat + Separate User Chats -->
-            <div class="threads-bar" id="threads-bar">
-                <button class="thread-pill active" id="pill-group" onclick="switchThread('group')">
-                    Group Chat <span class="unread-badge" id="badge-group" style="display:none;">0</span>
+            <!-- Separate User Chat Tabs -->
+            <div class="threads-bar" id="threads-bar"></div>
+
+            <!-- Direct P2P Request Icon + Input -->
+            <div class="p2p-request-row">
+                <input type="text" id="add-peer-id" placeholder="User ID for P2P join request..." onkeypress="if(event.key==='Enter') sendP2PRequestFromBar()">
+                <button class="p2p-req-btn" onclick="sendP2PRequestFromBar()" title="Send Direct P2P Join Request">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                    <span>P2P Request</span>
                 </button>
             </div>
 
-            <!-- Add Another User to Chat -->
-            <div class="add-peer-inline">
-                <input type="text" id="add-peer-id" placeholder="Add another user ID..." onkeypress="if(event.key==='Enter') addAnotherUser()">
-                <button class="add-peer-btn" onclick="addAnotherUser()">+ Invite</button>
-            </div>
-
-            <!-- Active Thread Header -->
+            <!-- Active User Header -->
             <div class="chat-header">
                 <div class="user-info">
                     <div class="avatar" id="active-avatar">
-                        <span id="active-avatar-letter">G</span>
-                        <img id="active-avatar-img" style="display:none;" alt="Active">
-                        <div class="status-dot" id="status-indicator"></div>
+                        <span id="active-avatar-letter">?</span>
+                        <img id="active-avatar-img" style="display:none;" alt="User">
+                        <div class="status-dot offline" id="status-indicator"></div>
                     </div>
                     <div>
-                        <div style="font-weight: 700; font-size: 15px;" id="active-thread-title">Group Chat</div>
-                        <div class="conn-quality" id="active-thread-subtitle">0 members online</div>
+                        <div style="font-weight: 700; font-size: 15px;" id="active-thread-title">Select a User</div>
+                        <div class="conn-quality" id="active-thread-subtitle">Direct P2P</div>
                     </div>
                 </div>
 
@@ -842,7 +734,7 @@
     <!-- WhatsApp-Style Fullscreen Call UI -->
     <div id="video-section">
         <div class="wa-call-top">
-            <div class="wa-e2e-badge">End-to-end encrypted</div>
+            <div class="wa-e2e-badge">P2P encrypted</div>
             <h3 class="wa-call-name" id="wa-call-peer-name">Friend</h3>
             <div class="wa-call-timer" id="wa-call-timer">Calling...</div>
         </div>
@@ -878,7 +770,7 @@
         <div class="wa-incoming-card">
             <div class="wa-incoming-avatar" id="incoming-avatar">?</div>
             <h3 id="incoming-caller-name" style="margin:0 0 6px; font-size:22px;">Incoming Call</h3>
-            <p id="incoming-call-type" style="margin:0; color:#8696A0; font-size:14px;">ChatingFly Call</p>
+            <p id="incoming-call-type" style="margin:0; color:#8696A0; font-size:14px;">ChatingFly P2P Call</p>
             <div class="wa-call-actions">
                 <button class="wa-circle-btn wa-decline" onclick="declineCall()" title="Decline">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -911,17 +803,14 @@
         let peer = null;
         let myAvatarData = null;
 
-        // Multi-user state: peerId -> { conn, avatar, online, unread }
+        // Direct 1-on-1 P2P peers only (No group chat)
         const peers = {};
-        // Message history per thread: threadId ('group' or peerId) -> array of message objects
-        const threads = { group: [] };
-        let activeThread = 'group';
+        const threads = {};
+        let activeThread = null;
 
-        // Pending join requests queue: [{ conn, avatar }]
         const joinRequestQueue = [];
         let currentJoinReq = null;
 
-        // Call state
         let incomingCallObj = null;
         let incomingCallIsVideo = true;
         let localStream = null;
@@ -931,7 +820,6 @@
         let isMicMuted = false;
         let isCamOff = false;
 
-        // Staging & Voice state
         let stagedImages = [];
         let isViewOnce = false;
         let mediaRecorder = null;
@@ -982,12 +870,11 @@
             reader.readAsDataURL(file);
         }
 
-        // Fast cross-browser STUN configuration
         function startNode() {
             const id = document.getElementById('my-id').value.trim();
             if (!id) return;
             myId = id;
-            document.getElementById('setup-status').textContent = 'Connecting to signaling & STUN servers...';
+            document.getElementById('setup-status').textContent = 'Starting P2P node...';
 
             peer = new Peer(id, {
                 config: {
@@ -1003,25 +890,23 @@
             peer.on('open', () => {
                 document.getElementById('setup').style.display = 'none';
                 document.getElementById('connect-section').style.display = 'block';
-                document.getElementById('my-online-badge').textContent = `Online as @${myId}`;
+                document.getElementById('my-online-badge').textContent = `P2P Node Active: @${myId}`;
                 safeTrackEvent('Go online');
             });
 
             peer.on('error', err => {
-                document.getElementById('setup-status').textContent = `Connection issue: ${err.type || 'Try another ID'}`;
+                document.getElementById('setup-status').textContent = `P2P error: ${err.type || 'Try another ID'}`;
             });
 
-            // Incoming connection -> Show "Request to Join" prompt
             peer.on('connection', conn => {
                 handleIncomingJoinRequest(conn);
             });
 
-            // Incoming audio/video call
             peer.on('call', call => {
                 incomingCallObj = call;
                 incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
-                document.getElementById('incoming-caller-name').textContent = call.peer;
-                document.getElementById('incoming-call-type').textContent = incomingCallIsVideo ? 'Incoming Video Call' : 'Incoming Audio Call';
+                document.getElementById('incoming-caller-name').textContent = `@${call.peer}`;
+                document.getElementById('incoming-call-type').textContent = incomingCallIsVideo ? 'Incoming P2P Video Call' : 'Incoming P2P Audio Call';
                 const incAvatar = document.getElementById('incoming-avatar');
                 if (peers[call.peer] && peers[call.peer].avatar) {
                     incAvatar.innerHTML = `<img src="${peers[call.peer].avatar}" alt="Caller">`;
@@ -1032,7 +917,6 @@
             });
         }
 
-        // Receiver sees "Request to Join" with Accept / Decline
         function handleIncomingJoinRequest(conn) {
             let reqAvatar = null;
             conn.on('data', data => {
@@ -1052,7 +936,6 @@
             currentJoinReq = joinRequestQueue.shift();
             const peerName = currentJoinReq.conn.peer;
 
-            // Ensure chat section is visible so receiver can accept/decline right away
             document.getElementById('connect-section').style.display = 'none';
             document.getElementById('chat-section').style.display = 'block';
 
@@ -1088,24 +971,23 @@
             processJoinQueue();
         }
 
-        // Sender initiates Join Request
         function requestJoinPeer() {
             const fid = document.getElementById('friend-id').value.trim();
             if (!fid || fid === myId) return;
-            document.getElementById('connect-status').textContent = `Sending join request to @${fid}...`;
+            document.getElementById('connect-status').textContent = `Sending direct P2P join request to @${fid}...`;
             safeTrackEvent('conect_frind');
-            initiateOutgoingRequest(fid, false);
+            initiateDirectP2PRequest(fid, false);
         }
 
-        function addAnotherUser() {
+        function sendP2PRequestFromBar() {
             const input = document.getElementById('add-peer-id');
             const fid = input.value.trim();
             if (!fid || fid === myId) return;
             input.value = '';
-            initiateOutgoingRequest(fid, true);
+            initiateDirectP2PRequest(fid, true);
         }
 
-        function initiateOutgoingRequest(fid, isAdditional) {
+        function initiateDirectP2PRequest(fid, isFromChatBar) {
             if (peers[fid] && peers[fid].conn && peers[fid].conn.open) {
                 switchThread(fid);
                 return;
@@ -1116,10 +998,12 @@
 
             conn.on('open', () => {
                 conn.send({ type: 'join_request', avatar: myAvatarData });
-                if (!isAdditional) {
-                    document.getElementById('connect-status').textContent = `Waiting for @${fid} to accept your join request...`;
+                if (!isFromChatBar) {
+                    document.getElementById('connect-status').textContent = `P2P join request sent to @${fid}. Waiting for acceptance...`;
                 } else {
-                    addSystemMessage('group', `Join request sent to @${fid}. Waiting for acceptance...`);
+                    ensureThread(fid);
+                    switchThread(fid);
+                    addSystemMessage(fid, `Direct P2P join request sent to @${fid}. Waiting for acceptance...`);
                 }
             });
 
@@ -1132,8 +1016,8 @@
                     switchThread(fid);
                     confetti({ particleCount: 80, spread: 65, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
                 } else if (data.type === 'join_declined') {
-                    document.getElementById('connect-status').textContent = `@${fid} declined the join request.`;
-                    addSystemMessage('group', `@${fid} declined your join request.`);
+                    document.getElementById('connect-status').textContent = `@${fid} declined your P2P join request.`;
+                    if (threads[fid]) addSystemMessage(fid, `@${fid} declined your P2P join request.`);
                     conn.close();
                 } else if (peers[fid] && peers[fid].accepted) {
                     handlePeerData(fid, data);
@@ -1141,24 +1025,12 @@
             });
 
             conn.on('error', () => {
-                document.getElementById('connect-status').textContent = `Could not reach @${fid}. Check ID and try again.`;
+                document.getElementById('connect-status').textContent = `Direct P2P connection failed with @${fid}.`;
             });
         }
 
-        function registerAcceptedPeer(peerId, conn, avatar, isReceiver) {
-            peers[peerId] = {
-                conn,
-                avatar: avatar || null,
-                online: true,
-                accepted: true,
-                unread: 0
-            };
-
-            if (!threads[peerId]) {
-                threads[peerId] = [];
-            }
-
-            // Create separate thread pill in top bar
+        function ensureThread(peerId) {
+            if (!threads[peerId]) threads[peerId] = [];
             if (!document.getElementById(`pill-${peerId}`)) {
                 const pill = document.createElement('button');
                 pill.className = 'thread-pill';
@@ -1167,36 +1039,40 @@
                 pill.innerHTML = `@${peerId} <span class="unread-badge" id="badge-${peerId}" style="display:none;">0</span>`;
                 document.getElementById('threads-bar').appendChild(pill);
             }
+        }
+
+        function registerAcceptedPeer(peerId, conn, avatar, isReceiver) {
+            peers[peerId] = {
+                conn,
+                avatar: avatar || (peers[peerId] ? peers[peerId].avatar : null),
+                online: true,
+                accepted: true
+            };
+            ensureThread(peerId);
 
             conn.on('close', () => {
                 if (peers[peerId]) peers[peerId].online = false;
-                addSystemMessage('group', `@${peerId} went offline.`);
-                if (threads[peerId]) addSystemMessage(peerId, `@${peerId} went offline.`);
-                updateHeaderUI();
+                addSystemMessage(peerId, `P2P connection closed. @${peerId} went offline.`);
+                if (activeThread === peerId) updateHeaderUI();
             });
 
             conn.on('error', () => {
                 if (peers[peerId]) peers[peerId].online = false;
-                updateHeaderUI();
+                if (activeThread === peerId) updateHeaderUI();
             });
 
-            const joinText = isReceiver ? `@${peerId} joined the chat.` : `Connected with @${peerId}.`;
-            addSystemMessage('group', joinText);
-            addSystemMessage(peerId, joinText);
+            addSystemMessage(peerId, isReceiver ? `Accepted @${peerId}'s P2P join request.` : `Connected via direct P2P with @${peerId}.`);
             safeTrackEvent('chat_started');
             updateHeaderUI();
         }
 
-        function switchThread(threadId) {
-            activeThread = threadId;
+        function switchThread(peerId) {
+            activeThread = peerId;
             document.querySelectorAll('.thread-pill').forEach(p => p.classList.remove('active'));
-            const activePill = document.getElementById(`pill-${threadId}`);
+            const activePill = document.getElementById(`pill-${peerId}`);
             if (activePill) activePill.classList.add('active');
 
-            if (peers[threadId]) {
-                peers[threadId].unread = 0;
-            }
-            const badge = document.getElementById(`badge-${threadId}`);
+            const badge = document.getElementById(`badge-${peerId}`);
             if (badge) {
                 badge.style.display = 'none';
                 badge.textContent = '0';
@@ -1214,90 +1090,59 @@
             const imgEl = document.getElementById('active-avatar-img');
             const dotEl = document.getElementById('status-indicator');
 
-            const onlineCount = Object.values(peers).filter(p => p.online && p.accepted).length;
-
-            if (activeThread === 'group') {
-                titleEl.textContent = 'Group Chat';
-                subEl.textContent = `${onlineCount} user${onlineCount === 1 ? '' : 's'} connected`;
+            if (!activeThread) {
+                titleEl.textContent = 'Select a User';
+                subEl.textContent = 'Direct P2P';
                 callActions.style.display = 'none';
+                dotEl.classList.add('offline');
+                return;
+            }
+
+            const info = peers[activeThread];
+            const isOnline = !!(info && info.accepted && info.online);
+            titleEl.textContent = `@${activeThread}`;
+            subEl.textContent = isOnline ? 'Direct P2P · Online' : 'Offline';
+            callActions.style.display = isOnline ? 'flex' : 'none';
+            dotEl.classList.toggle('offline', !isOnline);
+
+            if (info && info.avatar) {
+                imgEl.src = info.avatar;
+                imgEl.style.display = 'block';
+                letterEl.style.display = 'none';
+            } else {
                 imgEl.style.display = 'none';
                 letterEl.style.display = 'block';
-                letterEl.textContent = 'G';
-                dotEl.classList.toggle('offline', onlineCount === 0);
-            } else {
-                const info = peers[activeThread];
-                titleEl.textContent = `@${activeThread}`;
-                subEl.textContent = info && info.online ? 'Active now · Separate chat' : 'Offline';
-                callActions.style.display = 'flex';
-                dotEl.classList.toggle('offline', !(info && info.online));
-
-                if (info && info.avatar) {
-                    imgEl.src = info.avatar;
-                    imgEl.style.display = 'block';
-                    letterEl.style.display = 'none';
-                } else {
-                    imgEl.style.display = 'none';
-                    letterEl.style.display = 'block';
-                    letterEl.textContent = activeThread.charAt(0).toUpperCase();
-                }
+                letterEl.textContent = activeThread.charAt(0).toUpperCase();
             }
         }
 
         function handlePeerData(fromPeerId, data) {
-            // Determine target thread: if data.scope === 'group', store in group; else store in 1-on-1 thread with fromPeerId
-            const targetThread = data.scope === 'group' ? 'group' : fromPeerId;
-
             if (data.type === 'text') {
                 hideTyping();
-                pushMessage(targetThread, {
-                    id: data.id,
-                    kind: 'text',
-                    sender: 'friend',
-                    fromName: fromPeerId,
-                    text: data.text,
-                    unsent: false
-                });
+                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false });
                 playPopSound();
             } else if (data.type === 'images') {
                 hideTyping();
-                pushMessage(targetThread, {
-                    id: data.id,
-                    kind: 'images',
-                    sender: 'friend',
-                    fromName: fromPeerId,
-                    images: data.images,
-                    viewOnce: data.viewOnce,
-                    opened: false,
-                    unsent: false
-                });
+                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, unsent: false });
                 playPopSound();
             } else if (data.type === 'audio') {
                 hideTyping();
-                pushMessage(targetThread, {
-                    id: data.id,
-                    kind: 'audio',
-                    sender: 'friend',
-                    fromName: fromPeerId,
-                    audio: data.audio,
-                    effect: data.effect,
-                    unsent: false
-                });
+                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, unsent: false });
                 playPopSound();
             } else if (data.type === 'unsend') {
-                markMessageUnsentInThread(targetThread, data.id);
+                markMessageUnsentInThread(fromPeerId, data.id);
             } else if (data.type === 'typing') {
-                if (activeThread === targetThread) showTyping();
+                if (activeThread === fromPeerId) showTyping();
             }
         }
 
-        function pushMessage(threadId, msgObj) {
-            if (!threads[threadId]) threads[threadId] = [];
-            threads[threadId].push(msgObj);
-
-            if (activeThread === threadId) {
+        function pushMessage(peerId, msgObj) {
+            ensureThread(peerId);
+            threads[peerId].push(msgObj);
+            if (activeThread === peerId) {
                 renderActiveThreadMessages();
             } else {
-                const badge = document.getElementById(`badge-${threadId}`);
+                const badge = document.getElementById(`badge-${peerId}`);
                 if (badge) {
                     const count = (parseInt(badge.textContent, 10) || 0) + 1;
                     badge.textContent = count;
@@ -1306,28 +1151,20 @@
             }
         }
 
-        function addSystemMessage(threadId, text) {
-            if (!threads[threadId]) threads[threadId] = [];
-            threads[threadId].push({
+        function addSystemMessage(peerId, text) {
+            ensureThread(peerId);
+            threads[peerId].push({
                 id: 'sys_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
                 kind: 'system',
                 text
             });
-            if (activeThread === threadId) renderActiveThreadMessages();
+            if (activeThread === peerId) renderActiveThreadMessages();
         }
 
-        function getTargetConnections() {
-            if (activeThread === 'group') {
-                return Object.entries(peers)
-                    .filter(([_, p]) => p.accepted && p.conn && p.conn.open)
-                    .map(([id, p]) => ({ id, conn: p.conn }));
-            } else {
-                const p = peers[activeThread];
-                if (p && p.accepted && p.conn && p.conn.open) {
-                    return [{ id: activeThread, conn: p.conn }];
-                }
-                return [];
-            }
+        function getActiveConnection() {
+            if (!activeThread || !peers[activeThread]) return null;
+            const p = peers[activeThread];
+            return (p.accepted && p.conn && p.conn.open) ? p.conn : null;
         }
 
         function generateMsgId() {
@@ -1337,42 +1174,32 @@
         function sendMessage() {
             const input = document.getElementById('msg-input');
             const text = input.value.trim();
-            if (!text) return;
+            if (!text || !activeThread) return;
 
-            const targets = getTargetConnections();
-            if (!targets.length) {
-                addSystemMessage(activeThread, 'No active connection in this chat.');
+            const conn = getActiveConnection();
+            if (!conn) {
+                addSystemMessage(activeThread, 'Cannot send: User is offline.');
                 return;
             }
 
             const msgId = generateMsgId();
-            const scope = activeThread === 'group' ? 'group' : 'direct';
-            targets.forEach(t => t.conn.send({ type: 'text', text, id: msgId, scope }));
-
-            pushMessage(activeThread, {
-                id: msgId,
-                kind: 'text',
-                sender: 'you',
-                fromName: myId,
-                text,
-                unsent: false
-            });
+            conn.send({ type: 'text', text, id: msgId });
+            pushMessage(activeThread, { id: msgId, kind: 'text', sender: 'you', text, unsent: false });
             input.value = '';
             safeTrackEvent('message_sent');
         }
 
         function unsendMessage(msgId) {
-            const targets = getTargetConnections();
-            const scope = activeThread === 'group' ? 'group' : 'direct';
-            targets.forEach(t => t.conn.send({ type: 'unsend', id: msgId, scope }));
+            const conn = getActiveConnection();
+            if (conn) conn.send({ type: 'unsend', id: msgId });
             markMessageUnsentInThread(activeThread, msgId);
         }
 
-        function markMessageUnsentInThread(threadId, msgId) {
-            const list = threads[threadId] || [];
+        function markMessageUnsentInThread(peerId, msgId) {
+            const list = threads[peerId] || [];
             const item = list.find(m => m.id === msgId);
             if (item) item.unsent = true;
-            if (activeThread === threadId) renderActiveThreadMessages();
+            if (activeThread === peerId) renderActiveThreadMessages();
         }
 
         // Multiple Image Staging + View Once
@@ -1418,36 +1245,27 @@
         }
 
         function sendStagedImages() {
-            if (!stagedImages.length) return;
-            const targets = getTargetConnections();
-            if (!targets.length) {
-                addSystemMessage(activeThread, 'No active connection to send photos.');
+            if (!stagedImages.length || !activeThread) return;
+            const conn = getActiveConnection();
+            if (!conn) {
+                addSystemMessage(activeThread, 'Cannot send photos: User is offline.');
                 return;
             }
 
             const msgId = generateMsgId();
-            const scope = activeThread === 'group' ? 'group' : 'direct';
-            const payload = { type: 'images', images: stagedImages, viewOnce: isViewOnce, id: msgId, scope };
-            targets.forEach(t => t.conn.send(payload));
-
+            conn.send({ type: 'images', images: stagedImages, viewOnce: isViewOnce, id: msgId });
             pushMessage(activeThread, {
-                id: msgId,
-                kind: 'images',
-                sender: 'you',
-                fromName: myId,
-                images: [...stagedImages],
-                viewOnce: isViewOnce,
-                opened: false,
-                unsent: false
+                id: msgId, kind: 'images', sender: 'you',
+                images: [...stagedImages], viewOnce: isViewOnce, opened: false, unsent: false
             });
             safeTrackEvent('photo_shared');
             cancelStaging();
         }
 
-        // Voice Recording + Real-Time Voice Changer
+        // Voice Recording + Voice Changer
         async function startVoiceRecording() {
-            if (!getTargetConnections().length) {
-                addSystemMessage(activeThread, 'No active connection for voice message.');
+            if (!getActiveConnection()) {
+                addSystemMessage(activeThread, 'Cannot record: User is offline.');
                 return;
             }
             try {
@@ -1466,21 +1284,15 @@
                     const rawBlob = new Blob(recordedChunks, { type: 'audio/webm' });
                     const processedDataUrl = await applyVoiceChangerEffect(rawBlob, selectedVoiceEffect);
                     const msgId = generateMsgId();
-                    const scope = activeThread === 'group' ? 'group' : 'direct';
+                    const conn = getActiveConnection();
 
-                    getTargetConnections().forEach(t => {
-                        t.conn.send({ type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId, scope });
-                    });
-
-                    pushMessage(activeThread, {
-                        id: msgId,
-                        kind: 'audio',
-                        sender: 'you',
-                        fromName: myId,
-                        audio: processedDataUrl,
-                        effect: selectedVoiceEffect,
-                        unsent: false
-                    });
+                    if (conn && activeThread) {
+                        conn.send({ type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId });
+                        pushMessage(activeThread, {
+                            id: msgId, kind: 'audio', sender: 'you',
+                            audio: processedDataUrl, effect: selectedVoiceEffect, unsent: false
+                        });
+                    }
                 };
 
                 mediaRecorder.start();
@@ -1585,8 +1397,8 @@
         }
 
         function sendTyping() {
-            const scope = activeThread === 'group' ? 'group' : 'direct';
-            getTargetConnections().forEach(t => t.conn.send({ type: 'typing', scope }));
+            const conn = getActiveConnection();
+            if (conn) conn.send({ type: 'typing' });
         }
         function showTyping() {
             const ind = document.getElementById('typing-indicator');
@@ -1601,7 +1413,6 @@
             document.getElementById('typing-indicator').style.display = 'none';
         }
 
-        // Render active thread messages
         function renderActiveThreadMessages() {
             const box = document.getElementById('chat-box');
             const typingEl = document.getElementById('typing-indicator');
@@ -1620,13 +1431,6 @@
 
                 const wrapper = document.createElement('div');
                 wrapper.className = `msg-wrapper ${item.sender}`;
-
-                if (activeThread === 'group' && item.sender === 'friend') {
-                    const lbl = document.createElement('div');
-                    lbl.className = 'sender-label';
-                    lbl.textContent = `@${item.fromName}`;
-                    wrapper.appendChild(lbl);
-                }
 
                 const row = document.createElement('div');
                 row.className = 'msg-row';
@@ -1707,7 +1511,7 @@
             document.getElementById('full-image').src = '';
         }
 
-        // WhatsApp-Style Calls (for active direct thread)
+        // P2P Audio & Video Calls
         function setupCallScreenUI(peerName, isVideo) {
             document.getElementById('video-section').style.display = 'flex';
             document.getElementById('wa-call-peer-name').textContent = `@${peerName}`;
@@ -1747,8 +1551,7 @@
         }
 
         async function startVoiceCall() {
-            const info = peers[activeThread];
-            if (!info || !info.conn || !info.conn.open) return;
+            if (!getActiveConnection()) return;
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
                 setupCallScreenUI(activeThread, false);
@@ -1760,8 +1563,7 @@
         }
 
         async function startVideoCall() {
-            const info = peers[activeThread];
-            if (!info || !info.conn || !info.conn.open) return;
+            if (!getActiveConnection()) return;
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
                 document.getElementById('local-video').srcObject = localStream;
