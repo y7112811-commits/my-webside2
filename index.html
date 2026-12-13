@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatingFly | Premium Secure Chat</title>
+    <title>ChatingFly | Secure Chat</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PG9LNNWR"></script>
@@ -38,7 +38,7 @@ Brand Identity
 Name: ChatingFly
 Founder: Yashraj
 Tagline: Chat Without Phone Number.
-Website: ChatingFly⁠�
+Website: ChatingFly⁠
 Brand: y@$h
 Our Vision
 To build a simple global communication platform where anyone can connect with anyone using just a username.
@@ -107,7 +107,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             position: relative;
             z-index: 1;
-            margin-bottom: 44px;
+            margin-bottom: 54px;
             transition: all 0.35s ease;
         }
 
@@ -382,6 +382,26 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
         .msg-wrapper.you:hover .unsend-btn { opacity: 1; }
         .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); }
 
+        .msg-meta {
+            font-size: 10.5px;
+            color: #94A3B8;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .msg-meta .status-read { color: var(--accent); font-weight: 700; }
+        .msg-meta .status-pending { color: #F59E0B; font-weight: 600; }
+        .del-pending-link {
+            background: none;
+            border: none;
+            color: #EF4444;
+            font-size: 10.5px;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
         .msg-img-grid { display: grid; gap: 4px; border-radius: 14px; overflow: hidden; }
         .msg-img-grid.multi { grid-template-columns: repeat(2, 1fr); }
         .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; }
@@ -448,6 +468,89 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             color: #CBD5E1; font-size: 11px; padding: 5px 10px; border-radius: 12px; cursor: pointer;
         }
         .effect-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+        /* Profile Page & Bottom Navigation */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        .profile-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13.5px;
+        }
+        .setting-row:last-child { border-bottom: none; }
+        .toggle-pill {
+            padding: 5px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: #CBD5E1;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .toggle-pill.on {
+            background: rgba(0, 168, 132, 0.22);
+            border-color: var(--wa-green);
+            color: #34D399;
+        }
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.16);
+            color: #FCA5A5;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.28); }
+
+        .bottom-nav {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .bottom-nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: #94A3B8;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .bottom-nav-btn.active {
+            background: linear-gradient(135deg, rgba(255, 64, 129, 0.22), rgba(124, 58, 237, 0.22));
+            border-color: rgba(255, 64, 129, 0.5);
+            color: #FFFFFF;
+        }
 
         /* Modals & Call Screen */
         .overlay {
@@ -546,7 +649,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
             <input type="text" id="my-id" placeholder="Create your username (e.g. yash123)" onkeypress="if(event.key==='Enter') startNode()">
             <button class="primary-btn" onclick="startNode()">Go Online</button>
-            <div class="status-subtext" id="setup-status"></div>
+            <div class="status-subtext" id="setup-status">Login stays saved automatically in this browser</div>
         </div>
 
         <!-- Step 2: Direct Username Connect -->
@@ -677,6 +780,63 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                 </button>
             </div>
         </div>
+
+        <!-- Step 4: Profile Page -->
+        <div id="profile-section" style="display:none;">
+            <div class="profile-card">
+                <div class="profile-section-title">Edit Profile</div>
+                <div class="profile-picker" style="margin-bottom:12px;">
+                    <div class="profile-preview" onclick="document.getElementById('profile-tab-avatar-input').click()" title="Change Profile Photo">
+                        <img id="profile-tab-avatar-img" style="display:none;" alt="Profile Avatar">
+                        <span id="profile-tab-avatar-letter" style="font-size:28px; font-weight:800;">?</span>
+                        <div class="profile-badge-edit">CHANGE</div>
+                    </div>
+                    <input type="file" id="profile-tab-avatar-input" accept="image/*" style="display:none" onchange="handleProfileTabAvatar(this)">
+                </div>
+                <label style="font-size:12px; color:#94A3B8; display:block; margin-bottom:6px;">Username (change anytime)</label>
+                <input type="text" id="profile-username-input" placeholder="Enter new username">
+                <button class="primary-btn" onclick="saveProfileChanges()">Save Profile</button>
+                <div class="status-subtext" id="profile-save-status"></div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-section-title">Notification Settings</div>
+                <div class="setting-row">
+                    <span>Message Notifications</span>
+                    <button class="toggle-pill on" id="toggle-msg-notif" onclick="toggleNotifSetting('msg')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <span>Call Notifications</span>
+                    <button class="toggle-pill on" id="toggle-call-notif" onclick="toggleNotifSetting('call')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <span>Notification Sound</span>
+                    <button class="toggle-pill on" id="toggle-sound-notif" onclick="toggleNotifSetting('sound')">ON</button>
+                </div>
+                <div class="status-subtext" id="notif-permission-note" style="text-align:left; margin-top:8px;">
+                    Browser notifications require permission. Background alerts while browser is closed need push server support.
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logoutAccount()">Logout</button>
+        </div>
+
+        <!-- Bottom Navigation: Chats & Profile -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="bottom-nav-btn active" id="nav-chats-btn" onclick="switchBottomTab('chats')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Chats</span>
+            </button>
+            <button class="bottom-nav-btn" id="nav-profile-btn" onclick="switchBottomTab('profile')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
     </div>
 
     <!-- Universal Footer -->
@@ -757,13 +917,23 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             try { if (typeof gtag === 'function') gtag('event', eventName, params); } catch (err) {}
         }
 
+        const STORAGE_SESSION_KEY = 'chatingfly_session_v1';
+        const STORAGE_THREADS_KEY = 'chatingfly_threads_v1';
+        const DB_NAME = 'ChatingFlyDB';
+        const DB_STORE = 'appState';
+
         let myId = '';
+        let sessionToken = '';
         let peer = null;
         let myAvatarData = null;
+        let notifSettings = { msg: true, call: true, sound: true };
+        let currentBottomTab = 'chats';
 
         // Direct 1-on-1 P2P peers & threads
         const peers = {};
         const threads = {};
+        const pendingQueue = {}; // peerId -> array of payload objects waiting for delivery
+        const seenMsgIds = new Set();
         let activeThread = null;
 
         let incomingCallObj = null;
@@ -787,6 +957,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playPopSound() {
+            if (!notifSettings.sound) return;
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
@@ -799,6 +970,137 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             gainNode.connect(audioCtx.destination);
             osc.start();
             osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // IndexedDB + localStorage persistence helpers
+        function openAppDB() {
+            return new Promise((resolve) => {
+                if (!('indexedDB' in window)) return resolve(null);
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = e => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DB_STORE)) {
+                        db.createObjectStore(DB_STORE);
+                    }
+                };
+                req.onsuccess = e => resolve(e.target.result);
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        async function saveToIDB(key, value) {
+            try {
+                const db = await openAppDB();
+                if (!db) return;
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).put(value, key);
+            } catch (e) {}
+        }
+
+        async function getFromIDB(key) {
+            try {
+                const db = await openAppDB();
+                if (!db) return null;
+                return await new Promise(resolve => {
+                    const tx = db.transaction(DB_STORE, 'readonly');
+                    const req = tx.objectStore(DB_STORE).get(key);
+                    req.onsuccess = () => resolve(req.result ?? null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) { return null; }
+        }
+
+        async function deleteFromIDB(key) {
+            try {
+                const db = await openAppDB();
+                if (!db) return;
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).delete(key);
+            } catch (e) {}
+        }
+
+        function persistSession() {
+            if (!myId) return;
+            if (!sessionToken) {
+                sessionToken = 'tok_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+            }
+            const payload = {
+                username: myId,
+                token: sessionToken,
+                avatar: myAvatarData,
+                notifSettings
+            };
+            try { localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(payload)); } catch (e) {}
+            saveToIDB(STORAGE_SESSION_KEY, payload);
+        }
+
+        function persistThreadsAndQueue() {
+            const compactThreads = {};
+            Object.keys(threads).forEach(pid => {
+                compactThreads[pid] = (threads[pid] || []).slice(-100);
+            });
+            const snapshot = {
+                threads: compactThreads,
+                pendingQueue,
+                activeThread
+            };
+            try { localStorage.setItem(STORAGE_THREADS_KEY, JSON.stringify(snapshot)); } catch (e) {}
+            saveToIDB(STORAGE_THREADS_KEY, snapshot);
+        }
+
+        function clearSavedSession() {
+            try {
+                localStorage.removeItem(STORAGE_SESSION_KEY);
+                localStorage.removeItem(STORAGE_THREADS_KEY);
+            } catch (e) {}
+            deleteFromIDB(STORAGE_SESSION_KEY);
+            deleteFromIDB(STORAGE_THREADS_KEY);
+        }
+
+        // Browser Notification System
+        async function requestNotificationPermissionIfNeeded() {
+            if (!('Notification' in window)) return 'unsupported';
+            if (Notification.permission === 'default') {
+                try { return await Notification.requestPermission(); } catch (e) { return Notification.permission; }
+            }
+            return Notification.permission;
+        }
+
+        async function triggerBrowserNotification(kind, title, body, targetPeerId) {
+            if (kind === 'msg' && !notifSettings.msg) return;
+            if (kind === 'call' && !notifSettings.call) return;
+            if (!('Notification' in window)) return;
+            const perm = await requestNotificationPermissionIfNeeded();
+            if (perm !== 'granted') return;
+
+            try {
+                const n = new Notification(title, {
+                    body,
+                    icon: 'https://lh3.googleusercontent.com/d/1mtjKVvd3VSee9FbZF5llL53azLBa4oh3',
+                    silent: !notifSettings.sound,
+                    tag: `cf_${kind}_${targetPeerId || 'general'}`
+                });
+                n.onclick = () => {
+                    window.focus();
+                    if (targetPeerId && document.getElementById('chat-section').style.display !== 'none') {
+                        switchBottomTab('chats');
+                        ensureThread(targetPeerId);
+                        switchThread(targetPeerId);
+                    }
+                    n.close();
+                };
+            } catch (e) {}
+        }
+
+        function applyAvatarToImage(dataUrl, imgEl, placeholderEl) {
+            if (dataUrl) {
+                imgEl.src = dataUrl;
+                imgEl.style.display = 'block';
+                if (placeholderEl) placeholderEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                if (placeholderEl) placeholderEl.style.display = '';
+            }
         }
 
         function handleAvatarSelect(input) {
@@ -815,66 +1117,227 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                     const minDim = Math.min(img.width, img.height);
                     ctx.drawImage(img, (img.width - minDim) / 2, (img.height - minDim) / 2, minDim, minDim, 0, 0, 160, 160);
                     myAvatarData = canvas.toDataURL('image/jpeg', 0.8);
-                    const preview = document.getElementById('my-avatar-preview');
-                    preview.src = myAvatarData;
-                    preview.style.display = 'block';
-                    document.getElementById('my-avatar-placeholder').style.display = 'none';
+                    applyAvatarToImage(myAvatarData, document.getElementById('my-avatar-preview'), document.getElementById('my-avatar-placeholder'));
+                    syncProfileTabUI();
+                    if (myId) {
+                        persistSession();
+                        broadcastAvatarToOpenPeers();
+                    }
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
+        function handleProfileTabAvatar(input) {
+            handleAvatarSelect(input);
+        }
+
+        function syncProfileTabUI() {
+            document.getElementById('profile-username-input').value = myId || '';
+            const imgEl = document.getElementById('profile-tab-avatar-img');
+            const letterEl = document.getElementById('profile-tab-avatar-letter');
+            if (myAvatarData) {
+                imgEl.src = myAvatarData;
+                imgEl.style.display = 'block';
+                letterEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                letterEl.style.display = 'block';
+                letterEl.textContent = (myId || '?').charAt(0).toUpperCase();
+            }
+            updateNotifButtonsUI();
+        }
+
+        function updateNotifButtonsUI() {
+            const msgBtn = document.getElementById('toggle-msg-notif');
+            const callBtn = document.getElementById('toggle-call-notif');
+            const sndBtn = document.getElementById('toggle-sound-notif');
+            msgBtn.textContent = notifSettings.msg ? 'ON' : 'OFF';
+            msgBtn.classList.toggle('on', !!notifSettings.msg);
+            callBtn.textContent = notifSettings.call ? 'ON' : 'OFF';
+            callBtn.classList.toggle('on', !!notifSettings.call);
+            sndBtn.textContent = notifSettings.sound ? 'ON' : 'OFF';
+            sndBtn.classList.toggle('on', !!notifSettings.sound);
+        }
+
+        async function toggleNotifSetting(key) {
+            notifSettings[key] = !notifSettings[key];
+            if ((key === 'msg' || key === 'call') && notifSettings[key]) {
+                await requestNotificationPermissionIfNeeded();
+            }
+            updateNotifButtonsUI();
+            persistSession();
+        }
+
+        function broadcastAvatarToOpenPeers() {
+            if (!myAvatarData) return;
+            Object.keys(peers).forEach(pid => {
+                const p = peers[pid];
+                if (p && p.conn && p.conn.open) {
+                    p.conn.send({ type: 'profile', avatar: myAvatarData });
+                }
+            });
+        }
+
+        function saveProfileChanges() {
+            const newName = document.getElementById('profile-username-input').value.trim();
+            const statusEl = document.getElementById('profile-save-status');
+            if (!newName) {
+                statusEl.textContent = 'Username cannot be empty.';
+                return;
+            }
+            const nameChanged = newName !== myId;
+            myId = newName;
+            persistSession();
+            syncProfileTabUI();
+            document.getElementById('my-online-badge').textContent = `Online as @${myId}`;
+
+            if (nameChanged) {
+                statusEl.textContent = `Updating node to @${myId}...`;
+                if (peer && !peer.destroyed) {
+                    try { peer.destroy(); } catch (e) {}
+                }
+                initPeerNode(myId, { stayInApp: true }).then(() => {
+                    statusEl.textContent = `Saved! Active as @${myId}`;
+                });
+            } else {
+                broadcastAvatarToOpenPeers();
+                statusEl.textContent = 'Profile updated & saved.';
+            }
+        }
+
+        function switchBottomTab(tab) {
+            currentBottomTab = tab;
+            const chatSec = document.getElementById('chat-section');
+            const profSec = document.getElementById('profile-section');
+            const navChats = document.getElementById('nav-chats-btn');
+            const navProf = document.getElementById('nav-profile-btn');
+
+            if (tab === 'profile') {
+                chatSec.style.display = 'none';
+                profSec.style.display = 'block';
+                navChats.classList.remove('active');
+                navProf.classList.add('active');
+                syncProfileTabUI();
+            } else {
+                profSec.style.display = 'none';
+                chatSec.style.display = 'block';
+                navProf.classList.remove('active');
+                navChats.classList.add('active');
+                if (activeThread) markThreadMessagesRead(activeThread);
+            }
+        }
+
+        function logoutAccount() {
+            endCall();
+            if (peer && !peer.destroyed) {
+                try { peer.destroy(); } catch (e) {}
+            }
+            peer = null;
+            myId = '';
+            sessionToken = '';
+            activeThread = null;
+            Object.keys(peers).forEach(k => delete peers[k]);
+            Object.keys(threads).forEach(k => delete threads[k]);
+            Object.keys(pendingQueue).forEach(k => delete pendingQueue[k]);
+            document.getElementById('threads-bar').innerHTML = '';
+            clearSavedSession();
+
+            document.getElementById('bottom-nav').style.display = 'none';
+            document.getElementById('chat-section').style.display = 'none';
+            document.getElementById('profile-section').style.display = 'none';
+            document.getElementById('connect-section').style.display = 'none';
+            document.getElementById('setup').style.display = 'block';
+            document.getElementById('my-id').value = '';
+            document.getElementById('setup-status').textContent = 'Logged out. Login again anytime.';
+        }
+
+        function initPeerNode(id, options = {}) {
+            return new Promise((resolve) => {
+                myId = id;
+                peer = new Peer(id, {
+                    config: {
+                        iceServers: [
+                            { urls: 'stun:stun.l.google.com:19302' },
+                            { urls: 'stun:stun1.l.google.com:19302' },
+                            { urls: 'stun:stun2.l.google.com:19302' },
+                            { urls: 'stun:global.stun.twilio.com:3478' }
+                        ]
+                    }
+                });
+
+                peer.on('open', () => {
+                    persistSession();
+                    document.getElementById('my-online-badge').textContent = `Online as @${myId}`;
+                    document.getElementById('bottom-nav').style.display = 'grid';
+
+                    if (options.autoEnterChat) {
+                        document.getElementById('setup').style.display = 'none';
+                        document.getElementById('connect-section').style.display = 'none';
+                        document.getElementById('chat-section').style.display = 'block';
+                        renderSavedThreadsBar();
+                        const existingPeers = Object.keys(threads);
+                        const target = (activeThread && threads[activeThread]) ? activeThread : existingPeers[0];
+                        if (target) {
+                            switchThread(target);
+                            openDirectUsernameChat(target, false);
+                        }
+                    } else if (!options.stayInApp) {
+                        document.getElementById('setup').style.display = 'none';
+                        document.getElementById('connect-section').style.display = 'block';
+                        safeTrackEvent('Go online');
+                    }
+                    resolve(true);
+                });
+
+                peer.on('error', err => {
+                    document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
+                    resolve(false);
+                });
+
+                // Direct incoming P2P connection
+                peer.on('connection', conn => {
+                    document.getElementById('connect-section').style.display = 'none';
+                    document.getElementById('chat-section').style.display = 'block';
+                    document.getElementById('bottom-nav').style.display = 'grid';
+                    bindPeerConnection(conn.peer, conn, true);
+                    if (!activeThread) switchThread(conn.peer);
+                });
+
+                // Direct incoming call
+                peer.on('call', call => {
+                    incomingCallObj = call;
+                    incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
+                    document.getElementById('incoming-caller-name').textContent = `@${call.peer}`;
+                    document.getElementById('incoming-call-type').textContent = incomingCallIsVideo ? 'Incoming P2P Video Call' : 'Incoming P2P Audio Call';
+                    const incAvatar = document.getElementById('incoming-avatar');
+                    if (peers[call.peer] && peers[call.peer].avatar) {
+                        incAvatar.innerHTML = `<img src="${peers[call.peer].avatar}" alt="Caller">`;
+                    } else {
+                        incAvatar.textContent = call.peer.charAt(0).toUpperCase();
+                    }
+                    document.getElementById('call-modal').style.display = 'flex';
+                    triggerBrowserNotification(
+                        'call',
+                        `Incoming ${incomingCallIsVideo ? 'Video' : 'Audio'} Call · @${call.peer}`,
+                        'Tap to open ChatingFly',
+                        call.peer
+                    );
+                });
+            });
+        }
+
         function startNode() {
             const id = document.getElementById('my-id').value.trim();
             if (!id) return;
-            myId = id;
             document.getElementById('setup-status').textContent = 'Starting P2P node...';
+            requestNotificationPermissionIfNeeded();
+            initPeerNode(id, { stayInApp: false });
+        }
 
-            peer = new Peer(id, {
-                config: {
-                    iceServers: [
-                        { urls: 'stun:stun.l.google.com:19302' },
-                        { urls: 'stun:stun1.l.google.com:19302' },
-                        { urls: 'stun:stun2.l.google.com:19302' },
-                        { urls: 'stun:global.stun.twilio.com:3478' }
-                    ]
-                }
-            });
-
-            peer.on('open', () => {
-                document.getElementById('setup').style.display = 'none';
-                document.getElementById('connect-section').style.display = 'block';
-                document.getElementById('my-online-badge').textContent = `Online as @${myId}`;
-                safeTrackEvent('Go online');
-            });
-
-            peer.on('error', err => {
-                document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
-            });
-
-            // Direct incoming P2P connection
-            peer.on('connection', conn => {
-                document.getElementById('connect-section').style.display = 'none';
-                document.getElementById('chat-section').style.display = 'block';
-                bindPeerConnection(conn.peer, conn, true);
-                if (!activeThread) switchThread(conn.peer);
-            });
-
-            // Direct incoming call
-            peer.on('call', call => {
-                incomingCallObj = call;
-                incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
-                document.getElementById('incoming-caller-name').textContent = `@${call.peer}`;
-                document.getElementById('incoming-call-type').textContent = incomingCallIsVideo ? 'Incoming P2P Video Call' : 'Incoming P2P Audio Call';
-                const incAvatar = document.getElementById('incoming-avatar');
-                if (peers[call.peer] && peers[call.peer].avatar) {
-                    incAvatar.innerHTML = `<img src="${peers[call.peer].avatar}" alt="Caller">`;
-                } else {
-                    incAvatar.textContent = call.peer.charAt(0).toUpperCase();
-                }
-                document.getElementById('call-modal').style.display = 'flex';
-            });
+        function renderSavedThreadsBar() {
+            Object.keys(threads).forEach(pid => ensureThread(pid));
         }
 
         function connectDirectInitial() {
@@ -898,6 +1361,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             switchThread(fid);
 
             if (peers[fid] && peers[fid].conn && peers[fid].conn.open) {
+                flushPendingQueueForPeer(fid);
                 if (isInitial) {
                     document.getElementById('connect-section').style.display = 'none';
                     document.getElementById('chat-section').style.display = 'block';
@@ -905,8 +1369,10 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                 return;
             }
 
-            const conn = peer.connect(fid, { reliable: true });
-            bindPeerConnection(fid, conn, false);
+            if (peer && !peer.destroyed) {
+                const conn = peer.connect(fid, { reliable: true });
+                bindPeerConnection(fid, conn, false);
+            }
 
             if (isInitial) {
                 document.getElementById('connect-section').style.display = 'none';
@@ -933,6 +1399,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                 addSystemMessage(peerId, `Connected directly with @${peerId}`);
                 safeTrackEvent('chat_started');
                 if (activeThread === peerId) updateHeaderUI();
+                flushPendingQueueForPeer(peerId);
             });
 
             conn.on('data', data => {
@@ -941,7 +1408,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
             conn.on('close', () => {
                 if (peers[peerId]) peers[peerId].online = false;
-                addSystemMessage(peerId, `@${peerId} disconnected.`);
+                addSystemMessage(peerId, `@${peerId} disconnected (Offline).`);
                 if (activeThread === peerId) updateHeaderUI();
             });
 
@@ -949,6 +1416,100 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                 if (peers[peerId]) peers[peerId].online = false;
                 if (activeThread === peerId) updateHeaderUI();
             });
+        }
+
+        // Offline Queue & Delivery Status Tracking
+        function queueOrSendPayload(peerId, payload, uiMsgObj) {
+            ensureThread(peerId);
+            threads[peerId].push(uiMsgObj);
+
+            const p = peers[peerId];
+            const isOpen = !!(p && p.conn && p.conn.open);
+
+            if (isOpen) {
+                try {
+                    p.conn.send(payload);
+                    uiMsgObj.status = 'sent';
+                } catch (e) {
+                    uiMsgObj.status = 'pending';
+                    enqueuePending(peerId, payload);
+                }
+            } else {
+                uiMsgObj.status = 'pending';
+                enqueuePending(peerId, payload);
+                if (peer && !peer.destroyed && (!p || !p.conn || !p.conn.open)) {
+                    const retryConn = peer.connect(peerId, { reliable: true });
+                    bindPeerConnection(peerId, retryConn, false);
+                }
+            }
+
+            persistThreadsAndQueue();
+            if (activeThread === peerId) renderActiveThreadMessages();
+        }
+
+        function enqueuePending(peerId, payload) {
+            if (!pendingQueue[peerId]) pendingQueue[peerId] = [];
+            if (!pendingQueue[peerId].some(item => item.id === payload.id)) {
+                pendingQueue[peerId].push(payload);
+            }
+        }
+
+        function flushPendingQueueForPeer(peerId) {
+            const p = peers[peerId];
+            if (!p || !p.conn || !p.conn.open) return;
+            const queue = pendingQueue[peerId] || [];
+            if (!queue.length) return;
+
+            const remaining = [];
+            queue.forEach(payload => {
+                try {
+                    p.conn.send(payload);
+                    updateMessageStatus(peerId, payload.id, 'sent');
+                } catch (e) {
+                    remaining.push(payload);
+                }
+            });
+            pendingQueue[peerId] = remaining;
+            persistThreadsAndQueue();
+            if (activeThread === peerId) renderActiveThreadMessages();
+        }
+
+        function updateMessageStatus(peerId, msgId, newStatus) {
+            const list = threads[peerId] || [];
+            const item = list.find(m => m.id === msgId);
+            if (!item || item.sender !== 'you') return;
+            const rank = { pending: 0, sent: 1, delivered: 2, read: 3 };
+            if ((rank[newStatus] ?? 0) >= (rank[item.status] ?? 0)) {
+                item.status = newStatus;
+                persistThreadsAndQueue();
+            }
+        }
+
+        function deletePendingMessage(peerId, msgId) {
+            if (pendingQueue[peerId]) {
+                pendingQueue[peerId] = pendingQueue[peerId].filter(item => item.id !== msgId);
+            }
+            if (threads[peerId]) {
+                threads[peerId] = threads[peerId].filter(m => m.id !== msgId);
+            }
+            persistThreadsAndQueue();
+            if (activeThread === peerId) renderActiveThreadMessages();
+        }
+
+        function markThreadMessagesRead(peerId) {
+            if (!peerId || !threads[peerId]) return;
+            let changed = false;
+            threads[peerId].forEach(m => {
+                if (m.sender === 'friend' && !m.unsent && !m.readSent) {
+                    m.readSent = true;
+                    changed = true;
+                    const p = peers[peerId];
+                    if (p && p.conn && p.conn.open && m.id) {
+                        try { p.conn.send({ type: 'read', id: m.id }); } catch (e) {}
+                    }
+                }
+            });
+            if (changed) persistThreadsAndQueue();
         }
 
         function ensureThread(peerId) {
@@ -965,6 +1526,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
         function switchThread(peerId) {
             activeThread = peerId;
+            persistThreadsAndQueue();
             document.querySelectorAll('.thread-pill').forEach(p => p.classList.remove('active'));
             const activePill = document.getElementById(`pill-${peerId}`);
             if (activePill) activePill.classList.add('active');
@@ -977,6 +1539,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
             updateHeaderUI();
             renderActiveThreadMessages();
+            markThreadMessagesRead(peerId);
         }
 
         function updateHeaderUI() {
@@ -998,7 +1561,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             const info = peers[activeThread];
             const isOnline = !!(info && info.online && info.conn && info.conn.open);
             titleEl.textContent = `@${activeThread}`;
-            subEl.textContent = isOnline ? 'Direct P2P · Online' : 'Connecting / Offline';
+            subEl.textContent = isOnline ? 'Direct P2P · Online' : 'Offline · Messages queued';
             callActions.style.display = isOnline ? 'flex' : 'none';
             dotEl.classList.toggle('offline', !isOnline);
 
@@ -1014,32 +1577,84 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
         }
 
         function handlePeerData(fromPeerId, data) {
+            if (!data || typeof data !== 'object') return;
+
             if (data.type === 'profile' && data.avatar) {
                 if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true };
                 peers[fromPeerId].avatar = data.avatar;
                 if (activeThread === fromPeerId) updateHeaderUI();
-            } else if (data.type === 'text') {
+                return;
+            }
+
+            if (data.type === 'ack' && data.id) {
+                updateMessageStatus(fromPeerId, data.id, 'delivered');
+                if (activeThread === fromPeerId) renderActiveThreadMessages();
+                return;
+            }
+
+            if (data.type === 'read' && data.id) {
+                updateMessageStatus(fromPeerId, data.id, 'read');
+                if (activeThread === fromPeerId) renderActiveThreadMessages();
+                return;
+            }
+
+            if (data.type === 'unsend') {
+                markMessageUnsentInThread(fromPeerId, data.id);
+                return;
+            }
+
+            if (data.type === 'typing') {
+                if (activeThread === fromPeerId) showTyping();
+                return;
+            }
+
+            // Deduplicate incoming messages by id
+            if (data.id && seenMsgIds.has(data.id)) return;
+            if (data.id) seenMsgIds.add(data.id);
+
+            // Send delivery ACK back to sender
+            const p = peers[fromPeerId];
+            if (data.id && p && p.conn && p.conn.open) {
+                try { p.conn.send({ type: 'ack', id: data.id }); } catch (e) {}
+            }
+
+            if (data.type === 'text') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false });
+                const isViewingThisThread = (activeThread === fromPeerId && currentBottomTab === 'chats' && !document.hidden);
+                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false, readSent: isViewingThisThread });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `New message from @${fromPeerId}`, data.text, fromPeerId);
+                }
                 playPopSound();
             } else if (data.type === 'images') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, unsent: false });
+                const isViewingThisThread = (activeThread === fromPeerId && currentBottomTab === 'chats' && !document.hidden);
+                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, unsent: false, readSent: isViewingThisThread });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `Photo from @${fromPeerId}`, data.viewOnce ? 'Sent a View Once photo' : 'Sent photo(s)', fromPeerId);
+                }
                 playPopSound();
             } else if (data.type === 'audio') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, unsent: false });
+                const isViewingThisThread = (activeThread === fromPeerId && currentBottomTab === 'chats' && !document.hidden);
+                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, unsent: false, readSent: isViewingThisThread });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `Voice message from @${fromPeerId}`, 'Sent a voice note', fromPeerId);
+                }
                 playPopSound();
-            } else if (data.type === 'unsend') {
-                markMessageUnsentInThread(fromPeerId, data.id);
-            } else if (data.type === 'typing') {
-                if (activeThread === fromPeerId) showTyping();
             }
         }
 
         function pushMessage(peerId, msgObj) {
             ensureThread(peerId);
             threads[peerId].push(msgObj);
+            persistThreadsAndQueue();
             if (activeThread === peerId) {
                 renderActiveThreadMessages();
             } else {
@@ -1059,6 +1674,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                 kind: 'system',
                 text
             });
+            persistThreadsAndQueue();
             if (activeThread === peerId) renderActiveThreadMessages();
         }
 
@@ -1077,15 +1693,10 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             const text = input.value.trim();
             if (!text || !activeThread) return;
 
-            const conn = getActiveConnection();
-            if (!conn) {
-                addSystemMessage(activeThread, 'Cannot send: Peer not connected yet.');
-                return;
-            }
-
             const msgId = generateMsgId();
-            conn.send({ type: 'text', text, id: msgId });
-            pushMessage(activeThread, { id: msgId, kind: 'text', sender: 'you', text, unsent: false });
+            const payload = { type: 'text', text, id: msgId };
+            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, unsent: false, status: 'pending' };
+            queueOrSendPayload(activeThread, payload, uiMsg);
             input.value = '';
             safeTrackEvent('message_sent');
         }
@@ -1093,6 +1704,9 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
         function unsendMessage(msgId) {
             const conn = getActiveConnection();
             if (conn) conn.send({ type: 'unsend', id: msgId });
+            if (activeThread && pendingQueue[activeThread]) {
+                pendingQueue[activeThread] = pendingQueue[activeThread].filter(p => p.id !== msgId);
+            }
             markMessageUnsentInThread(activeThread, msgId);
         }
 
@@ -1100,6 +1714,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             const list = threads[peerId] || [];
             const item = list.find(m => m.id === msgId);
             if (item) item.unsent = true;
+            persistThreadsAndQueue();
             if (activeThread === peerId) renderActiveThreadMessages();
         }
 
@@ -1147,28 +1762,21 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
         function sendStagedImages() {
             if (!stagedImages.length || !activeThread) return;
-            const conn = getActiveConnection();
-            if (!conn) {
-                addSystemMessage(activeThread, 'Cannot send photos: Peer not connected.');
-                return;
-            }
-
             const msgId = generateMsgId();
-            conn.send({ type: 'images', images: stagedImages, viewOnce: isViewOnce, id: msgId });
-            pushMessage(activeThread, {
+            const imgsCopy = [...stagedImages];
+            const payload = { type: 'images', images: imgsCopy, viewOnce: isViewOnce, id: msgId };
+            const uiMsg = {
                 id: msgId, kind: 'images', sender: 'you',
-                images: [...stagedImages], viewOnce: isViewOnce, opened: false, unsent: false
-            });
+                images: imgsCopy, viewOnce: isViewOnce, opened: false, unsent: false, status: 'pending'
+            };
+            queueOrSendPayload(activeThread, payload, uiMsg);
             safeTrackEvent('photo_shared');
             cancelStaging();
         }
 
         // Voice Recording + Voice Changer
         async function startVoiceRecording() {
-            if (!getActiveConnection()) {
-                addSystemMessage(activeThread, 'Cannot record: Peer not connected.');
-                return;
-            }
+            if (!activeThread) return;
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 recordedChunks = [];
@@ -1185,14 +1793,14 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                     const rawBlob = new Blob(recordedChunks, { type: 'audio/webm' });
                     const processedDataUrl = await applyVoiceChangerEffect(rawBlob, selectedVoiceEffect);
                     const msgId = generateMsgId();
-                    const conn = getActiveConnection();
 
-                    if (conn && activeThread) {
-                        conn.send({ type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId });
-                        pushMessage(activeThread, {
+                    if (activeThread) {
+                        const payload = { type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId };
+                        const uiMsg = {
                             id: msgId, kind: 'audio', sender: 'you',
-                            audio: processedDataUrl, effect: selectedVoiceEffect, unsent: false
-                        });
+                            audio: processedDataUrl, effect: selectedVoiceEffect, unsent: false, status: 'pending'
+                        };
+                        queueOrSendPayload(activeThread, payload, uiMsg);
                     }
                 };
 
@@ -1314,6 +1922,13 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             document.getElementById('typing-indicator').style.display = 'none';
         }
 
+        function formatDeliveryStatus(status) {
+            if (status === 'read') return '<span class="status-read">✓✓ Read</span>';
+            if (status === 'delivered') return '<span>✓✓ Delivered</span>';
+            if (status === 'sent') return '<span>✓ Sent</span>';
+            return '<span class="status-pending">🕒 Pending</span>';
+        }
+
         function renderActiveThreadMessages() {
             const box = document.getElementById('chat-box');
             const typingEl = document.getElementById('typing-indicator');
@@ -1359,6 +1974,7 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
                         if (item.sender === 'friend' && !item.opened) {
                             pill.onclick = () => {
                                 item.opened = true;
+                                persistThreadsAndQueue();
                                 openImage(item.images[0], true);
                                 renderActiveThreadMessages();
                             };
@@ -1395,6 +2011,21 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
 
                 row.appendChild(bubble);
                 wrapper.appendChild(row);
+
+                if (item.sender === 'you' && !item.unsent) {
+                    const meta = document.createElement('div');
+                    meta.className = 'msg-meta';
+                    meta.innerHTML = formatDeliveryStatus(item.status || 'sent');
+                    if (item.status === 'pending') {
+                        const delBtn = document.createElement('button');
+                        delBtn.className = 'del-pending-link';
+                        delBtn.textContent = 'Delete';
+                        delBtn.onclick = () => deletePendingMessage(activeThread, item.id);
+                        meta.appendChild(delBtn);
+                    }
+                    wrapper.appendChild(meta);
+                }
+
                 box.insertBefore(wrapper, typingEl);
             });
 
@@ -1527,6 +2158,69 @@ ChatingFly – Your Username. Your Connection. Your Freedom. 🚀  Connect with 
             if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
             document.getElementById('video-section').style.display = 'none';
         }
+
+        // Auto-restore saved login, settings, and messages on page load
+        window.addEventListener('online', () => {
+            Object.keys(pendingQueue).forEach(pid => {
+                if ((pendingQueue[pid] || []).length > 0 && peer && !peer.destroyed) {
+                    const p = peers[pid];
+                    if (!p || !p.conn || !p.conn.open) {
+                        const c = peer.connect(pid, { reliable: true });
+                        bindPeerConnection(pid, c, false);
+                    } else {
+                        flushPendingQueueForPeer(pid);
+                    }
+                }
+            });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && activeThread && currentBottomTab === 'chats') {
+                markThreadMessagesRead(activeThread);
+            }
+        });
+
+        (async function restoreSavedState() {
+            let savedSession = null;
+            try {
+                const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+                if (raw) savedSession = JSON.parse(raw);
+            } catch (e) {}
+            if (!savedSession) savedSession = await getFromIDB(STORAGE_SESSION_KEY);
+
+            let savedThreads = null;
+            try {
+                const rawT = localStorage.getItem(STORAGE_THREADS_KEY);
+                if (rawT) savedThreads = JSON.parse(rawT);
+            } catch (e) {}
+            if (!savedThreads) savedThreads = await getFromIDB(STORAGE_THREADS_KEY);
+
+            if (savedThreads) {
+                if (savedThreads.threads) {
+                    Object.keys(savedThreads.threads).forEach(pid => {
+                        threads[pid] = savedThreads.threads[pid];
+                    });
+                }
+                if (savedThreads.pendingQueue) {
+                    Object.keys(savedThreads.pendingQueue).forEach(pid => {
+                        pendingQueue[pid] = savedThreads.pendingQueue[pid];
+                    });
+                }
+                if (savedThreads.activeThread) activeThread = savedThreads.activeThread;
+            }
+
+            if (savedSession && savedSession.username) {
+                myId = savedSession.username;
+                sessionToken = savedSession.token || '';
+                myAvatarData = savedSession.avatar || null;
+                if (savedSession.notifSettings) {
+                    notifSettings = { ...notifSettings, ...savedSession.notifSettings };
+                }
+                applyAvatarToImage(myAvatarData, document.getElementById('my-avatar-preview'), document.getElementById('my-avatar-placeholder'));
+                document.getElementById('setup-status').textContent = `Restoring session for @${myId}...`;
+                initPeerNode(myId, { autoEnterChat: true });
+            }
+        })();
     </script>
 </body>
 </html>
