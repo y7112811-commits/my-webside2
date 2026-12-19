@@ -32,7 +32,7 @@
             --primary: #FF4081;
             --secondary: #7C3AED;
             --accent: #06B6D4;
-            --glass-bg: rgba(15, 23, 42, 0.84);
+            --glass-bg: rgba(15, 23, 42, 0.92);
             --text-light: #E2E8F0;
             --wa-green: #00A884;
             --wa-dark: #0B141A;
@@ -42,6 +42,7 @@
 
         html, body {
             height: 100%;
+            width: 100%;
             margin: 0;
             padding: 0;
         }
@@ -84,14 +85,49 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             overflow-y: auto;
             max-height: calc(100dvh - 68px);
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
             position: relative;
+        }
+
+        /* Full-Screen Mode for User List, Chat Page & Profile Page */
+        body.fullscreen-app {
+            padding: 0;
+            overflow: hidden;
+            justify-content: stretch;
+            align-items: stretch;
+        }
+
+        body.fullscreen-app .app-shell {
+            width: 100vw;
+            max-width: 100vw;
+            height: 100dvh;
+            max-height: 100dvh;
+            gap: 0;
+        }
+
+        body.fullscreen-app .glass-container {
+            width: 100%;
+            height: 100%;
+            max-height: 100dvh;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+            padding: 14px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        body.fullscreen-app .brand-title {
+            font-size: 17px;
+            margin: 0 0 10px 0;
+            flex-shrink: 0;
         }
 
         .glass-container::-webkit-scrollbar { width: 4px; }
         .glass-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 10px; }
 
-        h2 {
+        h2, .brand-title {
             text-align: center;
             font-size: 21px;
             font-weight: 800;
@@ -180,12 +216,14 @@
             min-height: 15px;
         }
 
-        /* Instagram-Style User List Page */
+        /* Full-Screen User List Page */
         #chats-list-section {
             display: none;
             position: relative;
-            min-height: clamp(290px, 48dvh, 410px);
-            padding-bottom: 66px;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: none;
+            flex-direction: column;
         }
 
         .chats-list-header {
@@ -195,13 +233,14 @@
             padding-bottom: 10px;
             margin-bottom: 10px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
         }
 
         .chats-list-title {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 800;
             color: #F8FAFC;
         }
@@ -210,9 +249,11 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: clamp(220px, 38dvh, 330px);
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
             padding-right: 2px;
+            padding-bottom: 76px;
         }
         .user-list-container::-webkit-scrollbar { width: 4px; }
         .user-list-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
@@ -222,7 +263,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 10px 12px;
+            padding: 11px 13px;
             border-radius: 16px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -243,8 +284,8 @@
         }
 
         .ig-user-dp {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--secondary), var(--accent));
             display: flex;
@@ -271,7 +312,7 @@
         }
 
         .ig-user-name {
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 700;
             color: #F8FAFC;
             white-space: nowrap;
@@ -297,19 +338,19 @@
 
         .empty-chats-state {
             text-align: center;
-            padding: 36px 16px;
+            padding: 48px 16px;
             color: #94A3B8;
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 13.5px;
+            line-height: 1.55;
         }
 
         /* Big '+' Floating Action Button on Right Side */
         .fab-add-user {
             position: absolute;
-            right: 4px;
-            bottom: 4px;
-            width: 58px;
-            height: 58px;
+            right: 14px;
+            bottom: 14px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             border: none;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -336,7 +377,14 @@
             border-radius: 10px;
         }
 
-        /* Chat Header */
+        /* Full-Screen Chat Page */
+        #chat-section {
+            display: none;
+            flex: 1 1 auto;
+            min-height: 0;
+            flex-direction: column;
+        }
+
         .chat-header {
             display: flex;
             align-items: center;
@@ -344,14 +392,15 @@
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
             margin-bottom: 10px;
+            flex-shrink: 0;
         }
         
         .user-info { display: flex; align-items: center; gap: 10px; }
         .header-actions { display: flex; gap: 6px; }
 
         .avatar {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--secondary), var(--accent));
             display: flex;
@@ -386,9 +435,10 @@
             fill: none; stroke-linecap: round; stroke-linejoin: round;
         }
 
-        /* Chat Box */
+        /* Chat Box (Full Height Flex) */
         #chat-box { 
-            height: clamp(210px, 42dvh, 330px);
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -468,7 +518,7 @@
 
         .msg-img-grid { display: grid; gap: 4px; border-radius: 14px; overflow: hidden; }
         .msg-img-grid.multi { grid-template-columns: repeat(2, 1fr); }
-        .msg-img-grid img { width: 100%; max-height: 190px; object-fit: cover; cursor: pointer; display: block; }
+        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; }
 
         .view-once-pill {
             display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 18px;
@@ -501,15 +551,17 @@
         .ig-input-bar {
             display: flex; align-items: center; background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 3px 6px 3px 8px; gap: 4px;
+            flex-shrink: 0;
         }
         .ig-input-bar input[type="text"] {
-            background: transparent; border: none; margin: 0; padding: 7px 6px; font-size: 14px; box-shadow: none !important;
+            background: transparent; border: none; margin: 0; padding: 8px 6px; font-size: 14px; box-shadow: none !important;
         }
 
         /* Drawers for Staging & Voice Changer */
         .staging-bar, .voice-recorder-bar {
             display: none; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px;
+            flex-shrink: 0;
         }
         .staging-thumbs { display: flex; gap: 8px; overflow-x: auto; }
         .staging-thumbs img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
@@ -533,13 +585,21 @@
         }
         .effect-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 
-        /* Profile Page & Bottom Navigation */
+        /* Full-Screen Profile Page & Bottom Navigation */
+        #profile-section {
+            display: none;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
         .profile-card {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 16px;
-            padding: 13px;
-            margin-bottom: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
         }
         .profile-section-title {
             font-size: 11.5px;
@@ -553,13 +613,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 7px 0;
+            padding: 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 13px;
+            font-size: 13.5px;
         }
         .setting-row:last-child { border-bottom: none; }
         .toggle-pill {
-            padding: 4px 11px;
+            padding: 4px 12px;
             border-radius: 14px;
             border: 1px solid rgba(255,255,255,0.18);
             background: rgba(255,255,255,0.08);
@@ -575,7 +635,7 @@
         }
         .logout-btn {
             width: 100%;
-            padding: 11px;
+            padding: 12px;
             border-radius: 14px;
             border: 1px solid rgba(239, 68, 68, 0.45);
             background: rgba(239, 68, 68, 0.16);
@@ -591,21 +651,22 @@
             display: none;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-top: 10px;
+            margin-top: 8px;
             padding-top: 8px;
             border-top: 1px solid rgba(255, 255, 255, 0.09);
+            flex-shrink: 0;
         }
         .bottom-nav-btn {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 7px;
-            padding: 8px 10px;
+            padding: 9px 10px;
             border-radius: 13px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             background: rgba(255, 255, 255, 0.04);
             color: #94A3B8;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
@@ -616,7 +677,7 @@
             color: #FFFFFF;
         }
 
-        /* Save Login Popup, Add User Popup & Tap-Hold User Action Sheet */
+        /* Popups & Action Sheets */
         .save-login-card {
             background: #1E293B;
             padding: 24px 20px;
@@ -706,52 +767,25 @@
         .wa-incoming-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         /* Slide to Answer / Decline Track */
-        .call-slide-wrap {
-            margin-top: 26px;
-        }
+        .call-slide-wrap { margin-top: 26px; }
         .call-slide-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            padding: 0 8px;
+            display: flex; justify-content: space-between; font-size: 11px;
+            font-weight: 700; margin-bottom: 8px; padding: 0 8px;
         }
         .call-slide-labels .decline-lbl { color: #FCA5A5; }
         .call-slide-labels .accept-lbl { color: #6EE7B7; }
         .call-slide-track {
-            position: relative;
-            width: 100%;
-            height: 60px;
-            border-radius: 30px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            touch-action: none;
-            user-select: none;
+            position: relative; width: 100%; height: 60px; border-radius: 30px;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; touch-action: none; user-select: none;
         }
-        .call-slide-hint {
-            font-size: 12px;
-            color: #94A3B8;
-            font-weight: 600;
-            pointer-events: none;
-        }
+        .call-slide-hint { font-size: 12px; color: #94A3B8; font-weight: 600; pointer-events: none; }
         .call-slide-thumb {
-            position: absolute;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: grab;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-            left: calc(50% - 26px);
+            position: absolute; width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff;
+            display: flex; align-items: center; justify-content: center; cursor: grab;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); left: calc(50% - 26px);
             transition: transform 0.18s ease, background 0.18s ease;
         }
         .call-slide-thumb:active { cursor: grabbing; }
@@ -804,18 +838,13 @@
         .footer-links a { color: #94A3B8; text-decoration: none; font-size: 12px; position: relative; }
         .footer-links a:hover { color: var(--accent); }
         .footer-links a:not(:last-child)::after { content: "·"; position: absolute; right: -8px; color: rgba(255, 255, 255, 0.2); }
-
-        @media (min-width: 768px) {
-            .app-shell { max-width: 560px; }
-            #chat-box { height: clamp(240px, 44dvh, 360px); }
-        }
     </style>
 </head>
 <body>
 
     <div class="app-shell">
         <div class="glass-container">
-            <h2>ChatingFly by y@$h</h2>
+            <h2 class="brand-title">ChatingFly by y@$h</h2>
 
             <!-- Step 1: Profile & ID Setup -->
             <div id="setup">
@@ -836,7 +865,7 @@
                 <div class="status-subtext" id="setup-status"></div>
             </div>
 
-            <!-- Step 2: Instagram-Style Multiple User List Page -->
+            <!-- Step 2: Full-Screen Multiple User List Page -->
             <div id="chats-list-section">
                 <div class="chats-list-header">
                     <div class="chats-list-title">
@@ -863,8 +892,8 @@
                 </button>
             </div>
 
-            <!-- Step 3: 1-on-1 P2P Chat Page -->
-            <div id="chat-section" style="display:none;">
+            <!-- Step 3: Full-Screen 1-on-1 P2P Chat Page -->
+            <div id="chat-section">
                 <div class="chat-header">
                     <div class="user-info">
                         <button class="ig-icon-btn" onclick="openChatsListPage()" title="Back to Chats">
@@ -971,8 +1000,8 @@
                 </div>
             </div>
 
-            <!-- Step 4: Profile Page -->
-            <div id="profile-section" style="display:none;">
+            <!-- Step 4: Full-Screen Profile Page -->
+            <div id="profile-section">
                 <div class="profile-card">
                     <div class="profile-section-title">Edit Profile</div>
                     <div class="profile-picker" style="margin-bottom:10px;">
@@ -1150,9 +1179,9 @@
         const STORAGE_THREADS_KEY = 'chatingfly_threads_v1';
         const DB_NAME = 'ChatingFlyDB';
         const DB_STORE = 'appState';
-        const AUTO_DELETE_MS = 3 * 60 * 1000; // 3 minutes
-        const RECONNECT_INTERVAL_MS = 5 * 1000; // Retry every 5 seconds
-        const OFFLINE_CYCLE_SEC = 15; // 15-second offline retry window
+        const AUTO_DELETE_MS = 3 * 60 * 1000;
+        const RECONNECT_INTERVAL_MS = 5 * 1000;
+        const OFFLINE_CYCLE_SEC = 15;
 
         let myId = '';
         let sessionToken = '';
@@ -1161,12 +1190,10 @@
         let peer = null;
         let myAvatarData = null;
 
-        // All notifications default OFF
         let notifSettings = { msg: false, call: false, sound: false };
         let currentBottomTab = 'chats';
 
-        // Direct 1-on-1 P2P peers, threads & unread counts
-        const peers = {}; // peerId -> { conn, avatar, online, manualDisconnect, offlineSince }
+        const peers = {};
         const threads = {};
         const unreadCounts = {};
         const pendingQueue = {};
@@ -1221,14 +1248,14 @@
             } catch (e) {}
         }
 
-        function refreshFooterVisibility() {
-            const footerEl = document.getElementById('app-footer');
+        function syncFullscreenMode() {
             const setupVisible = document.getElementById('setup').style.display !== 'none';
+            document.body.classList.toggle('fullscreen-app', !setupVisible);
+            const footerEl = document.getElementById('app-footer');
             const profileVisible = document.getElementById('profile-section').style.display !== 'none';
             footerEl.style.display = (setupVisible || profileVisible) ? 'block' : 'none';
         }
 
-        // IndexedDB + localStorage persistence helpers
         function openAppDB() {
             return new Promise((resolve) => {
                 if (!('indexedDB' in window)) return resolve(null);
@@ -1320,7 +1347,6 @@
             }
         }
 
-        // Add User Modal (Opened by Big '+' Button)
         function openAddUserModal() {
             document.getElementById('add-user-modal').style.display = 'flex';
             const input = document.getElementById('modal-peer-id');
@@ -1340,7 +1366,6 @@
             openDirectUsernameChat(fid, true);
         }
 
-        // Browser Notification System (All Default OFF)
         function updateNotifStatusText() {
             const noteEl = document.getElementById('notif-permission-note');
             if (!noteEl) return;
@@ -1548,18 +1573,17 @@
             }
         }
 
-        // View Switching: Chats List Page <-> 1-on-1 Chat Page <-> Profile Page
         function openChatsListPage() {
             currentBottomTab = 'chats';
             document.getElementById('setup').style.display = 'none';
             document.getElementById('profile-section').style.display = 'none';
             document.getElementById('chat-section').style.display = 'none';
-            document.getElementById('chats-list-section').style.display = 'block';
+            document.getElementById('chats-list-section').style.display = 'flex';
             document.getElementById('bottom-nav').style.display = 'grid';
             document.getElementById('nav-chats-btn').classList.add('active');
             document.getElementById('nav-profile-btn').classList.remove('active');
             renderUserListPage();
-            refreshFooterVisibility();
+            syncFullscreenMode();
         }
 
         function openChatRoom(peerId) {
@@ -1570,7 +1594,7 @@
             document.getElementById('setup').style.display = 'none';
             document.getElementById('profile-section').style.display = 'none';
             document.getElementById('chats-list-section').style.display = 'none';
-            document.getElementById('chat-section').style.display = 'block';
+            document.getElementById('chat-section').style.display = 'flex';
             document.getElementById('bottom-nav').style.display = 'grid';
             document.getElementById('nav-chats-btn').classList.add('active');
             document.getElementById('nav-profile-btn').classList.remove('active');
@@ -1578,7 +1602,7 @@
             updateHeaderUI();
             renderActiveThreadMessages();
             markThreadMessagesRead(peerId);
-            refreshFooterVisibility();
+            syncFullscreenMode();
         }
 
         function switchBottomTab(tab) {
@@ -1590,7 +1614,7 @@
                 document.getElementById('nav-chats-btn').classList.remove('active');
                 document.getElementById('nav-profile-btn').classList.add('active');
                 syncProfileTabUI();
-                refreshFooterVisibility();
+                syncFullscreenMode();
             } else {
                 openChatsListPage();
             }
@@ -1617,7 +1641,7 @@
             document.getElementById('setup').style.display = 'block';
             document.getElementById('my-id').value = '';
             document.getElementById('setup-status').textContent = '';
-            refreshFooterVisibility();
+            syncFullscreenMode();
         }
 
         function initPeerNode(id, options = {}) {
@@ -1646,13 +1670,13 @@
                             if (pendingSaveLoginPrompt) openSaveLoginPopup();
                         }
                     }
-                    refreshFooterVisibility();
+                    syncFullscreenMode();
                     resolve(true);
                 });
 
                 peer.on('error', err => {
                     document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
-                    refreshFooterVisibility();
+                    syncFullscreenMode();
                     resolve(false);
                 });
 
@@ -1759,7 +1783,6 @@
                     peers[peerId].online = false;
                     peers[peerId].offlineSince = Date.now();
                 }
-                // Delete chat after disconnect
                 clearChatOnDisconnect(peerId);
                 if (activeThread === peerId) updateHeaderUI();
             });
@@ -1774,7 +1797,6 @@
             });
         }
 
-        // Tap & Hold User Options: Disconnect (Deletes Chat) / Remove User
         function openUserActionModal(peerId) {
             longPressTargetPeer = peerId;
             document.getElementById('action-sheet-title').textContent = `@${peerId}`;
@@ -1830,7 +1852,6 @@
             return last.text || '';
         }
 
-        // Render Instagram-Style User List Page (DP + Username + Status + Unread Badge)
         function renderUserListPage() {
             const container = document.getElementById('user-list-container');
             if (!container) return;
@@ -1925,7 +1946,6 @@
             });
         }
 
-        // Offline Queue & Delivery Status Tracking
         function queueOrSendPayload(peerId, payload, uiMsgObj) {
             ensureThread(peerId);
             threads[peerId].push(uiMsgObj);
@@ -2015,7 +2035,6 @@
             if (changed) persistThreadsAndQueue();
         }
 
-        // 3-Minute Auto Chat Deletion
         function pruneExpiredMessages() {
             const now = Date.now();
             let anyDeleted = false;
@@ -2034,7 +2053,6 @@
             }
         }
 
-        // Every 5 Seconds Auto-Reconnect to Offline Users (15s offline status cycle)
         function retryOfflinePeersEvery5s() {
             if (!peer || peer.destroyed || !myId) return;
             const candidatePeers = new Set([
@@ -2243,7 +2261,6 @@
             renderUserListPage();
         }
 
-        // Compressed Multiple Image Staging + View Once
         function stageFiles(input) {
             const files = Array.from(input.files);
             if (!files.length) return;
@@ -2298,7 +2315,6 @@
             cancelStaging();
         }
 
-        // Voice Recording + Voice Changer
         async function startVoiceRecording() {
             if (!activeThread) return;
             try {
@@ -2575,7 +2591,6 @@
             document.getElementById('full-image').src = '';
         }
 
-        // Slide to Accept / Decline Incoming Call
         let sliderDragging = false;
         let sliderStartX = 0;
         let sliderCurrentDx = 0;
@@ -2639,7 +2654,6 @@
             window.addEventListener('mouseup', onEnd);
         })();
 
-        // P2P Audio & Video Calls
         function setupCallScreenUI(peerName, isVideo) {
             document.getElementById('video-section').style.display = 'flex';
             document.getElementById('wa-call-peer-name').textContent = `@${peerName}`;
@@ -2757,7 +2771,6 @@
             document.getElementById('video-section').style.display = 'none';
         }
 
-        // Background timers: 5s reconnect & 3m auto-delete
         setInterval(retryOfflinePeersEvery5s, RECONNECT_INTERVAL_MS);
         setInterval(pruneExpiredMessages, 5000);
 
@@ -2771,11 +2784,10 @@
             }
         });
 
-        refreshFooterVisibility();
+        syncFullscreenMode();
         updateNotifButtonsUI();
         updateNotifStatusText();
 
-        // Auto-restore saved login, settings, and users on page load
         (async function restoreSavedState() {
             let savedSession = null;
             try {
