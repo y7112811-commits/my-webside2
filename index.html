@@ -22,8 +22,9 @@
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="lLqcT_bQDGYBnLBg-C2HLJuYJBMXqG1tOxoFK3DBeyI" />
 
-    <!-- PeerJS -->
+    <!-- PeerJS & Confetti -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
         :root {
@@ -84,6 +85,7 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             overflow-y: auto;
             max-height: calc(100dvh - 68px);
+            transition: all 0.2s ease;
             position: relative;
         }
 
@@ -155,9 +157,10 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            transition: all 0.25s ease;
         }
 
-        .profile-preview:hover { border-color: var(--primary); }
+        .profile-preview:hover { border-color: var(--primary); transform: scale(1.03); }
         .profile-preview img { width: 100%; height: 100%; object-fit: cover; }
 
         .profile-badge-edit {
@@ -180,6 +183,7 @@
             background: rgba(0, 0, 0, 0.45); 
             color: #fff; 
             font-size: 14px;
+            transition: all 0.25s;
             margin-bottom: 10px;
         }
 
@@ -200,8 +204,9 @@
             font-size: 14.5px;
             cursor: pointer; 
             box-shadow: 0 4px 15px rgba(255, 64, 129, 0.35);
+            transition: transform 0.2s, opacity 0.2s;
         }
-        .primary-btn:hover { opacity: 0.96; }
+        .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
         .status-subtext {
             font-size: 11.5px;
@@ -217,6 +222,7 @@
             position: relative;
             flex: 1 1 auto;
             min-height: 0;
+            display: none;
             flex-direction: column;
         }
 
@@ -262,11 +268,12 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
         }
-        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
+        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
 
         .ig-user-left {
             display: flex;
@@ -353,10 +360,12 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 8px 24px rgba(255, 64, 129, 0.48);
+            transition: transform 0.2s, box-shadow 0.2s;
             z-index: 20;
         }
         .fab-add-user:hover {
-            box-shadow: 0 12px 28px rgba(255, 64, 129, 0.62);
+            transform: scale(1.07);
+            box-shadow: 0 12px 28px rgba(255, 64, 129, 0.6);
         }
 
         .unread-badge {
@@ -409,35 +418,18 @@
             border: 2px solid var(--bg-dark); border-radius: 50%;
             position: absolute; bottom: 0; right: 0;
         }
-        .status-dot.reconnecting { background: #F59E0B; }
         .status-dot.offline { background: #EF4444; }
 
         .conn-quality { font-size: 11px; color: #94A3B8; }
-
-        .e2e-banner {
-            align-self: center;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: rgba(0, 168, 132, 0.14);
-            border: 1px solid rgba(0, 168, 132, 0.32);
-            color: #6EE7B7;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 14px;
-            margin-bottom: 4px;
-            flex-shrink: 0;
-        }
 
         /* Instagram Vector Buttons */
         .ig-icon-btn {
             background: transparent; border: none; color: #F8FAFC;
             width: 36px; height: 36px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; flex-shrink: 0;
+            cursor: pointer; transition: background 0.2s, transform 0.15s; flex-shrink: 0;
         }
-        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.06); }
         .ig-icon-btn svg {
             width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.9;
             fill: none; stroke-linecap: round; stroke-linejoin: round;
@@ -453,16 +445,12 @@
             gap: 8px;
             padding-right: 4px;
             margin-bottom: 10px;
+            scroll-behavior: smooth;
         }
         #chat-box::-webkit-scrollbar { width: 4px; }
         #chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
 
-        .msg-wrapper {
-            display: flex;
-            flex-direction: column;
-            max-width: 82%;
-            position: relative;
-        }
+        .msg-wrapper { display: flex; flex-direction: column; max-width: 82%; position: relative; }
         .msg-wrapper.you { align-self: flex-end; align-items: flex-end; }
         .msg-wrapper.friend { align-self: flex-start; align-items: flex-start; }
 
@@ -470,7 +458,12 @@
 
         .msg { 
             padding: 9px 13px; border-radius: 18px; font-size: 13.5px;
-            line-height: 1.38; word-wrap: break-word;
+            line-height: 1.38; word-wrap: break-word; animation: slideIn 0.22s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .msg-you {
@@ -484,6 +477,12 @@
             border-bottom-left-radius: 4px; color: #F1F5F9;
         }
 
+        .msg-unsent {
+            background: transparent !important;
+            border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+            color: #94A3B8 !important; font-style: italic; font-size: 12px; padding: 6px 12px;
+        }
+
         .msg-system {
             align-self: center; background: rgba(0, 0, 0, 0.35); color: #94A3B8;
             font-size: 11px; padding: 4px 11px; border-radius: 12px; max-width: 92%; text-align: center;
@@ -492,6 +491,7 @@
         .unsend-btn {
             opacity: 0; background: rgba(255, 255, 255, 0.08); border: none; color: #94A3B8;
             font-size: 11px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
+            transition: opacity 0.2s, color 0.2s;
         }
         .msg-wrapper.you:hover .unsend-btn { opacity: 1; }
         .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); }
@@ -531,12 +531,21 @@
         }
 
         .voice-bubble audio { height: 30px; width: 175px; filter: invert(1) hue-rotate(180deg); }
-        .voice-tag { font-size: 10px; opacity: 0.8; display: block; margin-top: 2px; }
+        .voice-tag { font-size: 10px; opacity: 0.75; display: block; margin-top: 2px; }
 
         .typing-indicator {
             display: none; align-self: flex-start; background: rgba(255, 255, 255, 0.1);
             padding: 10px 14px; border-radius: 18px; border-bottom-left-radius: 4px;
-            font-size: 12px; color: #94A3B8;
+        }
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; background: var(--accent);
+            border-radius: 50%; margin: 0 2px; animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
         }
 
         .ig-input-bar {
@@ -544,7 +553,6 @@
             border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 3px 6px 3px 8px; gap: 4px;
             flex-shrink: 0;
         }
-        .ig-input-bar:focus-within { border-color: rgba(255, 64, 129, 0.5); }
         .ig-input-bar input[type="text"] {
             background: transparent; border: none; margin: 0; padding: 8px 6px; font-size: 14px; box-shadow: none !important;
         }
@@ -567,14 +575,14 @@
         .view-once-toggle.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: var(--accent); }
 
         .rec-indicator { display: flex; align-items: center; gap: 8px; color: #EF4444; font-weight: 600; font-size: 12.5px; }
-        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #EF4444; }
+        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #EF4444; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0.2; } }
 
         .voice-effects-row { display: flex; gap: 6px; flex-wrap: wrap; }
         .effect-chip {
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
             color: #CBD5E1; font-size: 11px; padding: 5px 10px; border-radius: 12px; cursor: pointer;
         }
-        .effect-chip:hover { background: rgba(255, 255, 255, 0.16); }
         .effect-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 
         /* Full-Screen Profile Page & Bottom Navigation */
@@ -661,6 +669,7 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.2s;
         }
         .bottom-nav-btn.active {
             background: linear-gradient(135deg, rgba(255, 64, 129, 0.22), rgba(124, 58, 237, 0.22));
@@ -695,7 +704,6 @@
             font-size: 13px;
             cursor: pointer;
         }
-        .secondary-popup-btn:hover { background: rgba(255,255,255,0.14); }
         .primary-popup-btn {
             padding: 11px;
             border-radius: 12px;
@@ -706,7 +714,6 @@
             font-size: 13px;
             cursor: pointer;
         }
-        .primary-popup-btn:hover { opacity: 0.95; }
 
         .action-sheet-card {
             background: #1E293B;
@@ -779,8 +786,10 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff;
             display: flex; align-items: center; justify-content: center; cursor: grab;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); left: calc(50% - 26px);
+            transition: transform 0.18s ease, background 0.18s ease;
         }
         .call-slide-thumb:active { cursor: grabbing; }
+        .call-slide-thumb.dragging { transition: none; }
         .call-slide-thumb.accept-zone { background: #00A884; }
         .call-slide-thumb.decline-zone { background: #EF4444; }
 
@@ -899,7 +908,7 @@
                         </div>
                         <div>
                             <div style="font-weight: 700; font-size: 14.5px;" id="active-thread-title">Select a User</div>
-                            <div class="conn-quality" id="active-thread-subtitle">P2P encrypted · Retry every 3s</div>
+                            <div class="conn-quality" id="active-thread-subtitle">Offline · Retry every 5s</div>
                         </div>
                     </div>
 
@@ -918,16 +927,10 @@
                     </div>
                 </div>
 
-                <div class="e2e-banner">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <span>P2P encrypted · Messages auto-delete in 3m</span>
-                </div>
-
                 <div id="chat-box">
-                    <div class="typing-indicator" id="typing-indicator">Typing...</div>
+                    <div class="typing-indicator" id="typing-indicator">
+                        <span></span><span></span><span></span>
+                    </div>
                 </div>
 
                 <!-- Multiple Image Staging + View Once Toggle -->
@@ -956,14 +959,12 @@
                             <button class="effect-chip active" onclick="stopAndSendVoice()">Send Audio</button>
                         </div>
                     </div>
-                    <div style="font-size:11px; color:#94A3B8;">Voice Sound Effect:</div>
+                    <div style="font-size:11px; color:#94A3B8;">Voice Changer Effect:</div>
                     <div class="voice-effects-row" id="voice-effects-row">
                         <button class="effect-chip active" data-effect="normal" onclick="selectVoiceEffect(this)">Normal</button>
                         <button class="effect-chip" data-effect="deep" onclick="selectVoiceEffect(this)">Deep / Bass</button>
                         <button class="effect-chip" data-effect="chipmunk" onclick="selectVoiceEffect(this)">High Pitch</button>
                         <button class="effect-chip" data-effect="robot" onclick="selectVoiceEffect(this)">Robot</button>
-                        <button class="effect-chip" data-effect="echo" onclick="selectVoiceEffect(this)">Echo</button>
-                        <button class="effect-chip" data-effect="radio" onclick="selectVoiceEffect(this)">Radio</button>
                     </div>
                 </div>
 
@@ -1179,20 +1180,14 @@
         const DB_NAME = 'ChatingFlyDB';
         const DB_STORE = 'appState';
         const AUTO_DELETE_MS = 3 * 60 * 1000;
-        const RECONNECT_INTERVAL_MS = 3 * 1000;
-        const OFFLINE_GRACE_MS = 15 * 1000;
-        const CONNECT_COOLDOWN_MS = 2500;
-        const CONNECT_TIMEOUT_MS = 4500;
-        const BROKER_RECOVERY_MS = 6000;
+        const RECONNECT_INTERVAL_MS = 5 * 1000;
+        const OFFLINE_CYCLE_SEC = 15;
 
         let myId = '';
         let sessionToken = '';
         let saveLoginEnabled = false;
         let pendingSaveLoginPrompt = false;
         let peer = null;
-        let peerReady = false;
-        let peerDisconnectedAt = null;
-        let peerRecreating = false;
         let myAvatarData = null;
 
         let notifSettings = { msg: false, call: false, sound: false };
@@ -1251,16 +1246,6 @@
                 osc.start();
                 osc.stop(ctx.currentTime + 0.1);
             } catch (e) {}
-        }
-
-        function getPeerConnectionState(peerId) {
-            const p = peers[peerId];
-            if (p && p.online && p.conn && p.conn.open) return 'online';
-            if (p && p.manualDisconnect) return 'offline';
-            if (p && p.offlineSince && (Date.now() - p.offlineSince) < OFFLINE_GRACE_MS) {
-                return 'reconnecting';
-            }
-            return 'offline';
         }
 
         function syncFullscreenMode() {
@@ -1366,7 +1351,7 @@
             document.getElementById('add-user-modal').style.display = 'flex';
             const input = document.getElementById('modal-peer-id');
             input.value = '';
-            input.focus();
+            setTimeout(() => input.focus(), 50);
         }
 
         function closeAddUserModal() {
@@ -1578,7 +1563,6 @@
 
             if (nameChanged) {
                 statusEl.textContent = `Updating node to @${myId}...`;
-                peerReady = false;
                 if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
                 initPeerNode(myId, { stayInApp: true }).then(() => {
                     statusEl.textContent = `Saved! Active as @${myId}`;
@@ -1638,18 +1622,13 @@
 
         function logoutAccount() {
             endCall();
-            peerReady = false;
-            peerDisconnectedAt = null;
             if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
             peer = null;
             myId = '';
             sessionToken = '';
             saveLoginEnabled = false;
             activeThread = null;
-            Object.keys(peers).forEach(k => {
-                if (peers[k] && peers[k].connectTimer) clearTimeout(peers[k].connectTimer);
-                delete peers[k];
-            });
+            Object.keys(peers).forEach(k => delete peers[k]);
             Object.keys(threads).forEach(k => delete threads[k]);
             Object.keys(unreadCounts).forEach(k => delete unreadCounts[k]);
             Object.keys(pendingQueue).forEach(k => delete pendingQueue[k]);
@@ -1665,53 +1644,21 @@
             syncFullscreenMode();
         }
 
-        function buildPeerConfig() {
-            return {
-                debug: 0,
-                pingInterval: 2500,
-                config: {
-                    iceServers: [
-                        { urls: 'stun:stun.l.google.com:19302' },
-                        { urls: 'stun:stun1.l.google.com:19302' },
-                        { urls: 'stun:stun2.l.google.com:19302' },
-                        { urls: 'stun:stun3.l.google.com:19302' },
-                        { urls: 'stun:global.stun.twilio.com:3478' }
-                    ]
-                }
-            };
-        }
-
-        function recreateBrokerPeer() {
-            if (!myId || peerRecreating) return;
-            peerRecreating = true;
-            peerReady = false;
-            const oldPeer = peer;
-            peer = null;
-            if (oldPeer && !oldPeer.destroyed) {
-                try { oldPeer.destroy(); } catch (e) {}
-            }
-            initPeerNode(myId, { stayInApp: true }).finally(() => {
-                peerRecreating = false;
-            });
-        }
-
         function initPeerNode(id, options = {}) {
             return new Promise((resolve) => {
                 myId = id;
-                peerReady = false;
-                peerDisconnectedAt = null;
-                let settled = false;
-                const finish = (ok) => {
-                    if (!settled) { settled = true; resolve(ok); }
-                };
+                peer = new Peer(id, {
+                    config: {
+                        iceServers: [
+                            { urls: 'stun:stun.l.google.com:19302' },
+                            { urls: 'stun:stun1.l.google.com:19302' },
+                            { urls: 'stun:stun2.l.google.com:19302' },
+                            { urls: 'stun:global.stun.twilio.com:3478' }
+                        ]
+                    }
+                });
 
-                const p = new Peer(id, buildPeerConfig());
-                peer = p;
-
-                p.on('open', () => {
-                    if (peer !== p) return finish(false);
-                    peerReady = true;
-                    peerDisconnectedAt = null;
+                peer.on('open', () => {
                     persistSession();
                     document.getElementById('my-online-badge').textContent = `@${myId}`;
                     document.getElementById('bottom-nav').style.display = 'grid';
@@ -1724,47 +1671,21 @@
                         }
                     }
                     syncFullscreenMode();
-                    retryOfflinePeersEvery3s();
-                    finish(true);
+                    resolve(true);
                 });
 
-                p.on('disconnected', () => {
-                    if (peer !== p) return;
-                    peerReady = false;
-                    if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
-                    try { p.reconnect(); } catch (e) {}
+                peer.on('error', err => {
+                    document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
+                    syncFullscreenMode();
+                    resolve(false);
                 });
 
-                p.on('error', err => {
-                    if (peer !== p) return;
-                    const errType = err && err.type ? err.type : '';
-                    if (errType === 'peer-unavailable') {
-                        const target = err && err.message ? err.message.split(' ').pop() : '';
-                        if (target && peers[target]) {
-                            peers[target].connecting = false;
-                            peers[target].online = false;
-                        }
-                        return;
-                    }
-                    if (errType === 'network' || errType === 'socket-error' || errType === 'webrtc' || errType === 'server-error') {
-                        peerReady = false;
-                        if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
-                        return;
-                    }
-                    if (!peerReady) {
-                        document.getElementById('setup-status').textContent = `Connection error: ${errType || 'Try another username'}`;
-                        syncFullscreenMode();
-                        finish(false);
-                    }
-                });
-
-                p.on('connection', conn => {
-                    if (peer !== p) return;
+                peer.on('connection', conn => {
                     bindPeerConnection(conn.peer, conn, true);
+                    renderUserListPage();
                 });
 
-                p.on('call', call => {
-                    if (peer !== p) return;
+                peer.on('call', call => {
                     incomingCallObj = call;
                     incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
                     document.getElementById('incoming-caller-name').textContent = `@${call.peer}`;
@@ -1792,74 +1713,30 @@
             if (!id) return;
             pendingSaveLoginPrompt = true;
             getAudioContext();
-            document.getElementById('setup-status').textContent = 'Connecting...';
+            document.getElementById('setup-status').textContent = '';
             initPeerNode(id, { stayInApp: false });
-        }
-
-        function connectToPeerSafe(peerId, force = false) {
-            if (!peer || peer.destroyed || !peerReady || peer.disconnected) return;
-            if (!peerId || peerId === myId) return;
-
-            if (!peers[peerId]) {
-                peers[peerId] = {
-                    conn: null, avatar: null, online: false, connecting: false,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0, connectTimer: null
-                };
-            }
-            const p = peers[peerId];
-            if (p.manualDisconnect && !force) return;
-            if (p.conn && p.conn.open) {
-                p.online = true;
-                p.connecting = false;
-                flushPendingQueueForPeer(peerId);
-                return;
-            }
-
-            const now = Date.now();
-            if (p.connecting && (now - p.lastConnectAttempt) < CONNECT_COOLDOWN_MS && !force) return;
-
-            p.connecting = true;
-            p.lastConnectAttempt = now;
-            if (!p.offlineSince) p.offlineSince = now;
-            if (p.connectTimer) clearTimeout(p.connectTimer);
-
-            try {
-                if (p.conn && !p.conn.open) {
-                    try { p.conn.close(); } catch (e) {}
-                }
-                const conn = peer.connect(peerId, { reliable: true });
-                if (conn) {
-                    bindPeerConnection(peerId, conn, false);
-                    p.connectTimer = setTimeout(() => {
-                        if (peers[peerId] && peers[peerId].conn === conn && !conn.open) {
-                            peers[peerId].connecting = false;
-                            try { conn.close(); } catch (e) {}
-                        }
-                    }, CONNECT_TIMEOUT_MS);
-                } else {
-                    p.connecting = false;
-                }
-            } catch (e) {
-                p.connecting = false;
-            }
         }
 
         function openDirectUsernameChat(fid, openRoomNow = true) {
             ensureThread(fid);
             if (!peers[fid]) {
-                peers[fid] = {
-                    conn: null, avatar: null, online: false, connecting: false,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0, connectTimer: null
-                };
-            } else {
-                peers[fid].manualDisconnect = false;
+                peers[fid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
             }
             if (openRoomNow) {
                 openChatRoom(fid);
             } else {
                 renderUserListPage();
             }
-            connectToPeerSafe(fid, true);
+
+            if (peers[fid] && peers[fid].conn && peers[fid].conn.open) {
+                flushPendingQueueForPeer(fid);
+                return;
+            }
+
+            if (peer && !peer.destroyed) {
+                const conn = peer.connect(fid, { reliable: true });
+                bindPeerConnection(fid, conn, false);
+            }
         }
 
         function clearChatOnDisconnect(peerId) {
@@ -1876,40 +1753,21 @@
         function bindPeerConnection(peerId, conn, isIncoming) {
             ensureThread(peerId);
             if (!peers[peerId]) {
-                peers[peerId] = {
-                    conn, avatar: null, online: false, connecting: !isIncoming,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: Date.now(), connectTimer: null
-                };
+                peers[peerId] = { conn, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
             } else {
-                const prev = peers[peerId].conn;
-                if (prev && prev !== conn) {
-                    if (prev.open && !isIncoming) {
-                        try { conn.close(); } catch (e) {}
-                        return;
-                    }
-                    if (!prev.open) {
-                        try { prev.close(); } catch (e) {}
-                    }
-                }
                 peers[peerId].conn = conn;
                 peers[peerId].manualDisconnect = false;
-                if (!isIncoming) peers[peerId].connecting = true;
             }
 
             conn.on('open', () => {
-                if (!peers[peerId] || peers[peerId].conn !== conn) return;
-                if (peers[peerId].connectTimer) {
-                    clearTimeout(peers[peerId].connectTimer);
-                    peers[peerId].connectTimer = null;
-                }
                 peers[peerId].online = true;
-                peers[peerId].connecting = false;
                 peers[peerId].manualDisconnect = false;
                 peers[peerId].offlineSince = null;
-                if (myAvatarData) {
-                    try { conn.send({ type: 'profile', avatar: myAvatarData }); } catch (e) {}
+                if (myAvatarData) conn.send({ type: 'profile', avatar: myAvatarData });
+                if (!isIncoming) {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
                 }
-                addSystemMessage(peerId, `Connected directly with @${peerId} (P2P encrypted)`);
+                addSystemMessage(peerId, `Connected directly with @${peerId}`);
                 safeTrackEvent('chat_started');
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
@@ -1921,27 +1779,19 @@
             });
 
             conn.on('close', () => {
-                if (!peers[peerId] || peers[peerId].conn !== conn) return;
-                if (peers[peerId].connectTimer) {
-                    clearTimeout(peers[peerId].connectTimer);
-                    peers[peerId].connectTimer = null;
+                if (peers[peerId]) {
+                    peers[peerId].online = false;
+                    peers[peerId].offlineSince = Date.now();
                 }
-                peers[peerId].online = false;
-                peers[peerId].connecting = false;
-                if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
+                clearChatOnDisconnect(peerId);
                 if (activeThread === peerId) updateHeaderUI();
-                renderUserListPage();
             });
 
             conn.on('error', () => {
-                if (!peers[peerId] || peers[peerId].conn !== conn) return;
-                if (peers[peerId].connectTimer) {
-                    clearTimeout(peers[peerId].connectTimer);
-                    peers[peerId].connectTimer = null;
+                if (peers[peerId]) {
+                    peers[peerId].online = false;
+                    if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 }
-                peers[peerId].online = false;
-                peers[peerId].connecting = false;
-                if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
             });
@@ -1963,11 +1813,9 @@
             closeUserActionModal();
             if (!pid) return;
             if (peers[pid]) {
-                if (peers[pid].connectTimer) clearTimeout(peers[pid].connectTimer);
                 peers[pid].online = false;
-                peers[pid].connecting = false;
                 peers[pid].manualDisconnect = true;
-                peers[pid].offlineSince = Date.now() - OFFLINE_GRACE_MS;
+                peers[pid].offlineSince = Date.now();
                 if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
             }
             clearChatOnDisconnect(pid);
@@ -1978,10 +1826,7 @@
             const pid = longPressTargetPeer;
             closeUserActionModal();
             if (!pid) return;
-            if (peers[pid]) {
-                if (peers[pid].connectTimer) clearTimeout(peers[pid].connectTimer);
-                if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
-            }
+            if (peers[pid] && peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
             delete peers[pid];
             delete threads[pid];
             delete unreadCounts[pid];
@@ -1995,156 +1840,109 @@
         function getLastMessagePreview(peerId) {
             const list = threads[peerId] || [];
             if (!list.length) {
-                const state = getPeerConnectionState(peerId);
-                if (state === 'online') return 'Online · P2P encrypted';
-                if (state === 'reconnecting') return 'Reconnecting... (3s retry)';
-                return 'Offline · Retry every 3s';
+                const p = peers[peerId];
+                if (p && p.online && p.conn && p.conn.open) return 'Online · Tap to chat';
+                return 'Offline · Retry every 5s';
             }
             const last = list[list.length - 1];
+            if (last.unsent) return 'Message unsent';
             if (last.kind === 'system') return last.text;
             if (last.kind === 'images') return last.viewOnce ? 'View Once Photo' : 'Photo(s)';
             if (last.kind === 'audio') return 'Voice message';
             return last.text || '';
         }
 
-        // Blink-free in-place DOM diffing for the Chats list
         function renderUserListPage() {
             const container = document.getElementById('user-list-container');
             if (!container) return;
             const peerIds = Object.keys(threads);
 
             if (!peerIds.length) {
-                if (!container.querySelector('#empty-chats-state')) {
-                    container.innerHTML = `<div class="empty-chats-state" id="empty-chats-state">No chats yet.<br>Tap the big <strong>+</strong> button on the right to start a chat with a username.</div>`;
-                }
+                container.innerHTML = `<div class="empty-chats-state">No chats yet.<br>Tap the big <strong>+</strong> button on the right to start a chat with a username.</div>`;
                 return;
             }
 
-            const emptyEl = container.querySelector('#empty-chats-state');
-            if (emptyEl) emptyEl.remove();
-
-            const existingRows = new Map();
-            container.querySelectorAll('.ig-user-row').forEach(r => {
-                existingRows.set(r.dataset.peerId, r);
-            });
-
-            // Remove rows for deleted peers
-            existingRows.forEach((row, pid) => {
-                if (!peerIds.includes(pid)) row.remove();
-            });
-
+            container.innerHTML = '';
             peerIds.forEach(pid => {
                 const info = peers[pid];
-                const state = getPeerConnectionState(pid);
+                const isOnline = !!(info && info.online && info.conn && info.conn.open);
                 const unread = unreadCounts[pid] || 0;
-                const previewText = getLastMessagePreview(pid);
-                const avatarSrc = (info && info.avatar) ? info.avatar : '';
-                const dotClass = `status-dot ${state === 'online' ? '' : (state === 'reconnecting' ? 'reconnecting' : 'offline')}`;
 
-                let row = existingRows.get(pid);
-                if (!row) {
-                    row = document.createElement('div');
-                    row.className = 'ig-user-row';
-                    row.dataset.peerId = pid;
+                const row = document.createElement('div');
+                row.className = 'ig-user-row';
 
-                    const left = document.createElement('div');
-                    left.className = 'ig-user-left';
+                const left = document.createElement('div');
+                left.className = 'ig-user-left';
 
-                    const dp = document.createElement('div');
-                    dp.className = 'ig-user-dp';
-                    const dpImg = document.createElement('img');
-                    dpImg.alt = pid;
-                    dpImg.style.display = 'none';
-                    const dpLetter = document.createElement('span');
-                    dpLetter.className = 'dp-letter';
-                    dpLetter.textContent = pid.charAt(0).toUpperCase();
-                    const dot = document.createElement('div');
-                    dot.className = dotClass;
-                    dp.appendChild(dpImg);
-                    dp.appendChild(dpLetter);
-                    dp.appendChild(dot);
-
-                    const meta = document.createElement('div');
-                    meta.className = 'ig-user-meta';
-                    const nameEl = document.createElement('div');
-                    nameEl.className = 'ig-user-name';
-                    nameEl.textContent = `@${pid}`;
-                    const subEl = document.createElement('div');
-                    subEl.className = 'ig-user-sub';
-                    subEl.textContent = previewText;
-                    meta.appendChild(nameEl);
-                    meta.appendChild(subEl);
-
-                    left.appendChild(dp);
-                    left.appendChild(meta);
-
-                    const right = document.createElement('div');
-                    right.className = 'ig-user-right';
-
-                    row.appendChild(left);
-                    row.appendChild(right);
-
-                    let pressTimer = null;
-                    let longPressed = false;
-                    const startPress = () => {
-                        longPressed = false;
-                        clearTimeout(pressTimer);
-                        pressTimer = setTimeout(() => {
-                            longPressed = true;
-                            openUserActionModal(pid);
-                        }, 520);
-                    };
-                    const cancelPress = () => clearTimeout(pressTimer);
-
-                    row.addEventListener('touchstart', startPress, { passive: true });
-                    row.addEventListener('touchend', cancelPress);
-                    row.addEventListener('touchcancel', cancelPress);
-                    row.addEventListener('mousedown', (e) => { if (e.button === 0) startPress(); });
-                    row.addEventListener('mouseup', cancelPress);
-                    row.addEventListener('mouseleave', cancelPress);
-                    row.addEventListener('contextmenu', (e) => {
-                        e.preventDefault();
-                        cancelPress();
-                        openUserActionModal(pid);
-                    });
-                    row.onclick = () => {
-                        if (longPressed) { longPressed = false; return; }
-                        openChatRoom(pid);
-                    };
-
-                    container.appendChild(row);
-                }
-
-                // Update only changed fields in place
-                const dpImg = row.querySelector('.ig-user-dp img');
-                const dpLetter = row.querySelector('.ig-user-dp .dp-letter');
-                if (avatarSrc) {
-                    if (dpImg.getAttribute('src') !== avatarSrc) dpImg.src = avatarSrc;
-                    dpImg.style.display = 'block';
-                    dpLetter.style.display = 'none';
+                const dp = document.createElement('div');
+                dp.className = 'ig-user-dp';
+                if (info && info.avatar) {
+                    const img = document.createElement('img');
+                    img.src = info.avatar;
+                    img.alt = pid;
+                    dp.appendChild(img);
                 } else {
-                    dpImg.style.display = 'none';
-                    dpLetter.style.display = '';
+                    dp.textContent = pid.charAt(0).toUpperCase();
                 }
+                const dot = document.createElement('div');
+                dot.className = `status-dot ${isOnline ? '' : 'offline'}`;
+                dp.appendChild(dot);
 
-                const dot = row.querySelector('.status-dot');
-                if (dot.className !== dotClass) dot.className = dotClass;
+                const meta = document.createElement('div');
+                meta.className = 'ig-user-meta';
+                const nameEl = document.createElement('div');
+                nameEl.className = 'ig-user-name';
+                nameEl.textContent = `@${pid}`;
+                const subEl = document.createElement('div');
+                subEl.className = 'ig-user-sub';
+                subEl.textContent = getLastMessagePreview(pid);
+                meta.appendChild(nameEl);
+                meta.appendChild(subEl);
 
-                const subEl = row.querySelector('.ig-user-sub');
-                if (subEl.textContent !== previewText) subEl.textContent = previewText;
+                left.appendChild(dp);
+                left.appendChild(meta);
 
-                const right = row.querySelector('.ig-user-right');
-                let badge = right.querySelector('.unread-badge');
+                const right = document.createElement('div');
+                right.className = 'ig-user-right';
                 if (unread > 0) {
-                    if (!badge) {
-                        badge = document.createElement('span');
-                        badge.className = 'unread-badge';
-                        right.appendChild(badge);
-                    }
-                    if (badge.textContent !== String(unread)) badge.textContent = unread;
-                } else if (badge) {
-                    badge.remove();
+                    const badge = document.createElement('span');
+                    badge.className = 'unread-badge';
+                    badge.textContent = unread;
+                    right.appendChild(badge);
                 }
+
+                row.appendChild(left);
+                row.appendChild(right);
+
+                let pressTimer = null;
+                let longPressed = false;
+                const startPress = () => {
+                    longPressed = false;
+                    clearTimeout(pressTimer);
+                    pressTimer = setTimeout(() => {
+                        longPressed = true;
+                        openUserActionModal(pid);
+                    }, 520);
+                };
+                const cancelPress = () => clearTimeout(pressTimer);
+
+                row.addEventListener('touchstart', startPress, { passive: true });
+                row.addEventListener('touchend', cancelPress);
+                row.addEventListener('touchcancel', cancelPress);
+                row.addEventListener('mousedown', (e) => { if (e.button === 0) startPress(); });
+                row.addEventListener('mouseup', cancelPress);
+                row.addEventListener('mouseleave', cancelPress);
+                row.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    cancelPress();
+                    openUserActionModal(pid);
+                });
+                row.onclick = () => {
+                    if (longPressed) { longPressed = false; return; }
+                    openChatRoom(pid);
+                };
+
+                container.appendChild(row);
             });
         }
 
@@ -2166,7 +1964,10 @@
             } else {
                 uiMsgObj.status = 'pending';
                 enqueuePending(peerId, payload);
-                connectToPeerSafe(peerId, true);
+                if (peer && !peer.destroyed && (!p || !p.conn || !p.conn.open)) {
+                    const retryConn = peer.connect(peerId, { reliable: true });
+                    bindPeerConnection(peerId, retryConn, false);
+                }
             }
 
             persistThreadsAndQueue();
@@ -2212,14 +2013,17 @@
 
         function deletePendingMessage(peerId, msgId) {
             if (pendingQueue[peerId]) pendingQueue[peerId] = pendingQueue[peerId].filter(item => item.id !== msgId);
-            removeMessageFromThread(peerId, msgId);
+            if (threads[peerId]) threads[peerId] = threads[peerId].filter(m => m.id !== msgId);
+            persistThreadsAndQueue();
+            if (activeThread === peerId) renderActiveThreadMessages();
+            renderUserListPage();
         }
 
         function markThreadMessagesRead(peerId) {
             if (!peerId || !threads[peerId]) return;
             let changed = false;
             threads[peerId].forEach(m => {
-                if (m.sender === 'friend' && !m.readSent) {
+                if (m.sender === 'friend' && !m.unsent && !m.readSent) {
                     m.readSent = true;
                     changed = true;
                     const p = peers[peerId];
@@ -2249,23 +2053,8 @@
             }
         }
 
-        function retryOfflinePeersEvery3s() {
-            if (!myId) return;
-            if (!peer || peer.destroyed) {
-                recreateBrokerPeer();
-                return;
-            }
-            if (peer.disconnected) {
-                if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
-                if ((Date.now() - peerDisconnectedAt) >= BROKER_RECOVERY_MS) {
-                    recreateBrokerPeer();
-                    return;
-                }
-                try { peer.reconnect(); } catch (e) {}
-                return;
-            }
-            if (!peerReady) return;
-
+        function retryOfflinePeersEvery5s() {
+            if (!peer || peer.destroyed || !myId) return;
             const candidatePeers = new Set([
                 ...Object.keys(peers),
                 ...Object.keys(threads),
@@ -2277,13 +2066,16 @@
                 if (p && p.manualDisconnect) return;
                 const isConnected = !!(p && p.online && p.conn && p.conn.open);
                 if (!isConnected) {
-                    connectToPeerSafe(pid, false);
+                    if (p && !p.offlineSince) p.offlineSince = Date.now();
+                    try {
+                        const c = peer.connect(pid, { reliable: true });
+                        bindPeerConnection(pid, c, false);
+                    } catch (e) {}
                 } else {
                     flushPendingQueueForPeer(pid);
                 }
             });
             if (activeThread && currentBottomTab === 'chat-room') updateHeaderUI();
-            if (currentBottomTab === 'chats') renderUserListPage();
         }
 
         function ensureThread(peerId) {
@@ -2301,31 +2093,23 @@
 
             if (!activeThread) {
                 titleEl.textContent = 'Select a User';
-                subEl.textContent = 'P2P encrypted · Retry every 3s';
+                subEl.textContent = 'Offline · Retry every 5s';
                 callActions.style.display = 'none';
-                dotEl.className = 'status-dot offline';
+                dotEl.classList.add('offline');
                 return;
             }
 
             const info = peers[activeThread];
-            const state = getPeerConnectionState(activeThread);
+            const isOnline = !!(info && info.online && info.conn && info.conn.open);
             titleEl.textContent = `@${activeThread}`;
-
-            if (state === 'online') {
-                subEl.textContent = 'Online · P2P encrypted';
-                dotEl.className = 'status-dot';
-                callActions.style.display = 'flex';
-            } else if (state === 'reconnecting') {
-                const elapsed = info && info.offlineSince ? Math.floor((Date.now() - info.offlineSince) / 1000) : 0;
-                const remaining = Math.max(0, Math.ceil(OFFLINE_GRACE_MS / 1000) - elapsed);
-                subEl.textContent = `Reconnecting... (${remaining}s) · Retry every 3s`;
-                dotEl.className = 'status-dot reconnecting';
-                callActions.style.display = 'none';
+            if (isOnline) {
+                subEl.textContent = 'Direct P2P · Online · 3m delete';
             } else {
-                subEl.textContent = 'Offline · Pending messages retry every 3s';
-                dotEl.className = 'status-dot offline';
-                callActions.style.display = 'none';
+                const elapsed = info && info.offlineSince ? Math.min(OFFLINE_CYCLE_SEC, Math.floor((Date.now() - info.offlineSince) / 1000)) : 0;
+                subEl.textContent = `Offline (${elapsed}s) · Retry every 5s`;
             }
+            callActions.style.display = isOnline ? 'flex' : 'none';
+            dotEl.classList.toggle('offline', !isOnline);
 
             if (info && info.avatar) {
                 imgEl.src = info.avatar;
@@ -2342,12 +2126,7 @@
             if (!data || typeof data !== 'object') return;
 
             if (data.type === 'profile' && data.avatar) {
-                if (!peers[fromPeerId]) {
-                    peers[fromPeerId] = {
-                        conn: null, avatar: null, online: true, connecting: false,
-                        manualDisconnect: false, offlineSince: null, lastConnectAttempt: 0, connectTimer: null
-                    };
-                }
+                if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true, manualDisconnect: false, offlineSince: null };
                 peers[fromPeerId].avatar = data.avatar;
                 if (activeThread === fromPeerId) updateHeaderUI();
                 renderUserListPage();
@@ -2366,8 +2145,8 @@
                 return;
             }
 
-            if (data.type === 'unsend' && data.id) {
-                removeMessageFromThread(fromPeerId, data.id);
+            if (data.type === 'unsend') {
+                markMessageUnsentInThread(fromPeerId, data.id);
                 return;
             }
 
@@ -2389,7 +2168,7 @@
 
             if (data.type === 'text') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2398,7 +2177,7 @@
                 playPopSound();
             } else if (data.type === 'images') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2407,7 +2186,7 @@
                 playPopSound();
             } else if (data.type === 'audio') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2458,7 +2237,7 @@
 
             const msgId = generateMsgId();
             const payload = { type: 'text', text, id: msgId };
-            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, status: 'pending', createdAt: Date.now() };
+            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, unsent: false, status: 'pending', createdAt: Date.now() };
             queueOrSendPayload(activeThread, payload, uiMsg);
             input.value = '';
             safeTrackEvent('message_sent');
@@ -2466,18 +2245,17 @@
 
         function unsendMessage(msgId) {
             const conn = getActiveConnection();
-            if (conn) {
-                try { conn.send({ type: 'unsend', id: msgId }); } catch (e) {}
-            }
+            if (conn) conn.send({ type: 'unsend', id: msgId });
             if (activeThread && pendingQueue[activeThread]) {
                 pendingQueue[activeThread] = pendingQueue[activeThread].filter(p => p.id !== msgId);
             }
-            removeMessageFromThread(activeThread, msgId);
+            markMessageUnsentInThread(activeThread, msgId);
         }
 
-        function removeMessageFromThread(peerId, msgId) {
-            if (!peerId || !threads[peerId]) return;
-            threads[peerId] = (threads[peerId] || []).filter(m => m.id !== msgId);
+        function markMessageUnsentInThread(peerId, msgId) {
+            const list = threads[peerId] || [];
+            const item = list.find(m => m.id === msgId);
+            if (item) item.unsent = true;
             persistThreadsAndQueue();
             if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
             renderUserListPage();
@@ -2530,7 +2308,7 @@
             const payload = { type: 'images', images: imgsCopy, viewOnce: isViewOnce, id: msgId };
             const uiMsg = {
                 id: msgId, kind: 'images', sender: 'you',
-                images: imgsCopy, viewOnce: isViewOnce, opened: false, status: 'pending', createdAt: Date.now()
+                images: imgsCopy, viewOnce: isViewOnce, opened: false, unsent: false, status: 'pending', createdAt: Date.now()
             };
             queueOrSendPayload(activeThread, payload, uiMsg);
             safeTrackEvent('photo_shared');
@@ -2565,7 +2343,7 @@
                         const payload = { type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId };
                         const uiMsg = {
                             id: msgId, kind: 'audio', sender: 'you',
-                            audio: processedDataUrl, effect: selectedVoiceEffect, status: 'pending', createdAt: Date.now()
+                            audio: processedDataUrl, effect: selectedVoiceEffect, unsent: false, status: 'pending', createdAt: Date.now()
                         };
                         queueOrSendPayload(activeThread, payload, uiMsg);
                     }
@@ -2612,80 +2390,24 @@
                 const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
 
                 let rate = 1.0;
-                if (effect === 'deep') rate = 0.72;
-                if (effect === 'chipmunk') rate = 1.42;
-                if (effect === 'robot') rate = 0.96;
+                if (effect === 'deep') rate = 0.76;
+                if (effect === 'chipmunk') rate = 1.35;
+                if (effect === 'robot') rate = 0.95;
 
-                const targetRate = Math.min(audioBuffer.sampleRate, 22050);
-                const extraTailSec = effect === 'echo' ? 0.65 : 0;
-                const newLength = Math.max(1, Math.ceil(((audioBuffer.length / audioBuffer.sampleRate) / rate + extraTailSec) * targetRate));
+                const targetRate = Math.min(audioBuffer.sampleRate, 16000);
+                const newLength = Math.max(1, Math.ceil((audioBuffer.length / rate) * (targetRate / audioBuffer.sampleRate)));
                 const offlineCtx = new OfflineAudioCtxClass(1, newLength, targetRate);
-
                 const source = offlineCtx.createBufferSource();
                 source.buffer = audioBuffer;
                 source.playbackRate.value = rate;
 
-                if (effect === 'deep') {
-                    const bass = offlineCtx.createBiquadFilter();
-                    bass.type = 'lowshelf';
-                    bass.frequency.value = 260;
-                    bass.gain.value = 10;
-                    source.connect(bass);
-                    bass.connect(offlineCtx.destination);
-                } else if (effect === 'chipmunk') {
-                    const treble = offlineCtx.createBiquadFilter();
-                    treble.type = 'highshelf';
-                    treble.frequency.value = 1800;
-                    treble.gain.value = 6;
-                    source.connect(treble);
-                    treble.connect(offlineCtx.destination);
-                } else if (effect === 'robot') {
-                    const ringMod = offlineCtx.createGain();
-                    ringMod.gain.value = 0.5;
-                    const osc = offlineCtx.createOscillator();
-                    osc.type = 'sine';
-                    osc.frequency.value = 55;
-                    osc.connect(ringMod.gain);
-                    osc.start(0);
-
-                    const bp = offlineCtx.createBiquadFilter();
-                    bp.type = 'bandpass';
-                    bp.frequency.value = 950;
-                    bp.Q.value = 3.2;
-
-                    source.connect(ringMod);
-                    ringMod.connect(bp);
-                    bp.connect(offlineCtx.destination);
-                } else if (effect === 'echo') {
-                    const dry = offlineCtx.createGain();
-                    dry.gain.value = 0.85;
-                    const delay = offlineCtx.createDelay(1.0);
-                    delay.delayTime.value = 0.28;
-                    const feedback = offlineCtx.createGain();
-                    feedback.gain.value = 0.42;
-
-                    source.connect(dry);
-                    dry.connect(offlineCtx.destination);
-
-                    source.connect(delay);
-                    delay.connect(feedback);
-                    feedback.connect(delay);
-                    delay.connect(offlineCtx.destination);
-                } else if (effect === 'radio') {
-                    const hp = offlineCtx.createBiquadFilter();
-                    hp.type = 'highpass';
-                    hp.frequency.value = 600;
-                    const lp = offlineCtx.createBiquadFilter();
-                    lp.type = 'lowpass';
-                    lp.frequency.value = 2800;
-                    const comp = offlineCtx.createDynamicsCompressor();
-                    comp.threshold.value = -24;
-                    comp.ratio.value = 12;
-
-                    source.connect(hp);
-                    hp.connect(lp);
-                    lp.connect(comp);
-                    comp.connect(offlineCtx.destination);
+                if (effect === 'robot') {
+                    const filter = offlineCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 900;
+                    filter.Q.value = 4.5;
+                    source.connect(filter);
+                    filter.connect(offlineCtx.destination);
                 } else {
                     source.connect(offlineCtx.destination);
                 }
@@ -2733,9 +2455,7 @@
 
         function sendTyping() {
             const conn = getActiveConnection();
-            if (conn) {
-                try { conn.send({ type: 'typing' }); } catch (e) {}
-            }
+            if (conn) conn.send({ type: 'typing' });
         }
         function showTyping() {
             const ind = document.getElementById('typing-indicator');
@@ -2754,7 +2474,7 @@
             if (status === 'read') return '<span class="status-read">✓✓ Read</span>';
             if (status === 'delivered') return '<span>✓✓ Delivered</span>';
             if (status === 'sent') return '<span>✓ Sent</span>';
-            return '<span class="status-pending">🕒 Pending (retrying...)</span>';
+            return '<span class="status-pending">🕒 Pending</span>';
         }
 
         function renderActiveThreadMessages() {
@@ -2775,12 +2495,11 @@
 
                 const wrapper = document.createElement('div');
                 wrapper.className = `msg-wrapper ${item.sender}`;
-                wrapper.dataset.msgId = item.id;
 
                 const row = document.createElement('div');
                 row.className = 'msg-row';
 
-                if (item.sender === 'you') {
+                if (item.sender === 'you' && !item.unsent) {
                     const unsendBtn = document.createElement('button');
                     unsendBtn.className = 'unsend-btn';
                     unsendBtn.textContent = 'Unsend';
@@ -2789,9 +2508,11 @@
                 }
 
                 const bubble = document.createElement('div');
-                bubble.className = `msg msg-${item.sender}`;
+                bubble.className = `msg msg-${item.sender} ${item.unsent ? 'msg-unsent' : ''}`;
 
-                if (item.kind === 'text') {
+                if (item.unsent) {
+                    bubble.textContent = 'Message unsent';
+                } else if (item.kind === 'text') {
                     bubble.textContent = item.text;
                 } else if (item.kind === 'images') {
                     if (item.viewOnce) {
@@ -2839,7 +2560,7 @@
                 row.appendChild(bubble);
                 wrapper.appendChild(row);
 
-                if (item.sender === 'you') {
+                if (item.sender === 'you' && !item.unsent) {
                     const meta = document.createElement('div');
                     meta.className = 'msg-meta';
                     meta.innerHTML = formatDeliveryStatus(item.status || 'sent');
@@ -2885,7 +2606,7 @@
             if (!thumb) return;
             sliderDragging = false;
             sliderCurrentDx = 0;
-            thumb.classList.remove('accept-zone', 'decline-zone');
+            thumb.classList.remove('dragging', 'accept-zone', 'decline-zone');
             thumb.style.transform = 'translateX(0px)';
         }
 
@@ -2897,6 +2618,7 @@
                 sliderDragging = true;
                 sliderStartX = clientX;
                 sliderCurrentDx = 0;
+                thumb.classList.add('dragging');
             };
 
             const onMove = (clientX) => {
@@ -2913,6 +2635,7 @@
                 const maxDx = getSlideMaxDx();
                 const dx = sliderCurrentDx;
                 sliderDragging = false;
+                thumb.classList.remove('dragging');
                 if (dx >= maxDx * 0.7) {
                     acceptCall();
                 } else if (dx <= -maxDx * 0.7) {
@@ -3048,15 +2771,11 @@
             document.getElementById('video-section').style.display = 'none';
         }
 
-        setInterval(retryOfflinePeersEvery3s, RECONNECT_INTERVAL_MS);
+        setInterval(retryOfflinePeersEvery5s, RECONNECT_INTERVAL_MS);
         setInterval(pruneExpiredMessages, 5000);
 
         window.addEventListener('online', () => {
-            peerDisconnectedAt = null;
-            if (peer && !peer.destroyed && peer.disconnected) {
-                try { peer.reconnect(); } catch (e) {}
-            }
-            retryOfflinePeersEvery3s();
+            retryOfflinePeersEvery5s();
         });
 
         document.addEventListener('visibilitychange', () => {
@@ -3073,4 +2792,48 @@
             let savedSession = null;
             try {
                 const raw = localStorage.getItem(STORAGE_SESSION_KEY);
-                if (raw
+                if (raw) savedSession = JSON.parse(raw);
+            } catch (e) {}
+            if (!savedSession) savedSession = await getFromIDB(STORAGE_SESSION_KEY);
+
+            let savedThreads = null;
+            try {
+                const rawT = localStorage.getItem(STORAGE_THREADS_KEY);
+                if (rawT) savedThreads = JSON.parse(rawT);
+            } catch (e) {}
+            if (!savedThreads) savedThreads = await getFromIDB(STORAGE_THREADS_KEY);
+
+            if (savedThreads) {
+                if (savedThreads.threads) {
+                    Object.keys(savedThreads.threads).forEach(pid => {
+                        threads[pid] = savedThreads.threads[pid];
+                        peers[pid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                    });
+                }
+                if (savedThreads.pendingQueue) {
+                    Object.keys(savedThreads.pendingQueue).forEach(pid => {
+                        pendingQueue[pid] = savedThreads.pendingQueue[pid];
+                    });
+                }
+                if (savedThreads.activeThread) activeThread = savedThreads.activeThread;
+            }
+
+            pruneExpiredMessages();
+
+            if (savedSession && savedSession.username) {
+                saveLoginEnabled = true;
+                myId = savedSession.username;
+                sessionToken = savedSession.token || '';
+                myAvatarData = savedSession.avatar || null;
+                if (savedSession.notifSettings) {
+                    notifSettings = { ...notifSettings, ...savedSession.notifSettings };
+                }
+                updateNotifButtonsUI();
+                applyAvatarToImage(myAvatarData, document.getElementById('my-avatar-preview'), document.getElementById('my-avatar-placeholder'));
+                document.getElementById('setup-status').textContent = `Restoring session for @${myId}...`;
+                initPeerNode(myId, { autoEnterChat: true });
+            }
+        })();
+    </script>
+</body>
+</html>
