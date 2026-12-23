@@ -62,6 +62,28 @@
             position: relative;
         }
 
+        /* Smooth Keyframe Animations */
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.92) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes overlayFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.7; }
+        }
+
         .app-shell {
             width: 100%;
             max-width: 520px;
@@ -72,6 +94,7 @@
             gap: 8px;
             position: relative;
             z-index: 1;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .glass-container {
@@ -85,7 +108,7 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             overflow-y: auto;
             max-height: calc(100dvh - 68px);
-            transition: all 0.2s ease;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
         }
 
@@ -137,6 +160,8 @@
             margin: 0 0 12px 0;
         }
 
+        #setup { animation: pageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
         /* Profile Picker */
         .profile-picker {
             display: flex;
@@ -157,10 +182,10 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: all 0.25s ease;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .profile-preview:hover { border-color: var(--primary); transform: scale(1.03); }
+        .profile-preview:hover { border-color: var(--primary); transform: scale(1.05); }
         .profile-preview img { width: 100%; height: 100%; object-fit: cover; }
 
         .profile-badge-edit {
@@ -183,7 +208,7 @@
             background: rgba(0, 0, 0, 0.45); 
             color: #fff; 
             font-size: 14px;
-            transition: all 0.25s;
+            transition: all 0.25s ease;
             margin-bottom: 10px;
         }
 
@@ -204,9 +229,10 @@
             font-size: 14.5px;
             cursor: pointer; 
             box-shadow: 0 4px 15px rgba(255, 64, 129, 0.35);
-            transition: transform 0.2s, opacity 0.2s;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, box-shadow 0.2s;
         }
-        .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .primary-btn:hover { transform: translateY(-2px); opacity: 0.96; box-shadow: 0 8px 22px rgba(255, 64, 129, 0.45); }
+        .primary-btn:active { transform: scale(0.98); }
 
         .status-subtext {
             font-size: 11.5px;
@@ -222,8 +248,8 @@
             position: relative;
             flex: 1 1 auto;
             min-height: 0;
-            display: none;
             flex-direction: column;
+            animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .chats-list-header {
@@ -268,12 +294,14 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
-            transition: background 0.2s, transform 0.15s;
+            transition: background 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+            animation: slideIn 0.22s ease-out backwards;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
         }
-        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
+        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.16); }
+        .ig-user-row:active { transform: scale(0.985); }
 
         .ig-user-left {
             display: flex;
@@ -342,6 +370,7 @@
             color: #94A3B8;
             font-size: 13.5px;
             line-height: 1.55;
+            animation: pageFadeIn 0.3s ease;
         }
 
         /* Big '+' Floating Action Button on Right Side */
@@ -360,12 +389,12 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 8px 24px rgba(255, 64, 129, 0.48);
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
             z-index: 20;
         }
         .fab-add-user:hover {
-            transform: scale(1.07);
-            box-shadow: 0 12px 28px rgba(255, 64, 129, 0.6);
+            transform: scale(1.08) rotate(90deg);
+            box-shadow: 0 12px 28px rgba(255, 64, 129, 0.62);
         }
 
         .unread-badge {
@@ -375,6 +404,7 @@
             font-weight: 800;
             padding: 2px 7px;
             border-radius: 10px;
+            animation: modalPopIn 0.2s ease;
         }
 
         /* Full-Screen Chat Page */
@@ -383,6 +413,7 @@
             flex: 1 1 auto;
             min-height: 0;
             flex-direction: column;
+            animation: pageFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .chat-header {
@@ -417,19 +448,41 @@
             width: 12px; height: 12px; background: #10B981;
             border: 2px solid var(--bg-dark); border-radius: 50%;
             position: absolute; bottom: 0; right: 0;
+            transition: background 0.3s ease;
+        }
+        .status-dot.reconnecting {
+            background: #F59E0B;
+            animation: pulseDot 1.2s infinite ease-in-out;
         }
         .status-dot.offline { background: #EF4444; }
 
         .conn-quality { font-size: 11px; color: #94A3B8; }
+
+        .e2e-banner {
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 168, 132, 0.14);
+            border: 1px solid rgba(0, 168, 132, 0.32);
+            color: #6EE7B7;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 14px;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
 
         /* Instagram Vector Buttons */
         .ig-icon-btn {
             background: transparent; border: none; color: #F8FAFC;
             width: 36px; height: 36px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+            cursor: pointer; transition: background 0.2s, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0;
         }
-        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.06); }
+        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.12); transform: scale(1.08); }
+        .ig-icon-btn:active { transform: scale(0.92); }
         .ig-icon-btn svg {
             width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.9;
             fill: none; stroke-linecap: round; stroke-linejoin: round;
@@ -450,7 +503,17 @@
         #chat-box::-webkit-scrollbar { width: 4px; }
         #chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
 
-        .msg-wrapper { display: flex; flex-direction: column; max-width: 82%; position: relative; }
+        .msg-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 82%;
+            position: relative;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .msg-wrapper.removing {
+            opacity: 0;
+            transform: scale(0.85) translateY(-6px);
+        }
         .msg-wrapper.you { align-self: flex-end; align-items: flex-end; }
         .msg-wrapper.friend { align-self: flex-start; align-items: flex-start; }
 
@@ -458,12 +521,7 @@
 
         .msg { 
             padding: 9px 13px; border-radius: 18px; font-size: 13.5px;
-            line-height: 1.38; word-wrap: break-word; animation: slideIn 0.22s ease-out forwards;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            line-height: 1.38; word-wrap: break-word; animation: slideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         
         .msg-you {
@@ -477,24 +535,19 @@
             border-bottom-left-radius: 4px; color: #F1F5F9;
         }
 
-        .msg-unsent {
-            background: transparent !important;
-            border: 1px dashed rgba(255, 255, 255, 0.2) !important;
-            color: #94A3B8 !important; font-style: italic; font-size: 12px; padding: 6px 12px;
-        }
-
         .msg-system {
             align-self: center; background: rgba(0, 0, 0, 0.35); color: #94A3B8;
             font-size: 11px; padding: 4px 11px; border-radius: 12px; max-width: 92%; text-align: center;
+            animation: slideIn 0.22s ease;
         }
 
         .unsend-btn {
             opacity: 0; background: rgba(255, 255, 255, 0.08); border: none; color: #94A3B8;
             font-size: 11px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
-            transition: opacity 0.2s, color 0.2s;
+            transition: opacity 0.2s, color 0.2s, transform 0.15s;
         }
         .msg-wrapper.you:hover .unsend-btn { opacity: 1; }
-        .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); }
+        .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); transform: scale(1.05); }
 
         .msg-meta {
             font-size: 10.5px;
@@ -518,12 +571,15 @@
 
         .msg-img-grid { display: grid; gap: 4px; border-radius: 14px; overflow: hidden; }
         .msg-img-grid.multi { grid-template-columns: repeat(2, 1fr); }
-        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; }
+        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; transition: transform 0.2s ease; }
+        .msg-img-grid img:hover { transform: scale(1.03); }
 
         .view-once-pill {
             display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 18px;
             cursor: pointer; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.18s ease, opacity 0.2s ease;
         }
+        .view-once-pill:hover:not(.opened) { transform: scale(1.03); }
         .view-once-pill.opened { opacity: 0.55; cursor: default; font-weight: 400; font-style: italic; }
         .once-circle {
             width: 20px; height: 20px; border-radius: 50%; border: 1.8px dashed currentColor;
@@ -531,11 +587,12 @@
         }
 
         .voice-bubble audio { height: 30px; width: 175px; filter: invert(1) hue-rotate(180deg); }
-        .voice-tag { font-size: 10px; opacity: 0.75; display: block; margin-top: 2px; }
+        .voice-tag { font-size: 10px; opacity: 0.8; display: block; margin-top: 2px; }
 
         .typing-indicator {
             display: none; align-self: flex-start; background: rgba(255, 255, 255, 0.1);
             padding: 10px 14px; border-radius: 18px; border-bottom-left-radius: 4px;
+            animation: slideIn 0.2s ease;
         }
         .typing-indicator span {
             display: inline-block; width: 6px; height: 6px; background: var(--accent);
@@ -552,7 +609,9 @@
             display: flex; align-items: center; background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 3px 6px 3px 8px; gap: 4px;
             flex-shrink: 0;
+            transition: border-color 0.2s ease;
         }
+        .ig-input-bar:focus-within { border-color: rgba(255, 64, 129, 0.5); }
         .ig-input-bar input[type="text"] {
             background: transparent; border: none; margin: 0; padding: 8px 6px; font-size: 14px; box-shadow: none !important;
         }
@@ -562,6 +621,7 @@
             display: none; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px;
             flex-shrink: 0;
+            animation: slideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .staging-thumbs { display: flex; gap: 8px; overflow-x: auto; }
         .staging-thumbs img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
@@ -571,6 +631,7 @@
             display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.2); color: #E2E8F0; padding: 5px 11px;
             border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease;
         }
         .view-once-toggle.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: var(--accent); }
 
@@ -582,7 +643,9 @@
         .effect-chip {
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
             color: #CBD5E1; font-size: 11px; padding: 5px 10px; border-radius: 12px; cursor: pointer;
+            transition: all 0.18s ease;
         }
+        .effect-chip:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
         .effect-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 
         /* Full-Screen Profile Page & Bottom Navigation */
@@ -592,6 +655,7 @@
             min-height: 0;
             overflow-y: auto;
             padding-right: 2px;
+            animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .profile-card {
@@ -627,6 +691,7 @@
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
         .toggle-pill.on {
             background: rgba(0, 168, 132, 0.22);
@@ -644,8 +709,9 @@
             font-size: 13.5px;
             cursor: pointer;
             margin-top: 4px;
+            transition: all 0.2s ease;
         }
-        .logout-btn:hover { background: rgba(239, 68, 68, 0.28); }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.28); transform: translateY(-1px); }
 
         .bottom-nav {
             display: none;
@@ -669,12 +735,13 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .bottom-nav-btn.active {
             background: linear-gradient(135deg, rgba(255, 64, 129, 0.22), rgba(124, 58, 237, 0.22));
             border-color: rgba(255, 64, 129, 0.5);
             color: #FFFFFF;
+            transform: translateY(-1px);
         }
 
         /* Popups & Action Sheets */
@@ -687,6 +754,7 @@
             max-width: 340px;
             border: 1px solid rgba(255,255,255,0.12);
             box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .popup-actions-row {
             display: grid;
@@ -703,7 +771,9 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
+            transition: background 0.18s ease;
         }
+        .secondary-popup-btn:hover { background: rgba(255,255,255,0.14); }
         .primary-popup-btn {
             padding: 11px;
             border-radius: 12px;
@@ -713,7 +783,9 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
+            transition: transform 0.18s ease, opacity 0.18s ease;
         }
+        .primary-popup-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
         .action-sheet-card {
             background: #1E293B;
@@ -725,6 +797,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .sheet-btn {
             width: 100%;
@@ -737,7 +810,9 @@
             font-size: 13px;
             cursor: pointer;
             text-align: center;
+            transition: transform 0.16s ease, background 0.16s ease;
         }
+        .sheet-btn:hover { transform: scale(1.015); }
         .sheet-btn.warn {
             border-color: rgba(245, 158, 11, 0.45);
             background: rgba(245, 158, 11, 0.14);
@@ -754,10 +829,12 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(11, 20, 26, 0.92); backdrop-filter: blur(12px);
             display: none; justify-content: center; align-items: center; z-index: 1000;
+            animation: overlayFade 0.2s ease;
         }
         .wa-incoming-card {
             background: #1F2C34; padding: 32px 24px 28px; border-radius: 28px;
             text-align: center; width: 92%; max-width: 360px; border: 1px solid rgba(255,255,255,0.08);
+            animation: modalPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .wa-incoming-avatar {
             width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 12px;
@@ -793,7 +870,7 @@
         .call-slide-thumb.accept-zone { background: #00A884; }
         .call-slide-thumb.decline-zone { background: #EF4444; }
 
-        .image-modal img { max-width: 92%; max-height: 86%; border-radius: 14px; }
+        .image-modal img { max-width: 92%; max-height: 86%; border-radius: 14px; animation: modalPopIn 0.24s ease; }
         .close-img { position: absolute; top: 20px; right: 28px; font-size: 38px; color: white; cursor: pointer; }
         .once-warning-banner {
             position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
@@ -804,6 +881,7 @@
         #video-section { 
             display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: #0B141A; z-index: 2000; flex-direction: column; justify-content: space-between;
+            animation: overlayFade 0.22s ease;
         }
         #remote-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
         .wa-call-top { position: relative; z-index: 3; text-align: center; padding-top: 46px; }
@@ -829,7 +907,9 @@
             width: 48px; height: 48px; border-radius: 50%; border: none;
             background: rgba(255, 255, 255, 0.1); color: #E9EDEF;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease;
         }
+        .wa-dock-btn:hover { transform: scale(1.07); }
         .wa-dock-btn.active-toggle { background: #E9EDEF; color: #0B141A; }
         .wa-dock-btn.end { background: #EF4444; color: #fff; width: 54px; height: 54px; }
 
@@ -908,7 +988,7 @@
                         </div>
                         <div>
                             <div style="font-weight: 700; font-size: 14.5px;" id="active-thread-title">Select a User</div>
-                            <div class="conn-quality" id="active-thread-subtitle">Offline · Retry every 5s</div>
+                            <div class="conn-quality" id="active-thread-subtitle">P2P encrypted · Retry every 3s</div>
                         </div>
                     </div>
 
@@ -925,6 +1005,14 @@
                             </svg>
                         </button>
                     </div>
+                </div>
+
+                <div class="e2e-banner">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>P2P encrypted · Messages auto-delete in 3m</span>
                 </div>
 
                 <div id="chat-box">
@@ -959,12 +1047,14 @@
                             <button class="effect-chip active" onclick="stopAndSendVoice()">Send Audio</button>
                         </div>
                     </div>
-                    <div style="font-size:11px; color:#94A3B8;">Voice Changer Effect:</div>
+                    <div style="font-size:11px; color:#94A3B8;">Voice Sound Effect:</div>
                     <div class="voice-effects-row" id="voice-effects-row">
                         <button class="effect-chip active" data-effect="normal" onclick="selectVoiceEffect(this)">Normal</button>
                         <button class="effect-chip" data-effect="deep" onclick="selectVoiceEffect(this)">Deep / Bass</button>
                         <button class="effect-chip" data-effect="chipmunk" onclick="selectVoiceEffect(this)">High Pitch</button>
                         <button class="effect-chip" data-effect="robot" onclick="selectVoiceEffect(this)">Robot</button>
+                        <button class="effect-chip" data-effect="echo" onclick="selectVoiceEffect(this)">Echo</button>
+                        <button class="effect-chip" data-effect="radio" onclick="selectVoiceEffect(this)">Radio</button>
                     </div>
                 </div>
 
@@ -1180,8 +1270,8 @@
         const DB_NAME = 'ChatingFlyDB';
         const DB_STORE = 'appState';
         const AUTO_DELETE_MS = 3 * 60 * 1000;
-        const RECONNECT_INTERVAL_MS = 5 * 1000;
-        const OFFLINE_CYCLE_SEC = 15;
+        const RECONNECT_INTERVAL_MS = 3 * 1000; // Retry every 3 seconds
+        const OFFLINE_GRACE_MS = 15 * 1000;     // Show offline after 15 seconds
 
         let myId = '';
         let sessionToken = '';
@@ -1246,6 +1336,18 @@
                 osc.start();
                 osc.stop(ctx.currentTime + 0.1);
             } catch (e) {}
+        }
+
+        // Helper: determine peer state ('online' | 'reconnecting' | 'offline')
+        function getPeerConnectionState(peerId) {
+            const p = peers[peerId];
+            if (p && p.online && p.conn && p.conn.open) return 'online';
+            if (p && p.manualDisconnect) return 'offline';
+            if (p && p.offlineSince) {
+                const elapsed = Date.now() - p.offlineSince;
+                if (elapsed < OFFLINE_GRACE_MS) return 'reconnecting';
+            }
+            return 'offline';
         }
 
         function syncFullscreenMode() {
@@ -1767,7 +1869,7 @@
                 if (!isIncoming) {
                     confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
                 }
-                addSystemMessage(peerId, `Connected directly with @${peerId}`);
+                addSystemMessage(peerId, `Connected directly with @${peerId} (P2P encrypted)`);
                 safeTrackEvent('chat_started');
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
@@ -1781,10 +1883,10 @@
             conn.on('close', () => {
                 if (peers[peerId]) {
                     peers[peerId].online = false;
-                    peers[peerId].offlineSince = Date.now();
+                    if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 }
-                clearChatOnDisconnect(peerId);
                 if (activeThread === peerId) updateHeaderUI();
+                renderUserListPage();
             });
 
             conn.on('error', () => {
@@ -1815,7 +1917,7 @@
             if (peers[pid]) {
                 peers[pid].online = false;
                 peers[pid].manualDisconnect = true;
-                peers[pid].offlineSince = Date.now();
+                peers[pid].offlineSince = Date.now() - OFFLINE_GRACE_MS;
                 if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
             }
             clearChatOnDisconnect(pid);
@@ -1840,12 +1942,12 @@
         function getLastMessagePreview(peerId) {
             const list = threads[peerId] || [];
             if (!list.length) {
-                const p = peers[peerId];
-                if (p && p.online && p.conn && p.conn.open) return 'Online · Tap to chat';
-                return 'Offline · Retry every 5s';
+                const state = getPeerConnectionState(peerId);
+                if (state === 'online') return 'Online · P2P encrypted';
+                if (state === 'reconnecting') return 'Reconnecting... (3s retry)';
+                return 'Offline · Retry every 3s';
             }
             const last = list[list.length - 1];
-            if (last.unsent) return 'Message unsent';
             if (last.kind === 'system') return last.text;
             if (last.kind === 'images') return last.viewOnce ? 'View Once Photo' : 'Photo(s)';
             if (last.kind === 'audio') return 'Voice message';
@@ -1865,7 +1967,7 @@
             container.innerHTML = '';
             peerIds.forEach(pid => {
                 const info = peers[pid];
-                const isOnline = !!(info && info.online && info.conn && info.conn.open);
+                const state = getPeerConnectionState(pid);
                 const unread = unreadCounts[pid] || 0;
 
                 const row = document.createElement('div');
@@ -1885,7 +1987,7 @@
                     dp.textContent = pid.charAt(0).toUpperCase();
                 }
                 const dot = document.createElement('div');
-                dot.className = `status-dot ${isOnline ? '' : 'offline'}`;
+                dot.className = `status-dot ${state === 'online' ? '' : (state === 'reconnecting' ? 'reconnecting' : 'offline')}`;
                 dp.appendChild(dot);
 
                 const meta = document.createElement('div');
@@ -1965,8 +2067,10 @@
                 uiMsgObj.status = 'pending';
                 enqueuePending(peerId, payload);
                 if (peer && !peer.destroyed && (!p || !p.conn || !p.conn.open)) {
-                    const retryConn = peer.connect(peerId, { reliable: true });
-                    bindPeerConnection(peerId, retryConn, false);
+                    try {
+                        const retryConn = peer.connect(peerId, { reliable: true });
+                        bindPeerConnection(peerId, retryConn, false);
+                    } catch (e) {}
                 }
             }
 
@@ -2013,17 +2117,14 @@
 
         function deletePendingMessage(peerId, msgId) {
             if (pendingQueue[peerId]) pendingQueue[peerId] = pendingQueue[peerId].filter(item => item.id !== msgId);
-            if (threads[peerId]) threads[peerId] = threads[peerId].filter(m => m.id !== msgId);
-            persistThreadsAndQueue();
-            if (activeThread === peerId) renderActiveThreadMessages();
-            renderUserListPage();
+            removeMessageFromThreadWithAnim(peerId, msgId);
         }
 
         function markThreadMessagesRead(peerId) {
             if (!peerId || !threads[peerId]) return;
             let changed = false;
             threads[peerId].forEach(m => {
-                if (m.sender === 'friend' && !m.unsent && !m.readSent) {
+                if (m.sender === 'friend' && !m.readSent) {
                     m.readSent = true;
                     changed = true;
                     const p = peers[peerId];
@@ -2053,7 +2154,8 @@
             }
         }
 
-        function retryOfflinePeersEvery5s() {
+        // Retry connecting & sending pending messages every 3 seconds
+        function retryOfflinePeersEvery3s() {
             if (!peer || peer.destroyed || !myId) return;
             const candidatePeers = new Set([
                 ...Object.keys(peers),
@@ -2076,6 +2178,7 @@
                 }
             });
             if (activeThread && currentBottomTab === 'chat-room') updateHeaderUI();
+            if (currentBottomTab === 'chats') renderUserListPage();
         }
 
         function ensureThread(peerId) {
@@ -2093,23 +2196,31 @@
 
             if (!activeThread) {
                 titleEl.textContent = 'Select a User';
-                subEl.textContent = 'Offline · Retry every 5s';
+                subEl.textContent = 'P2P encrypted · Retry every 3s';
                 callActions.style.display = 'none';
-                dotEl.classList.add('offline');
+                dotEl.className = 'status-dot offline';
                 return;
             }
 
             const info = peers[activeThread];
-            const isOnline = !!(info && info.online && info.conn && info.conn.open);
+            const state = getPeerConnectionState(activeThread);
             titleEl.textContent = `@${activeThread}`;
-            if (isOnline) {
-                subEl.textContent = 'Direct P2P · Online · 3m delete';
+
+            if (state === 'online') {
+                subEl.textContent = 'Online · P2P encrypted';
+                dotEl.className = 'status-dot';
+                callActions.style.display = 'flex';
+            } else if (state === 'reconnecting') {
+                const elapsed = info && info.offlineSince ? Math.floor((Date.now() - info.offlineSince) / 1000) : 0;
+                const remaining = Math.max(0, Math.ceil(OFFLINE_GRACE_MS / 1000) - elapsed);
+                subEl.textContent = `Reconnecting... (${remaining}s) · Retry every 3s`;
+                dotEl.className = 'status-dot reconnecting';
+                callActions.style.display = 'none';
             } else {
-                const elapsed = info && info.offlineSince ? Math.min(OFFLINE_CYCLE_SEC, Math.floor((Date.now() - info.offlineSince) / 1000)) : 0;
-                subEl.textContent = `Offline (${elapsed}s) · Retry every 5s`;
+                subEl.textContent = 'Offline · Pending messages retry every 3s';
+                dotEl.className = 'status-dot offline';
+                callActions.style.display = 'none';
             }
-            callActions.style.display = isOnline ? 'flex' : 'none';
-            dotEl.classList.toggle('offline', !isOnline);
 
             if (info && info.avatar) {
                 imgEl.src = info.avatar;
@@ -2145,8 +2256,8 @@
                 return;
             }
 
-            if (data.type === 'unsend') {
-                markMessageUnsentInThread(fromPeerId, data.id);
+            if (data.type === 'unsend' && data.id) {
+                removeMessageFromThreadWithAnim(fromPeerId, data.id);
                 return;
             }
 
@@ -2168,7 +2279,7 @@
 
             if (data.type === 'text') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2177,7 +2288,7 @@
                 playPopSound();
             } else if (data.type === 'images') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2186,7 +2297,7 @@
                 playPopSound();
             } else if (data.type === 'audio') {
                 hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, unsent: false, readSent: isViewingThisThread, createdAt: nowTs });
+                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, readSent: isViewingThisThread, createdAt: nowTs });
                 if (isViewingThisThread && p && p.conn && p.conn.open) {
                     try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
                 } else {
@@ -2237,28 +2348,38 @@
 
             const msgId = generateMsgId();
             const payload = { type: 'text', text, id: msgId };
-            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, unsent: false, status: 'pending', createdAt: Date.now() };
+            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, status: 'pending', createdAt: Date.now() };
             queueOrSendPayload(activeThread, payload, uiMsg);
             input.value = '';
             safeTrackEvent('message_sent');
         }
 
+        // Unsend completely deletes the message (no "Message unsent" placeholder)
         function unsendMessage(msgId) {
             const conn = getActiveConnection();
             if (conn) conn.send({ type: 'unsend', id: msgId });
             if (activeThread && pendingQueue[activeThread]) {
                 pendingQueue[activeThread] = pendingQueue[activeThread].filter(p => p.id !== msgId);
             }
-            markMessageUnsentInThread(activeThread, msgId);
+            removeMessageFromThreadWithAnim(activeThread, msgId);
         }
 
-        function markMessageUnsentInThread(peerId, msgId) {
-            const list = threads[peerId] || [];
-            const item = list.find(m => m.id === msgId);
-            if (item) item.unsent = true;
-            persistThreadsAndQueue();
-            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-            renderUserListPage();
+        function removeMessageFromThreadWithAnim(peerId, msgId) {
+            if (!peerId || !threads[peerId]) return;
+            const el = document.querySelector(`[data-msg-id="${msgId}"]`);
+            const finalizeDelete = () => {
+                threads[peerId] = (threads[peerId] || []).filter(m => m.id !== msgId);
+                persistThreadsAndQueue();
+                if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+                renderUserListPage();
+            };
+
+            if (el && activeThread === peerId && currentBottomTab === 'chat-room') {
+                el.classList.add('removing');
+                setTimeout(finalizeDelete, 210);
+            } else {
+                finalizeDelete();
+            }
         }
 
         function stageFiles(input) {
@@ -2308,7 +2429,7 @@
             const payload = { type: 'images', images: imgsCopy, viewOnce: isViewOnce, id: msgId };
             const uiMsg = {
                 id: msgId, kind: 'images', sender: 'you',
-                images: imgsCopy, viewOnce: isViewOnce, opened: false, unsent: false, status: 'pending', createdAt: Date.now()
+                images: imgsCopy, viewOnce: isViewOnce, opened: false, status: 'pending', createdAt: Date.now()
             };
             queueOrSendPayload(activeThread, payload, uiMsg);
             safeTrackEvent('photo_shared');
@@ -2343,7 +2464,7 @@
                         const payload = { type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId };
                         const uiMsg = {
                             id: msgId, kind: 'audio', sender: 'you',
-                            audio: processedDataUrl, effect: selectedVoiceEffect, unsent: false, status: 'pending', createdAt: Date.now()
+                            audio: processedDataUrl, effect: selectedVoiceEffect, status: 'pending', createdAt: Date.now()
                         };
                         queueOrSendPayload(activeThread, payload, uiMsg);
                     }
@@ -2380,6 +2501,7 @@
             if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
         }
 
+        // Real Web Audio API Sound Effects for Voice Messages
         async function applyVoiceChangerEffect(blob, effect) {
             if (effect === 'normal') return await blobToDataURL(blob);
             try {
@@ -2390,24 +2512,83 @@
                 const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
 
                 let rate = 1.0;
-                if (effect === 'deep') rate = 0.76;
-                if (effect === 'chipmunk') rate = 1.35;
-                if (effect === 'robot') rate = 0.95;
+                if (effect === 'deep') rate = 0.72;
+                if (effect === 'chipmunk') rate = 1.42;
+                if (effect === 'robot') rate = 0.96;
 
-                const targetRate = Math.min(audioBuffer.sampleRate, 16000);
-                const newLength = Math.max(1, Math.ceil((audioBuffer.length / rate) * (targetRate / audioBuffer.sampleRate)));
+                const targetRate = Math.min(audioBuffer.sampleRate, 22050);
+                const extraTailSec = effect === 'echo' ? 0.65 : 0;
+                const newLength = Math.max(1, Math.ceil(((audioBuffer.length / audioBuffer.sampleRate) / rate + extraTailSec) * targetRate));
                 const offlineCtx = new OfflineAudioCtxClass(1, newLength, targetRate);
+
                 const source = offlineCtx.createBufferSource();
                 source.buffer = audioBuffer;
                 source.playbackRate.value = rate;
 
-                if (effect === 'robot') {
-                    const filter = offlineCtx.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.frequency.value = 900;
-                    filter.Q.value = 4.5;
-                    source.connect(filter);
-                    filter.connect(offlineCtx.destination);
+                if (effect === 'deep') {
+                    const bass = offlineCtx.createBiquadFilter();
+                    bass.type = 'lowshelf';
+                    bass.frequency.value = 260;
+                    bass.gain.value = 10;
+                    source.connect(bass);
+                    bass.connect(offlineCtx.destination);
+                } else if (effect === 'chipmunk') {
+                    const treble = offlineCtx.createBiquadFilter();
+                    treble.type = 'highshelf';
+                    treble.frequency.value = 1800;
+                    treble.gain.value = 6;
+                    source.connect(treble);
+                    treble.connect(offlineCtx.destination);
+                } else if (effect === 'robot') {
+                    // Real ring modulator + resonant bandpass
+                    const ringMod = offlineCtx.createGain();
+                    ringMod.gain.value = 0.5;
+                    const osc = offlineCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.value = 55;
+                    osc.connect(ringMod.gain);
+                    osc.start(0);
+
+                    const bp = offlineCtx.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.frequency.value = 950;
+                    bp.Q.value = 3.2;
+
+                    source.connect(ringMod);
+                    ringMod.connect(bp);
+                    bp.connect(offlineCtx.destination);
+                } else if (effect === 'echo') {
+                    // Real feedback delay echo
+                    const dry = offlineCtx.createGain();
+                    dry.gain.value = 0.85;
+                    const delay = offlineCtx.createDelay(1.0);
+                    delay.delayTime.value = 0.28;
+                    const feedback = offlineCtx.createGain();
+                    feedback.gain.value = 0.42;
+
+                    source.connect(dry);
+                    dry.connect(offlineCtx.destination);
+
+                    source.connect(delay);
+                    delay.connect(feedback);
+                    feedback.connect(delay);
+                    delay.connect(offlineCtx.destination);
+                } else if (effect === 'radio') {
+                    // Walkie-talkie / radio filter + subtle distortion
+                    const hp = offlineCtx.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.value = 600;
+                    const lp = offlineCtx.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.value = 2800;
+                    const comp = offlineCtx.createDynamicsCompressor();
+                    comp.threshold.value = -24;
+                    comp.ratio.value = 12;
+
+                    source.connect(hp);
+                    hp.connect(lp);
+                    lp.connect(comp);
+                    comp.connect(offlineCtx.destination);
                 } else {
                     source.connect(offlineCtx.destination);
                 }
@@ -2474,7 +2655,7 @@
             if (status === 'read') return '<span class="status-read">✓✓ Read</span>';
             if (status === 'delivered') return '<span>✓✓ Delivered</span>';
             if (status === 'sent') return '<span>✓ Sent</span>';
-            return '<span class="status-pending">🕒 Pending</span>';
+            return '<span class="status-pending">🕒 Pending (retrying...)</span>';
         }
 
         function renderActiveThreadMessages() {
@@ -2495,11 +2676,12 @@
 
                 const wrapper = document.createElement('div');
                 wrapper.className = `msg-wrapper ${item.sender}`;
+                wrapper.dataset.msgId = item.id;
 
                 const row = document.createElement('div');
                 row.className = 'msg-row';
 
-                if (item.sender === 'you' && !item.unsent) {
+                if (item.sender === 'you') {
                     const unsendBtn = document.createElement('button');
                     unsendBtn.className = 'unsend-btn';
                     unsendBtn.textContent = 'Unsend';
@@ -2508,11 +2690,9 @@
                 }
 
                 const bubble = document.createElement('div');
-                bubble.className = `msg msg-${item.sender} ${item.unsent ? 'msg-unsent' : ''}`;
+                bubble.className = `msg msg-${item.sender}`;
 
-                if (item.unsent) {
-                    bubble.textContent = 'Message unsent';
-                } else if (item.kind === 'text') {
+                if (item.kind === 'text') {
                     bubble.textContent = item.text;
                 } else if (item.kind === 'images') {
                     if (item.viewOnce) {
@@ -2560,7 +2740,7 @@
                 row.appendChild(bubble);
                 wrapper.appendChild(row);
 
-                if (item.sender === 'you' && !item.unsent) {
+                if (item.sender === 'you') {
                     const meta = document.createElement('div');
                     meta.className = 'msg-meta';
                     meta.innerHTML = formatDeliveryStatus(item.status || 'sent');
@@ -2771,11 +2951,11 @@
             document.getElementById('video-section').style.display = 'none';
         }
 
-        setInterval(retryOfflinePeersEvery5s, RECONNECT_INTERVAL_MS);
+        setInterval(retryOfflinePeersEvery3s, RECONNECT_INTERVAL_MS);
         setInterval(pruneExpiredMessages, 5000);
 
         window.addEventListener('online', () => {
-            retryOfflinePeersEvery5s();
+            retryOfflinePeersEvery3s();
         });
 
         document.addEventListener('visibilitychange', () => {
