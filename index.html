@@ -22,9 +22,8 @@
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="lLqcT_bQDGYBnLBg-C2HLJuYJBMXqG1tOxoFK3DBeyI" />
 
-    <!-- PeerJS & Confetti -->
+    <!-- PeerJS -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
         :root {
@@ -62,28 +61,6 @@
             position: relative;
         }
 
-        /* Smooth Keyframe Animations */
-        @keyframes pageFadeIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes modalPopIn {
-            from { opacity: 0; transform: scale(0.92) translateY(8px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        @keyframes overlayFade {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.25); opacity: 0.7; }
-        }
-
         .app-shell {
             width: 100%;
             max-width: 520px;
@@ -94,7 +71,6 @@
             gap: 8px;
             position: relative;
             z-index: 1;
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .glass-container {
@@ -108,7 +84,6 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 64, 129, 0.05);
             overflow-y: auto;
             max-height: calc(100dvh - 68px);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
         }
 
@@ -160,8 +135,6 @@
             margin: 0 0 12px 0;
         }
 
-        #setup { animation: pageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-
         /* Profile Picker */
         .profile-picker {
             display: flex;
@@ -182,10 +155,9 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .profile-preview:hover { border-color: var(--primary); transform: scale(1.05); }
+        .profile-preview:hover { border-color: var(--primary); }
         .profile-preview img { width: 100%; height: 100%; object-fit: cover; }
 
         .profile-badge-edit {
@@ -208,7 +180,6 @@
             background: rgba(0, 0, 0, 0.45); 
             color: #fff; 
             font-size: 14px;
-            transition: all 0.25s ease;
             margin-bottom: 10px;
         }
 
@@ -229,10 +200,8 @@
             font-size: 14.5px;
             cursor: pointer; 
             box-shadow: 0 4px 15px rgba(255, 64, 129, 0.35);
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, box-shadow 0.2s;
         }
-        .primary-btn:hover { transform: translateY(-2px); opacity: 0.96; box-shadow: 0 8px 22px rgba(255, 64, 129, 0.45); }
-        .primary-btn:active { transform: scale(0.98); }
+        .primary-btn:hover { opacity: 0.96; }
 
         .status-subtext {
             font-size: 11.5px;
@@ -249,7 +218,6 @@
             flex: 1 1 auto;
             min-height: 0;
             flex-direction: column;
-            animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .chats-list-header {
@@ -294,14 +262,11 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
-            transition: background 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
-            animation: slideIn 0.22s ease-out backwards;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
         }
-        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.16); }
-        .ig-user-row:active { transform: scale(0.985); }
+        .ig-user-row:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
 
         .ig-user-left {
             display: flex;
@@ -370,7 +335,6 @@
             color: #94A3B8;
             font-size: 13.5px;
             line-height: 1.55;
-            animation: pageFadeIn 0.3s ease;
         }
 
         /* Big '+' Floating Action Button on Right Side */
@@ -389,11 +353,9 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 8px 24px rgba(255, 64, 129, 0.48);
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
             z-index: 20;
         }
         .fab-add-user:hover {
-            transform: scale(1.08) rotate(90deg);
             box-shadow: 0 12px 28px rgba(255, 64, 129, 0.62);
         }
 
@@ -404,7 +366,6 @@
             font-weight: 800;
             padding: 2px 7px;
             border-radius: 10px;
-            animation: modalPopIn 0.2s ease;
         }
 
         /* Full-Screen Chat Page */
@@ -413,7 +374,6 @@
             flex: 1 1 auto;
             min-height: 0;
             flex-direction: column;
-            animation: pageFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .chat-header {
@@ -448,12 +408,8 @@
             width: 12px; height: 12px; background: #10B981;
             border: 2px solid var(--bg-dark); border-radius: 50%;
             position: absolute; bottom: 0; right: 0;
-            transition: background 0.3s ease;
         }
-        .status-dot.reconnecting {
-            background: #F59E0B;
-            animation: pulseDot 1.2s infinite ease-in-out;
-        }
+        .status-dot.reconnecting { background: #F59E0B; }
         .status-dot.offline { background: #EF4444; }
 
         .conn-quality { font-size: 11px; color: #94A3B8; }
@@ -479,10 +435,9 @@
             background: transparent; border: none; color: #F8FAFC;
             width: 36px; height: 36px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: background 0.2s, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0;
+            cursor: pointer; flex-shrink: 0;
         }
-        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.12); transform: scale(1.08); }
-        .ig-icon-btn:active { transform: scale(0.92); }
+        .ig-icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
         .ig-icon-btn svg {
             width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.9;
             fill: none; stroke-linecap: round; stroke-linejoin: round;
@@ -498,7 +453,6 @@
             gap: 8px;
             padding-right: 4px;
             margin-bottom: 10px;
-            scroll-behavior: smooth;
         }
         #chat-box::-webkit-scrollbar { width: 4px; }
         #chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
@@ -508,11 +462,6 @@
             flex-direction: column;
             max-width: 82%;
             position: relative;
-            transition: opacity 0.22s ease, transform 0.22s ease;
-        }
-        .msg-wrapper.removing {
-            opacity: 0;
-            transform: scale(0.85) translateY(-6px);
         }
         .msg-wrapper.you { align-self: flex-end; align-items: flex-end; }
         .msg-wrapper.friend { align-self: flex-start; align-items: flex-start; }
@@ -521,7 +470,7 @@
 
         .msg { 
             padding: 9px 13px; border-radius: 18px; font-size: 13.5px;
-            line-height: 1.38; word-wrap: break-word; animation: slideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            line-height: 1.38; word-wrap: break-word;
         }
         
         .msg-you {
@@ -538,16 +487,14 @@
         .msg-system {
             align-self: center; background: rgba(0, 0, 0, 0.35); color: #94A3B8;
             font-size: 11px; padding: 4px 11px; border-radius: 12px; max-width: 92%; text-align: center;
-            animation: slideIn 0.22s ease;
         }
 
         .unsend-btn {
             opacity: 0; background: rgba(255, 255, 255, 0.08); border: none; color: #94A3B8;
             font-size: 11px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
-            transition: opacity 0.2s, color 0.2s, transform 0.15s;
         }
         .msg-wrapper.you:hover .unsend-btn { opacity: 1; }
-        .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); transform: scale(1.05); }
+        .unsend-btn:hover { color: #EF4444; background: rgba(239, 68, 68, 0.15); }
 
         .msg-meta {
             font-size: 10.5px;
@@ -571,15 +518,12 @@
 
         .msg-img-grid { display: grid; gap: 4px; border-radius: 14px; overflow: hidden; }
         .msg-img-grid.multi { grid-template-columns: repeat(2, 1fr); }
-        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; transition: transform 0.2s ease; }
-        .msg-img-grid img:hover { transform: scale(1.03); }
+        .msg-img-grid img { width: 100%; max-height: 210px; object-fit: cover; cursor: pointer; display: block; }
 
         .view-once-pill {
             display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 18px;
             cursor: pointer; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);
-            transition: transform 0.18s ease, opacity 0.2s ease;
         }
-        .view-once-pill:hover:not(.opened) { transform: scale(1.03); }
         .view-once-pill.opened { opacity: 0.55; cursor: default; font-weight: 400; font-style: italic; }
         .once-circle {
             width: 20px; height: 20px; border-radius: 50%; border: 1.8px dashed currentColor;
@@ -592,24 +536,13 @@
         .typing-indicator {
             display: none; align-self: flex-start; background: rgba(255, 255, 255, 0.1);
             padding: 10px 14px; border-radius: 18px; border-bottom-left-radius: 4px;
-            animation: slideIn 0.2s ease;
-        }
-        .typing-indicator span {
-            display: inline-block; width: 6px; height: 6px; background: var(--accent);
-            border-radius: 50%; margin: 0 2px; animation: typingBounce 1.4s infinite ease-in-out both;
-        }
-        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
-        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typingBounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
+            font-size: 12px; color: #94A3B8;
         }
 
         .ig-input-bar {
             display: flex; align-items: center; background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; padding: 3px 6px 3px 8px; gap: 4px;
             flex-shrink: 0;
-            transition: border-color 0.2s ease;
         }
         .ig-input-bar:focus-within { border-color: rgba(255, 64, 129, 0.5); }
         .ig-input-bar input[type="text"] {
@@ -621,7 +554,6 @@
             display: none; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px;
             flex-shrink: 0;
-            animation: slideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .staging-thumbs { display: flex; gap: 8px; overflow-x: auto; }
         .staging-thumbs img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
@@ -631,21 +563,18 @@
             display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.2); color: #E2E8F0; padding: 5px 11px;
             border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer;
-            transition: all 0.2s ease;
         }
         .view-once-toggle.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: var(--accent); }
 
         .rec-indicator { display: flex; align-items: center; gap: 8px; color: #EF4444; font-weight: 600; font-size: 12.5px; }
-        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #EF4444; animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0.2; } }
+        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #EF4444; }
 
         .voice-effects-row { display: flex; gap: 6px; flex-wrap: wrap; }
         .effect-chip {
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
             color: #CBD5E1; font-size: 11px; padding: 5px 10px; border-radius: 12px; cursor: pointer;
-            transition: all 0.18s ease;
         }
-        .effect-chip:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+        .effect-chip:hover { background: rgba(255, 255, 255, 0.16); }
         .effect-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 
         /* Full-Screen Profile Page & Bottom Navigation */
@@ -655,7 +584,6 @@
             min-height: 0;
             overflow-y: auto;
             padding-right: 2px;
-            animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .profile-card {
@@ -691,7 +619,6 @@
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
         .toggle-pill.on {
             background: rgba(0, 168, 132, 0.22);
@@ -709,9 +636,8 @@
             font-size: 13.5px;
             cursor: pointer;
             margin-top: 4px;
-            transition: all 0.2s ease;
         }
-        .logout-btn:hover { background: rgba(239, 68, 68, 0.28); transform: translateY(-1px); }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.28); }
 
         .bottom-nav {
             display: none;
@@ -735,13 +661,11 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .bottom-nav-btn.active {
             background: linear-gradient(135deg, rgba(255, 64, 129, 0.22), rgba(124, 58, 237, 0.22));
             border-color: rgba(255, 64, 129, 0.5);
             color: #FFFFFF;
-            transform: translateY(-1px);
         }
 
         /* Popups & Action Sheets */
@@ -754,7 +678,6 @@
             max-width: 340px;
             border: 1px solid rgba(255,255,255,0.12);
             box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-            animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .popup-actions-row {
             display: grid;
@@ -771,7 +694,6 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            transition: background 0.18s ease;
         }
         .secondary-popup-btn:hover { background: rgba(255,255,255,0.14); }
         .primary-popup-btn {
@@ -783,9 +705,8 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            transition: transform 0.18s ease, opacity 0.18s ease;
         }
-        .primary-popup-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .primary-popup-btn:hover { opacity: 0.95; }
 
         .action-sheet-card {
             background: #1E293B;
@@ -797,7 +718,6 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .sheet-btn {
             width: 100%;
@@ -810,9 +730,7 @@
             font-size: 13px;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.16s ease, background 0.16s ease;
         }
-        .sheet-btn:hover { transform: scale(1.015); }
         .sheet-btn.warn {
             border-color: rgba(245, 158, 11, 0.45);
             background: rgba(245, 158, 11, 0.14);
@@ -829,12 +747,10 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(11, 20, 26, 0.92); backdrop-filter: blur(12px);
             display: none; justify-content: center; align-items: center; z-index: 1000;
-            animation: overlayFade 0.2s ease;
         }
         .wa-incoming-card {
             background: #1F2C34; padding: 32px 24px 28px; border-radius: 28px;
             text-align: center; width: 92%; max-width: 360px; border: 1px solid rgba(255,255,255,0.08);
-            animation: modalPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .wa-incoming-avatar {
             width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 12px;
@@ -863,14 +779,12 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff;
             display: flex; align-items: center; justify-content: center; cursor: grab;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); left: calc(50% - 26px);
-            transition: transform 0.18s ease, background 0.18s ease;
         }
         .call-slide-thumb:active { cursor: grabbing; }
-        .call-slide-thumb.dragging { transition: none; }
         .call-slide-thumb.accept-zone { background: #00A884; }
         .call-slide-thumb.decline-zone { background: #EF4444; }
 
-        .image-modal img { max-width: 92%; max-height: 86%; border-radius: 14px; animation: modalPopIn 0.24s ease; }
+        .image-modal img { max-width: 92%; max-height: 86%; border-radius: 14px; }
         .close-img { position: absolute; top: 20px; right: 28px; font-size: 38px; color: white; cursor: pointer; }
         .once-warning-banner {
             position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
@@ -881,7 +795,6 @@
         #video-section { 
             display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: #0B141A; z-index: 2000; flex-direction: column; justify-content: space-between;
-            animation: overlayFade 0.22s ease;
         }
         #remote-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
         .wa-call-top { position: relative; z-index: 3; text-align: center; padding-top: 46px; }
@@ -907,9 +820,7 @@
             width: 48px; height: 48px; border-radius: 50%; border: none;
             background: rgba(255, 255, 255, 0.1); color: #E9EDEF;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
-            transition: transform 0.16s ease, background 0.16s ease;
         }
-        .wa-dock-btn:hover { transform: scale(1.07); }
         .wa-dock-btn.active-toggle { background: #E9EDEF; color: #0B141A; }
         .wa-dock-btn.end { background: #EF4444; color: #fff; width: 54px; height: 54px; }
 
@@ -1016,9 +927,7 @@
                 </div>
 
                 <div id="chat-box">
-                    <div class="typing-indicator" id="typing-indicator">
-                        <span></span><span></span><span></span>
-                    </div>
+                    <div class="typing-indicator" id="typing-indicator">Typing...</div>
                 </div>
 
                 <!-- Multiple Image Staging + View Once Toggle -->
@@ -1270,14 +1179,16 @@
         const DB_NAME = 'ChatingFlyDB';
         const DB_STORE = 'appState';
         const AUTO_DELETE_MS = 3 * 60 * 1000;
-        const RECONNECT_INTERVAL_MS = 3 * 1000; // Retry every 3 seconds
-        const OFFLINE_GRACE_MS = 15 * 1000;     // Show offline after 15 seconds
+        const RECONNECT_INTERVAL_MS = 3 * 1000;
+        const OFFLINE_GRACE_MS = 15 * 1000;
+        const CONNECT_COOLDOWN_MS = 6 * 1000;
 
         let myId = '';
         let sessionToken = '';
         let saveLoginEnabled = false;
         let pendingSaveLoginPrompt = false;
         let peer = null;
+        let peerReady = false;
         let myAvatarData = null;
 
         let notifSettings = { msg: false, call: false, sound: false };
@@ -1338,14 +1249,12 @@
             } catch (e) {}
         }
 
-        // Helper: determine peer state ('online' | 'reconnecting' | 'offline')
         function getPeerConnectionState(peerId) {
             const p = peers[peerId];
             if (p && p.online && p.conn && p.conn.open) return 'online';
             if (p && p.manualDisconnect) return 'offline';
-            if (p && p.offlineSince) {
-                const elapsed = Date.now() - p.offlineSince;
-                if (elapsed < OFFLINE_GRACE_MS) return 'reconnecting';
+            if (p && p.offlineSince && (Date.now() - p.offlineSince) < OFFLINE_GRACE_MS) {
+                return 'reconnecting';
             }
             return 'offline';
         }
@@ -1453,7 +1362,7 @@
             document.getElementById('add-user-modal').style.display = 'flex';
             const input = document.getElementById('modal-peer-id');
             input.value = '';
-            setTimeout(() => input.focus(), 50);
+            input.focus();
         }
 
         function closeAddUserModal() {
@@ -1665,6 +1574,7 @@
 
             if (nameChanged) {
                 statusEl.textContent = `Updating node to @${myId}...`;
+                peerReady = false;
                 if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
                 initPeerNode(myId, { stayInApp: true }).then(() => {
                     statusEl.textContent = `Saved! Active as @${myId}`;
@@ -1724,6 +1634,7 @@
 
         function logoutAccount() {
             endCall();
+            peerReady = false;
             if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
             peer = null;
             myId = '';
@@ -1749,7 +1660,14 @@
         function initPeerNode(id, options = {}) {
             return new Promise((resolve) => {
                 myId = id;
+                peerReady = false;
+                let settled = false;
+                const finish = (ok) => {
+                    if (!settled) { settled = true; resolve(ok); }
+                };
+
                 peer = new Peer(id, {
+                    debug: 0,
                     config: {
                         iceServers: [
                             { urls: 'stun:stun.l.google.com:19302' },
@@ -1761,6 +1679,7 @@
                 });
 
                 peer.on('open', () => {
+                    peerReady = true;
                     persistSession();
                     document.getElementById('my-online-badge').textContent = `@${myId}`;
                     document.getElementById('bottom-nav').style.display = 'grid';
@@ -1773,13 +1692,27 @@
                         }
                     }
                     syncFullscreenMode();
-                    resolve(true);
+                    retryOfflinePeersEvery3s();
+                    finish(true);
+                });
+
+                peer.on('disconnected', () => {
+                    peerReady = false;
+                    if (peer && !peer.destroyed) {
+                        try { peer.reconnect(); } catch (e) {}
+                    }
                 });
 
                 peer.on('error', err => {
-                    document.getElementById('setup-status').textContent = `Connection error: ${err.type || 'Try another username'}`;
-                    syncFullscreenMode();
-                    resolve(false);
+                    const errType = err && err.type ? err.type : '';
+                    if (errType === 'peer-unavailable' || errType === 'network' || errType === 'socket-error' || errType === 'webrtc') {
+                        return;
+                    }
+                    if (!peerReady) {
+                        document.getElementById('setup-status').textContent = `Connection error: ${errType || 'Try another username'}`;
+                        syncFullscreenMode();
+                        finish(false);
+                    }
                 });
 
                 peer.on('connection', conn => {
@@ -1815,30 +1748,67 @@
             if (!id) return;
             pendingSaveLoginPrompt = true;
             getAudioContext();
-            document.getElementById('setup-status').textContent = '';
+            document.getElementById('setup-status').textContent = 'Connecting...';
             initPeerNode(id, { stayInApp: false });
+        }
+
+        function connectToPeerSafe(peerId, force = false) {
+            if (!peer || peer.destroyed || !peerReady || peer.disconnected) return;
+            if (!peerId || peerId === myId) return;
+
+            if (!peers[peerId]) {
+                peers[peerId] = {
+                    conn: null, avatar: null, online: false, connecting: false,
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0
+                };
+            }
+            const p = peers[peerId];
+            if (p.manualDisconnect && !force) return;
+            if (p.conn && p.conn.open) {
+                p.online = true;
+                p.connecting = false;
+                flushPendingQueueForPeer(peerId);
+                return;
+            }
+
+            const now = Date.now();
+            if (p.connecting && (now - p.lastConnectAttempt) < CONNECT_COOLDOWN_MS && !force) return;
+
+            p.connecting = true;
+            p.lastConnectAttempt = now;
+            if (!p.offlineSince) p.offlineSince = now;
+
+            try {
+                if (p.conn && !p.conn.open) {
+                    try { p.conn.close(); } catch (e) {}
+                }
+                const conn = peer.connect(peerId, { reliable: true });
+                if (conn) {
+                    bindPeerConnection(peerId, conn, false);
+                } else {
+                    p.connecting = false;
+                }
+            } catch (e) {
+                p.connecting = false;
+            }
         }
 
         function openDirectUsernameChat(fid, openRoomNow = true) {
             ensureThread(fid);
             if (!peers[fid]) {
-                peers[fid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                peers[fid] = {
+                    conn: null, avatar: null, online: false, connecting: false,
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0
+                };
+            } else {
+                peers[fid].manualDisconnect = false;
             }
             if (openRoomNow) {
                 openChatRoom(fid);
             } else {
                 renderUserListPage();
             }
-
-            if (peers[fid] && peers[fid].conn && peers[fid].conn.open) {
-                flushPendingQueueForPeer(fid);
-                return;
-            }
-
-            if (peer && !peer.destroyed) {
-                const conn = peer.connect(fid, { reliable: true });
-                bindPeerConnection(fid, conn, false);
-            }
+            connectToPeerSafe(fid, true);
         }
 
         function clearChatOnDisconnect(peerId) {
@@ -1855,19 +1825,27 @@
         function bindPeerConnection(peerId, conn, isIncoming) {
             ensureThread(peerId);
             if (!peers[peerId]) {
-                peers[peerId] = { conn, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                peers[peerId] = {
+                    conn, avatar: null, online: false, connecting: !isIncoming,
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: Date.now()
+                };
             } else {
+                if (peers[peerId].conn && peers[peerId].conn !== conn && !peers[peerId].conn.open) {
+                    try { peers[peerId].conn.close(); } catch (e) {}
+                }
                 peers[peerId].conn = conn;
                 peers[peerId].manualDisconnect = false;
+                if (!isIncoming) peers[peerId].connecting = true;
             }
 
             conn.on('open', () => {
+                if (peers[peerId].conn && peers[peerId].conn !== conn) return;
                 peers[peerId].online = true;
+                peers[peerId].connecting = false;
                 peers[peerId].manualDisconnect = false;
                 peers[peerId].offlineSince = null;
-                if (myAvatarData) conn.send({ type: 'profile', avatar: myAvatarData });
-                if (!isIncoming) {
-                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
+                if (myAvatarData) {
+                    try { conn.send({ type: 'profile', avatar: myAvatarData }); } catch (e) {}
                 }
                 addSystemMessage(peerId, `Connected directly with @${peerId} (P2P encrypted)`);
                 safeTrackEvent('chat_started');
@@ -1881,19 +1859,19 @@
             });
 
             conn.on('close', () => {
-                if (peers[peerId]) {
-                    peers[peerId].online = false;
-                    if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
-                }
+                if (!peers[peerId] || peers[peerId].conn !== conn) return;
+                peers[peerId].online = false;
+                peers[peerId].connecting = false;
+                if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
             });
 
             conn.on('error', () => {
-                if (peers[peerId]) {
-                    peers[peerId].online = false;
-                    if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
-                }
+                if (!peers[peerId] || peers[peerId].conn !== conn) return;
+                peers[peerId].online = false;
+                peers[peerId].connecting = false;
+                if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
             });
@@ -1916,6 +1894,7 @@
             if (!pid) return;
             if (peers[pid]) {
                 peers[pid].online = false;
+                peers[pid].connecting = false;
                 peers[pid].manualDisconnect = true;
                 peers[pid].offlineSince = Date.now() - OFFLINE_GRACE_MS;
                 if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
@@ -2057,963 +2036,4 @@
 
             if (isOpen) {
                 try {
-                    p.conn.send(payload);
-                    uiMsgObj.status = 'sent';
-                } catch (e) {
-                    uiMsgObj.status = 'pending';
-                    enqueuePending(peerId, payload);
-                }
-            } else {
-                uiMsgObj.status = 'pending';
-                enqueuePending(peerId, payload);
-                if (peer && !peer.destroyed && (!p || !p.conn || !p.conn.open)) {
-                    try {
-                        const retryConn = peer.connect(peerId, { reliable: true });
-                        bindPeerConnection(peerId, retryConn, false);
-                    } catch (e) {}
-                }
-            }
-
-            persistThreadsAndQueue();
-            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-            renderUserListPage();
-        }
-
-        function enqueuePending(peerId, payload) {
-            if (!pendingQueue[peerId]) pendingQueue[peerId] = [];
-            if (!pendingQueue[peerId].some(item => item.id === payload.id)) pendingQueue[peerId].push(payload);
-        }
-
-        function flushPendingQueueForPeer(peerId) {
-            const p = peers[peerId];
-            if (!p || !p.conn || !p.conn.open) return;
-            const queue = pendingQueue[peerId] || [];
-            if (!queue.length) return;
-
-            const remaining = [];
-            queue.forEach(payload => {
-                try {
-                    p.conn.send(payload);
-                    updateMessageStatus(peerId, payload.id, 'sent');
-                } catch (e) {
-                    remaining.push(payload);
-                }
-            });
-            pendingQueue[peerId] = remaining;
-            persistThreadsAndQueue();
-            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-        }
-
-        function updateMessageStatus(peerId, msgId, newStatus) {
-            const list = threads[peerId] || [];
-            const item = list.find(m => m.id === msgId);
-            if (!item || item.sender !== 'you') return;
-            const rank = { pending: 0, sent: 1, delivered: 2, read: 3 };
-            if ((rank[newStatus] ?? 0) >= (rank[item.status] ?? 0)) {
-                item.status = newStatus;
-                persistThreadsAndQueue();
-            }
-        }
-
-        function deletePendingMessage(peerId, msgId) {
-            if (pendingQueue[peerId]) pendingQueue[peerId] = pendingQueue[peerId].filter(item => item.id !== msgId);
-            removeMessageFromThreadWithAnim(peerId, msgId);
-        }
-
-        function markThreadMessagesRead(peerId) {
-            if (!peerId || !threads[peerId]) return;
-            let changed = false;
-            threads[peerId].forEach(m => {
-                if (m.sender === 'friend' && !m.readSent) {
-                    m.readSent = true;
-                    changed = true;
-                    const p = peers[peerId];
-                    if (p && p.conn && p.conn.open && m.id) {
-                        try { p.conn.send({ type: 'read', id: m.id }); } catch (e) {}
-                    }
-                }
-            });
-            if (changed) persistThreadsAndQueue();
-        }
-
-        function pruneExpiredMessages() {
-            const now = Date.now();
-            let anyDeleted = false;
-            Object.keys(threads).forEach(pid => {
-                const beforeLen = (threads[pid] || []).length;
-                threads[pid] = (threads[pid] || []).filter(m => {
-                    if (!m.createdAt) return true;
-                    return (now - m.createdAt) < AUTO_DELETE_MS;
-                });
-                if (threads[pid].length !== beforeLen) anyDeleted = true;
-            });
-            if (anyDeleted) {
-                persistThreadsAndQueue();
-                if (activeThread && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-                renderUserListPage();
-            }
-        }
-
-        // Retry connecting & sending pending messages every 3 seconds
-        function retryOfflinePeersEvery3s() {
-            if (!peer || peer.destroyed || !myId) return;
-            const candidatePeers = new Set([
-                ...Object.keys(peers),
-                ...Object.keys(threads),
-                ...Object.keys(pendingQueue)
-            ]);
-            candidatePeers.forEach(pid => {
-                if (!pid || pid === myId) return;
-                const p = peers[pid];
-                if (p && p.manualDisconnect) return;
-                const isConnected = !!(p && p.online && p.conn && p.conn.open);
-                if (!isConnected) {
-                    if (p && !p.offlineSince) p.offlineSince = Date.now();
-                    try {
-                        const c = peer.connect(pid, { reliable: true });
-                        bindPeerConnection(pid, c, false);
-                    } catch (e) {}
-                } else {
-                    flushPendingQueueForPeer(pid);
-                }
-            });
-            if (activeThread && currentBottomTab === 'chat-room') updateHeaderUI();
-            if (currentBottomTab === 'chats') renderUserListPage();
-        }
-
-        function ensureThread(peerId) {
-            if (!threads[peerId]) threads[peerId] = [];
-            if (unreadCounts[peerId] === undefined) unreadCounts[peerId] = 0;
-        }
-
-        function updateHeaderUI() {
-            const titleEl = document.getElementById('active-thread-title');
-            const subEl = document.getElementById('active-thread-subtitle');
-            const callActions = document.getElementById('direct-call-actions');
-            const letterEl = document.getElementById('active-avatar-letter');
-            const imgEl = document.getElementById('active-avatar-img');
-            const dotEl = document.getElementById('status-indicator');
-
-            if (!activeThread) {
-                titleEl.textContent = 'Select a User';
-                subEl.textContent = 'P2P encrypted · Retry every 3s';
-                callActions.style.display = 'none';
-                dotEl.className = 'status-dot offline';
-                return;
-            }
-
-            const info = peers[activeThread];
-            const state = getPeerConnectionState(activeThread);
-            titleEl.textContent = `@${activeThread}`;
-
-            if (state === 'online') {
-                subEl.textContent = 'Online · P2P encrypted';
-                dotEl.className = 'status-dot';
-                callActions.style.display = 'flex';
-            } else if (state === 'reconnecting') {
-                const elapsed = info && info.offlineSince ? Math.floor((Date.now() - info.offlineSince) / 1000) : 0;
-                const remaining = Math.max(0, Math.ceil(OFFLINE_GRACE_MS / 1000) - elapsed);
-                subEl.textContent = `Reconnecting... (${remaining}s) · Retry every 3s`;
-                dotEl.className = 'status-dot reconnecting';
-                callActions.style.display = 'none';
-            } else {
-                subEl.textContent = 'Offline · Pending messages retry every 3s';
-                dotEl.className = 'status-dot offline';
-                callActions.style.display = 'none';
-            }
-
-            if (info && info.avatar) {
-                imgEl.src = info.avatar;
-                imgEl.style.display = 'block';
-                letterEl.style.display = 'none';
-            } else {
-                imgEl.style.display = 'none';
-                letterEl.style.display = 'block';
-                letterEl.textContent = activeThread.charAt(0).toUpperCase();
-            }
-        }
-
-        function handlePeerData(fromPeerId, data) {
-            if (!data || typeof data !== 'object') return;
-
-            if (data.type === 'profile' && data.avatar) {
-                if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true, manualDisconnect: false, offlineSince: null };
-                peers[fromPeerId].avatar = data.avatar;
-                if (activeThread === fromPeerId) updateHeaderUI();
-                renderUserListPage();
-                return;
-            }
-
-            if (data.type === 'ack' && data.id) {
-                updateMessageStatus(fromPeerId, data.id, 'delivered');
-                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-                return;
-            }
-
-            if (data.type === 'read' && data.id) {
-                updateMessageStatus(fromPeerId, data.id, 'read');
-                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-                return;
-            }
-
-            if (data.type === 'unsend' && data.id) {
-                removeMessageFromThreadWithAnim(fromPeerId, data.id);
-                return;
-            }
-
-            if (data.type === 'typing') {
-                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') showTyping();
-                return;
-            }
-
-            if (data.id && seenMsgIds.has(data.id)) return;
-            if (data.id) seenMsgIds.add(data.id);
-
-            const p = peers[fromPeerId];
-            if (data.id && p && p.conn && p.conn.open) {
-                try { p.conn.send({ type: 'ack', id: data.id }); } catch (e) {}
-            }
-
-            const nowTs = Date.now();
-            const isViewingThisThread = (activeThread === fromPeerId && currentBottomTab === 'chat-room' && !document.hidden);
-
-            if (data.type === 'text') {
-                hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, readSent: isViewingThisThread, createdAt: nowTs });
-                if (isViewingThisThread && p && p.conn && p.conn.open) {
-                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
-                } else {
-                    triggerBrowserNotification('msg', `New message from @${fromPeerId}`, data.text, fromPeerId);
-                }
-                playPopSound();
-            } else if (data.type === 'images') {
-                hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, readSent: isViewingThisThread, createdAt: nowTs });
-                if (isViewingThisThread && p && p.conn && p.conn.open) {
-                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
-                } else {
-                    triggerBrowserNotification('msg', `Photo from @${fromPeerId}`, data.viewOnce ? 'Sent a View Once photo' : 'Sent photo(s)', fromPeerId);
-                }
-                playPopSound();
-            } else if (data.type === 'audio') {
-                hideTyping();
-                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, readSent: isViewingThisThread, createdAt: nowTs });
-                if (isViewingThisThread && p && p.conn && p.conn.open) {
-                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
-                } else {
-                    triggerBrowserNotification('msg', `Voice message from @${fromPeerId}`, 'Sent a voice note', fromPeerId);
-                }
-                playPopSound();
-            }
-        }
-
-        function pushMessage(peerId, msgObj) {
-            ensureThread(peerId);
-            if (!msgObj.createdAt) msgObj.createdAt = Date.now();
-            threads[peerId].push(msgObj);
-            persistThreadsAndQueue();
-            if (activeThread === peerId && currentBottomTab === 'chat-room') {
-                renderActiveThreadMessages();
-            } else {
-                unreadCounts[peerId] = (unreadCounts[peerId] || 0) + 1;
-            }
-            renderUserListPage();
-        }
-
-        function addSystemMessage(peerId, text) {
-            ensureThread(peerId);
-            threads[peerId].push({
-                id: 'sys_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-                kind: 'system', text, createdAt: Date.now()
-            });
-            persistThreadsAndQueue();
-            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-            renderUserListPage();
-        }
-
-        function getActiveConnection() {
-            if (!activeThread || !peers[activeThread]) return null;
-            const p = peers[activeThread];
-            return (p.conn && p.conn.open) ? p.conn : null;
-        }
-
-        function generateMsgId() {
-            return 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('msg-input');
-            const text = input.value.trim();
-            if (!text || !activeThread) return;
-
-            const msgId = generateMsgId();
-            const payload = { type: 'text', text, id: msgId };
-            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, status: 'pending', createdAt: Date.now() };
-            queueOrSendPayload(activeThread, payload, uiMsg);
-            input.value = '';
-            safeTrackEvent('message_sent');
-        }
-
-        // Unsend completely deletes the message (no "Message unsent" placeholder)
-        function unsendMessage(msgId) {
-            const conn = getActiveConnection();
-            if (conn) conn.send({ type: 'unsend', id: msgId });
-            if (activeThread && pendingQueue[activeThread]) {
-                pendingQueue[activeThread] = pendingQueue[activeThread].filter(p => p.id !== msgId);
-            }
-            removeMessageFromThreadWithAnim(activeThread, msgId);
-        }
-
-        function removeMessageFromThreadWithAnim(peerId, msgId) {
-            if (!peerId || !threads[peerId]) return;
-            const el = document.querySelector(`[data-msg-id="${msgId}"]`);
-            const finalizeDelete = () => {
-                threads[peerId] = (threads[peerId] || []).filter(m => m.id !== msgId);
-                persistThreadsAndQueue();
-                if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
-                renderUserListPage();
-            };
-
-            if (el && activeThread === peerId && currentBottomTab === 'chat-room') {
-                el.classList.add('removing');
-                setTimeout(finalizeDelete, 210);
-            } else {
-                finalizeDelete();
-            }
-        }
-
-        function stageFiles(input) {
-            const files = Array.from(input.files);
-            if (!files.length) return;
-            stagedImages = [];
-            const thumbsContainer = document.getElementById('staging-thumbs');
-            thumbsContainer.innerHTML = '';
-
-            let loaded = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = async e => {
-                    const compressed = await compressImageDataUrl(e.target.result, 900, 0.72);
-                    stagedImages.push(compressed);
-                    const img = document.createElement('img');
-                    img.src = compressed;
-                    thumbsContainer.appendChild(img);
-                    loaded++;
-                    if (loaded === files.length) document.getElementById('staging-bar').style.display = 'flex';
-                };
-                reader.readAsDataURL(file);
-            });
-            input.value = '';
-        }
-
-        function toggleViewOnce() {
-            isViewOnce = !isViewOnce;
-            const btn = document.getElementById('view-once-btn');
-            btn.classList.toggle('active', isViewOnce);
-            btn.innerHTML = `<span class="once-circle">1</span> View Once: ${isViewOnce ? 'ON' : 'OFF'}`;
-        }
-
-        function cancelStaging() {
-            stagedImages = [];
-            isViewOnce = false;
-            document.getElementById('staging-bar').style.display = 'none';
-            const btn = document.getElementById('view-once-btn');
-            btn.classList.remove('active');
-            btn.innerHTML = `<span class="once-circle">1</span> View Once: OFF`;
-        }
-
-        function sendStagedImages() {
-            if (!stagedImages.length || !activeThread) return;
-            const msgId = generateMsgId();
-            const imgsCopy = [...stagedImages];
-            const payload = { type: 'images', images: imgsCopy, viewOnce: isViewOnce, id: msgId };
-            const uiMsg = {
-                id: msgId, kind: 'images', sender: 'you',
-                images: imgsCopy, viewOnce: isViewOnce, opened: false, status: 'pending', createdAt: Date.now()
-            };
-            queueOrSendPayload(activeThread, payload, uiMsg);
-            safeTrackEvent('photo_shared');
-            cancelStaging();
-        }
-
-        async function startVoiceRecording() {
-            if (!activeThread) return;
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                recordedChunks = [];
-                voiceRecCancelled = false;
-                const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-                    ? 'audio/webm;codecs=opus'
-                    : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
-                mediaRecorder = mimeType
-                    ? new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 32000 })
-                    : new MediaRecorder(stream);
-
-                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
-                mediaRecorder.onstop = async () => {
-                    stream.getTracks().forEach(t => t.stop());
-                    clearInterval(recTimerInterval);
-                    document.getElementById('voice-recorder-bar').style.display = 'none';
-                    if (voiceRecCancelled || !recordedChunks.length) return;
-
-                    const rawBlob = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
-                    const processedDataUrl = await applyVoiceChangerEffect(rawBlob, selectedVoiceEffect);
-                    const msgId = generateMsgId();
-
-                    if (activeThread) {
-                        const payload = { type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId };
-                        const uiMsg = {
-                            id: msgId, kind: 'audio', sender: 'you',
-                            audio: processedDataUrl, effect: selectedVoiceEffect, status: 'pending', createdAt: Date.now()
-                        };
-                        queueOrSendPayload(activeThread, payload, uiMsg);
-                    }
-                };
-
-                mediaRecorder.start();
-                recSeconds = 0;
-                document.getElementById('rec-timer').textContent = 'Recording 0:00';
-                document.getElementById('voice-recorder-bar').style.display = 'flex';
-                recTimerInterval = setInterval(() => {
-                    recSeconds++;
-                    const m = Math.floor(recSeconds / 60);
-                    const s = String(recSeconds % 60).padStart(2, '0');
-                    document.getElementById('rec-timer').textContent = `Recording ${m}:${s}`;
-                }, 1000);
-            } catch (err) {
-                alert('Microphone permission is required for voice messages.');
-            }
-        }
-
-        function selectVoiceEffect(btn) {
-            document.querySelectorAll('#voice-effects-row .effect-chip').forEach(c => c.classList.remove('active'));
-            btn.classList.add('active');
-            selectedVoiceEffect = btn.dataset.effect;
-        }
-
-        function cancelVoiceRecording() {
-            voiceRecCancelled = true;
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-        }
-
-        function stopAndSendVoice() {
-            voiceRecCancelled = false;
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-        }
-
-        // Real Web Audio API Sound Effects for Voice Messages
-        async function applyVoiceChangerEffect(blob, effect) {
-            if (effect === 'normal') return await blobToDataURL(blob);
-            try {
-                const arrayBuffer = await blob.arrayBuffer();
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                const OfflineAudioCtxClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-                const decodeCtx = new AudioContextClass();
-                const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
-
-                let rate = 1.0;
-                if (effect === 'deep') rate = 0.72;
-                if (effect === 'chipmunk') rate = 1.42;
-                if (effect === 'robot') rate = 0.96;
-
-                const targetRate = Math.min(audioBuffer.sampleRate, 22050);
-                const extraTailSec = effect === 'echo' ? 0.65 : 0;
-                const newLength = Math.max(1, Math.ceil(((audioBuffer.length / audioBuffer.sampleRate) / rate + extraTailSec) * targetRate));
-                const offlineCtx = new OfflineAudioCtxClass(1, newLength, targetRate);
-
-                const source = offlineCtx.createBufferSource();
-                source.buffer = audioBuffer;
-                source.playbackRate.value = rate;
-
-                if (effect === 'deep') {
-                    const bass = offlineCtx.createBiquadFilter();
-                    bass.type = 'lowshelf';
-                    bass.frequency.value = 260;
-                    bass.gain.value = 10;
-                    source.connect(bass);
-                    bass.connect(offlineCtx.destination);
-                } else if (effect === 'chipmunk') {
-                    const treble = offlineCtx.createBiquadFilter();
-                    treble.type = 'highshelf';
-                    treble.frequency.value = 1800;
-                    treble.gain.value = 6;
-                    source.connect(treble);
-                    treble.connect(offlineCtx.destination);
-                } else if (effect === 'robot') {
-                    // Real ring modulator + resonant bandpass
-                    const ringMod = offlineCtx.createGain();
-                    ringMod.gain.value = 0.5;
-                    const osc = offlineCtx.createOscillator();
-                    osc.type = 'sine';
-                    osc.frequency.value = 55;
-                    osc.connect(ringMod.gain);
-                    osc.start(0);
-
-                    const bp = offlineCtx.createBiquadFilter();
-                    bp.type = 'bandpass';
-                    bp.frequency.value = 950;
-                    bp.Q.value = 3.2;
-
-                    source.connect(ringMod);
-                    ringMod.connect(bp);
-                    bp.connect(offlineCtx.destination);
-                } else if (effect === 'echo') {
-                    // Real feedback delay echo
-                    const dry = offlineCtx.createGain();
-                    dry.gain.value = 0.85;
-                    const delay = offlineCtx.createDelay(1.0);
-                    delay.delayTime.value = 0.28;
-                    const feedback = offlineCtx.createGain();
-                    feedback.gain.value = 0.42;
-
-                    source.connect(dry);
-                    dry.connect(offlineCtx.destination);
-
-                    source.connect(delay);
-                    delay.connect(feedback);
-                    feedback.connect(delay);
-                    delay.connect(offlineCtx.destination);
-                } else if (effect === 'radio') {
-                    // Walkie-talkie / radio filter + subtle distortion
-                    const hp = offlineCtx.createBiquadFilter();
-                    hp.type = 'highpass';
-                    hp.frequency.value = 600;
-                    const lp = offlineCtx.createBiquadFilter();
-                    lp.type = 'lowpass';
-                    lp.frequency.value = 2800;
-                    const comp = offlineCtx.createDynamicsCompressor();
-                    comp.threshold.value = -24;
-                    comp.ratio.value = 12;
-
-                    source.connect(hp);
-                    hp.connect(lp);
-                    lp.connect(comp);
-                    comp.connect(offlineCtx.destination);
-                } else {
-                    source.connect(offlineCtx.destination);
-                }
-
-                source.start(0);
-                const renderedBuffer = await offlineCtx.startRendering();
-                return await blobToDataURL(audioBufferToWav(renderedBuffer));
-            } catch (err) {
-                return await blobToDataURL(blob);
-            }
-        }
-
-        function blobToDataURL(blob) {
-            return new Promise(resolve => {
-                const reader = new FileReader();
-                reader.onloadend = () => resolve(reader.result);
-                reader.readAsDataURL(blob);
-            });
-        }
-
-        function audioBufferToWav(buffer) {
-            const numOfChan = buffer.numberOfChannels;
-            const length = buffer.length * numOfChan * 2 + 44;
-            const out = new ArrayBuffer(length);
-            const view = new DataView(out);
-            const channels = [];
-            let sample = 0, offset = 0, pos = 0;
-            const set16 = d => { view.setUint16(pos, d, true); pos += 2; };
-            const set32 = d => { view.setUint32(pos, d, true); pos += 4; };
-            set32(0x46464952); set32(length - 8); set32(0x45564157);
-            set32(0x20746d66); set32(16); set16(1); set16(numOfChan);
-            set32(buffer.sampleRate); set32(buffer.sampleRate * 2 * numOfChan);
-            set16(numOfChan * 2); set16(16); set32(0x61746164); set32(length - pos - 4);
-            for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
-            while (pos < length) {
-                for (let i = 0; i < numOfChan; i++) {
-                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
-                    view.setInt16(pos, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
-                    pos += 2;
-                }
-                offset++;
-            }
-            return new Blob([out], { type: 'audio/wav' });
-        }
-
-        function sendTyping() {
-            const conn = getActiveConnection();
-            if (conn) conn.send({ type: 'typing' });
-        }
-        function showTyping() {
-            const ind = document.getElementById('typing-indicator');
-            ind.style.display = 'block';
-            const box = document.getElementById('chat-box');
-            box.appendChild(ind);
-            box.scrollTop = box.scrollHeight;
-            clearTimeout(typingTimeout);
-            typingTimeout = setTimeout(hideTyping, 2000);
-        }
-        function hideTyping() {
-            document.getElementById('typing-indicator').style.display = 'none';
-        }
-
-        function formatDeliveryStatus(status) {
-            if (status === 'read') return '<span class="status-read">✓✓ Read</span>';
-            if (status === 'delivered') return '<span>✓✓ Delivered</span>';
-            if (status === 'sent') return '<span>✓ Sent</span>';
-            return '<span class="status-pending">🕒 Pending (retrying...)</span>';
-        }
-
-        function renderActiveThreadMessages() {
-            const box = document.getElementById('chat-box');
-            const typingEl = document.getElementById('typing-indicator');
-            box.innerHTML = '';
-            box.appendChild(typingEl);
-
-            const list = threads[activeThread] || [];
-            list.forEach(item => {
-                if (item.kind === 'system') {
-                    const div = document.createElement('div');
-                    div.className = 'msg-system';
-                    div.textContent = item.text;
-                    box.insertBefore(div, typingEl);
-                    return;
-                }
-
-                const wrapper = document.createElement('div');
-                wrapper.className = `msg-wrapper ${item.sender}`;
-                wrapper.dataset.msgId = item.id;
-
-                const row = document.createElement('div');
-                row.className = 'msg-row';
-
-                if (item.sender === 'you') {
-                    const unsendBtn = document.createElement('button');
-                    unsendBtn.className = 'unsend-btn';
-                    unsendBtn.textContent = 'Unsend';
-                    unsendBtn.onclick = () => unsendMessage(item.id);
-                    row.appendChild(unsendBtn);
-                }
-
-                const bubble = document.createElement('div');
-                bubble.className = `msg msg-${item.sender}`;
-
-                if (item.kind === 'text') {
-                    bubble.textContent = item.text;
-                } else if (item.kind === 'images') {
-                    if (item.viewOnce) {
-                        const pill = document.createElement('div');
-                        pill.className = `view-once-pill ${item.opened ? 'opened' : ''}`;
-                        pill.innerHTML = `<span class="once-circle">1</span> <span>${item.opened ? 'Opened' : (item.images.length > 1 ? item.images.length + ' View Once Photos' : 'View Once Photo')}</span>`;
-                        if (item.sender === 'friend' && !item.opened) {
-                            pill.onclick = () => {
-                                item.opened = true;
-                                persistThreadsAndQueue();
-                                openImage(item.images[0], true);
-                                renderActiveThreadMessages();
-                            };
-                        } else {
-                            pill.style.cursor = 'default';
-                        }
-                        bubble.appendChild(pill);
-                    } else {
-                        const grid = document.createElement('div');
-                        grid.className = `msg-img-grid ${item.images.length > 1 ? 'multi' : ''}`;
-                        item.images.forEach(src => {
-                            const img = document.createElement('img');
-                            img.src = src;
-                            img.onclick = () => openImage(src, false);
-                            grid.appendChild(img);
-                        });
-                        bubble.appendChild(grid);
-                    }
-                } else if (item.kind === 'audio') {
-                    const wrapAud = document.createElement('div');
-                    wrapAud.className = 'voice-bubble';
-                    const audioEl = document.createElement('audio');
-                    audioEl.controls = true;
-                    audioEl.src = item.audio;
-                    wrapAud.appendChild(audioEl);
-                    bubble.appendChild(wrapAud);
-                    if (item.effect && item.effect !== 'normal') {
-                        const tag = document.createElement('span');
-                        tag.className = 'voice-tag';
-                        tag.textContent = `Voice effect: ${item.effect}`;
-                        bubble.appendChild(tag);
-                    }
-                }
-
-                row.appendChild(bubble);
-                wrapper.appendChild(row);
-
-                if (item.sender === 'you') {
-                    const meta = document.createElement('div');
-                    meta.className = 'msg-meta';
-                    meta.innerHTML = formatDeliveryStatus(item.status || 'sent');
-                    if (item.status === 'pending') {
-                        const delBtn = document.createElement('button');
-                        delBtn.className = 'del-pending-link';
-                        delBtn.textContent = 'Delete';
-                        delBtn.onclick = () => deletePendingMessage(activeThread, item.id);
-                        meta.appendChild(delBtn);
-                    }
-                    wrapper.appendChild(meta);
-                }
-
-                box.insertBefore(wrapper, typingEl);
-            });
-
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function openImage(src, isOnce) {
-            document.getElementById('full-image').src = src;
-            document.getElementById('once-banner').style.display = isOnce ? 'block' : 'none';
-            document.getElementById('image-modal').style.display = 'flex';
-        }
-
-        function closeImageModal() {
-            document.getElementById('image-modal').style.display = 'none';
-            document.getElementById('full-image').src = '';
-        }
-
-        let sliderDragging = false;
-        let sliderStartX = 0;
-        let sliderCurrentDx = 0;
-
-        function getSlideMaxDx() {
-            const track = document.getElementById('call-slide-track');
-            const thumb = document.getElementById('call-slide-thumb');
-            return Math.max(60, (track.clientWidth - thumb.clientWidth) / 2 - 4);
-        }
-
-        function resetCallSlider() {
-            const thumb = document.getElementById('call-slide-thumb');
-            if (!thumb) return;
-            sliderDragging = false;
-            sliderCurrentDx = 0;
-            thumb.classList.remove('dragging', 'accept-zone', 'decline-zone');
-            thumb.style.transform = 'translateX(0px)';
-        }
-
-        (function initCallSlider() {
-            const thumb = document.getElementById('call-slide-thumb');
-            if (!thumb) return;
-
-            const onStart = (clientX) => {
-                sliderDragging = true;
-                sliderStartX = clientX;
-                sliderCurrentDx = 0;
-                thumb.classList.add('dragging');
-            };
-
-            const onMove = (clientX) => {
-                if (!sliderDragging) return;
-                const maxDx = getSlideMaxDx();
-                sliderCurrentDx = Math.max(-maxDx, Math.min(maxDx, clientX - sliderStartX));
-                thumb.style.transform = `translateX(${sliderCurrentDx}px)`;
-                thumb.classList.toggle('accept-zone', sliderCurrentDx > maxDx * 0.45);
-                thumb.classList.toggle('decline-zone', sliderCurrentDx < -maxDx * 0.45);
-            };
-
-            const onEnd = () => {
-                if (!sliderDragging) return;
-                const maxDx = getSlideMaxDx();
-                const dx = sliderCurrentDx;
-                sliderDragging = false;
-                thumb.classList.remove('dragging');
-                if (dx >= maxDx * 0.7) {
-                    acceptCall();
-                } else if (dx <= -maxDx * 0.7) {
-                    declineCall();
-                } else {
-                    resetCallSlider();
-                }
-            };
-
-            thumb.addEventListener('touchstart', (e) => { onStart(e.touches[0].clientX); }, { passive: true });
-            window.addEventListener('touchmove', (e) => { if (sliderDragging) onMove(e.touches[0].clientX); }, { passive: true });
-            window.addEventListener('touchend', onEnd);
-
-            thumb.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX); });
-            window.addEventListener('mousemove', (e) => { if (sliderDragging) onMove(e.clientX); });
-            window.addEventListener('mouseup', onEnd);
-        })();
-
-        function setupCallScreenUI(peerName, isVideo) {
-            document.getElementById('video-section').style.display = 'flex';
-            document.getElementById('wa-call-peer-name').textContent = `@${peerName}`;
-            document.getElementById('wa-call-timer').textContent = 'Ringing...';
-            isMicMuted = false;
-            isCamOff = !isVideo;
-            document.getElementById('btn-toggle-mic').classList.remove('active-toggle');
-            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', !isVideo);
-
-            if (isVideo) {
-                document.getElementById('remote-video').style.display = 'block';
-                document.getElementById('local-video').style.display = 'block';
-                document.getElementById('wa-audio-center').style.display = 'none';
-            } else {
-                document.getElementById('remote-video').style.display = 'none';
-                document.getElementById('local-video').style.display = 'none';
-                document.getElementById('wa-audio-center').style.display = 'flex';
-                const av = document.getElementById('wa-audio-avatar');
-                if (peers[peerName] && peers[peerName].avatar) {
-                    av.innerHTML = `<img src="${peers[peerName].avatar}" alt="Peer">`;
-                } else {
-                    av.textContent = peerName.charAt(0).toUpperCase();
-                }
-            }
-        }
-
-        function startCallTimer() {
-            clearInterval(callTimerInterval);
-            callSeconds = 0;
-            document.getElementById('wa-call-timer').textContent = '00:00';
-            callTimerInterval = setInterval(() => {
-                callSeconds++;
-                const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-                const s = String(callSeconds % 60).padStart(2, '0');
-                document.getElementById('wa-call-timer').textContent = `${m}:${s}`;
-            }, 1000);
-        }
-
-        async function startVoiceCall() {
-            if (!getActiveConnection()) return;
-            try {
-                localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
-                setupCallScreenUI(activeThread, false);
-                activeCall = peer.call(activeThread, localStream, { metadata: { video: false } });
-                handleCall(activeCall, false);
-            } catch (err) {
-                alert('Microphone permission denied.');
-            }
-        }
-
-        async function startVideoCall() {
-            if (!getActiveConnection()) return;
-            try {
-                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-                document.getElementById('local-video').srcObject = localStream;
-                setupCallScreenUI(activeThread, true);
-                activeCall = peer.call(activeThread, localStream, { metadata: { video: true } });
-                handleCall(activeCall, true);
-            } catch (err) {
-                alert('Camera/Microphone permission denied.');
-            }
-        }
-
-        async function acceptCall() {
-            document.getElementById('call-modal').style.display = 'none';
-            resetCallSlider();
-            try {
-                localStream = await navigator.mediaDevices.getUserMedia({ video: incomingCallIsVideo, audio: true });
-                if (incomingCallIsVideo) document.getElementById('local-video').srcObject = localStream;
-                setupCallScreenUI(incomingCallObj.peer, incomingCallIsVideo);
-                activeCall = incomingCallObj;
-                activeCall.answer(localStream);
-                handleCall(activeCall, incomingCallIsVideo);
-            } catch (err) {
-                alert('Media permissions required to answer.');
-            }
-        }
-
-        function declineCall() {
-            document.getElementById('call-modal').style.display = 'none';
-            resetCallSlider();
-            if (incomingCallObj) incomingCallObj.close();
-        }
-
-        function handleCall(call, isVideo) {
-            call.on('stream', stream => {
-                document.getElementById('remote-video').srcObject = stream;
-                startCallTimer();
-                if (isVideo) safeTrackEvent('video_call_started');
-            });
-            call.on('close', () => endCall());
-        }
-
-        function toggleCallMic() {
-            if (!localStream) return;
-            isMicMuted = !isMicMuted;
-            localStream.getAudioTracks().forEach(t => t.enabled = !isMicMuted);
-            document.getElementById('btn-toggle-mic').classList.toggle('active-toggle', isMicMuted);
-        }
-
-        function toggleCallCamera() {
-            if (!localStream) return;
-            const tracks = localStream.getVideoTracks();
-            if (!tracks.length) return;
-            isCamOff = !isCamOff;
-            tracks.forEach(t => t.enabled = !isCamOff);
-            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', isCamOff);
-            document.getElementById('local-video').style.opacity = isCamOff ? '0.2' : '1';
-        }
-
-        function endCall() {
-            clearInterval(callTimerInterval);
-            if (activeCall) { activeCall.close(); activeCall = null; }
-            if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
-            document.getElementById('video-section').style.display = 'none';
-        }
-
-        setInterval(retryOfflinePeersEvery3s, RECONNECT_INTERVAL_MS);
-        setInterval(pruneExpiredMessages, 5000);
-
-        window.addEventListener('online', () => {
-            retryOfflinePeersEvery3s();
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && activeThread && currentBottomTab === 'chat-room') {
-                markThreadMessagesRead(activeThread);
-            }
-        });
-
-        syncFullscreenMode();
-        updateNotifButtonsUI();
-        updateNotifStatusText();
-
-        (async function restoreSavedState() {
-            let savedSession = null;
-            try {
-                const raw = localStorage.getItem(STORAGE_SESSION_KEY);
-                if (raw) savedSession = JSON.parse(raw);
-            } catch (e) {}
-            if (!savedSession) savedSession = await getFromIDB(STORAGE_SESSION_KEY);
-
-            let savedThreads = null;
-            try {
-                const rawT = localStorage.getItem(STORAGE_THREADS_KEY);
-                if (rawT) savedThreads = JSON.parse(rawT);
-            } catch (e) {}
-            if (!savedThreads) savedThreads = await getFromIDB(STORAGE_THREADS_KEY);
-
-            if (savedThreads) {
-                if (savedThreads.threads) {
-                    Object.keys(savedThreads.threads).forEach(pid => {
-                        threads[pid] = savedThreads.threads[pid];
-                        peers[pid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
-                    });
-                }
-                if (savedThreads.pendingQueue) {
-                    Object.keys(savedThreads.pendingQueue).forEach(pid => {
-                        pendingQueue[pid] = savedThreads.pendingQueue[pid];
-                    });
-                }
-                if (savedThreads.activeThread) activeThread = savedThreads.activeThread;
-            }
-
-            pruneExpiredMessages();
-
-            if (savedSession && savedSession.username) {
-                saveLoginEnabled = true;
-                myId = savedSession.username;
-                sessionToken = savedSession.token || '';
-                myAvatarData = savedSession.avatar || null;
-                if (savedSession.notifSettings) {
-                    notifSettings = { ...notifSettings, ...savedSession.notifSettings };
-                }
-                updateNotifButtonsUI();
-                applyAvatarToImage(myAvatarData, document.getElementById('my-avatar-preview'), document.getElementById('my-avatar-placeholder'));
-                document.getElementById('setup-status').textContent = `Restoring session for @${myId}...`;
-                initPeerNode(myId, { autoEnterChat: true });
-            }
-        })();
-    </script>
-</body>
-</html>
+                    p.conn.send(payload
