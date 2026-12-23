@@ -1181,7 +1181,9 @@
         const AUTO_DELETE_MS = 3 * 60 * 1000;
         const RECONNECT_INTERVAL_MS = 3 * 1000;
         const OFFLINE_GRACE_MS = 15 * 1000;
-        const CONNECT_COOLDOWN_MS = 6 * 1000;
+        const CONNECT_COOLDOWN_MS = 2500;
+        const CONNECT_TIMEOUT_MS = 4500;
+        const BROKER_RECOVERY_MS = 6000;
 
         let myId = '';
         let sessionToken = '';
@@ -1189,6 +1191,8 @@
         let pendingSaveLoginPrompt = false;
         let peer = null;
         let peerReady = false;
+        let peerDisconnectedAt = null;
+        let peerRecreating = false;
         let myAvatarData = null;
 
         let notifSettings = { msg: false, call: false, sound: false };
@@ -1635,13 +1639,17 @@
         function logoutAccount() {
             endCall();
             peerReady = false;
+            peerDisconnectedAt = null;
             if (peer && !peer.destroyed) { try { peer.destroy(); } catch (e) {} }
             peer = null;
             myId = '';
             sessionToken = '';
             saveLoginEnabled = false;
             activeThread = null;
-            Object.keys(peers).forEach(k => delete peers[k]);
+            Object.keys(peers).forEach(k => {
+                if (peers[k] && peers[k].connectTimer) clearTimeout(peers[k].connectTimer);
+                delete peers[k];
+            });
             Object.keys(threads).forEach(k => delete threads[k]);
             Object.keys(unreadCounts).forEach(k => delete unreadCounts[k]);
             Object.keys(pendingQueue).forEach(k => delete pendingQueue[k]);
@@ -1657,29 +1665,53 @@
             syncFullscreenMode();
         }
 
+        function buildPeerConfig() {
+            return {
+                debug: 0,
+                pingInterval: 2500,
+                config: {
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' },
+                        { urls: 'stun:stun2.l.google.com:19302' },
+                        { urls: 'stun:stun3.l.google.com:19302' },
+                        { urls: 'stun:global.stun.twilio.com:3478' }
+                    ]
+                }
+            };
+        }
+
+        function recreateBrokerPeer() {
+            if (!myId || peerRecreating) return;
+            peerRecreating = true;
+            peerReady = false;
+            const oldPeer = peer;
+            peer = null;
+            if (oldPeer && !oldPeer.destroyed) {
+                try { oldPeer.destroy(); } catch (e) {}
+            }
+            initPeerNode(myId, { stayInApp: true }).finally(() => {
+                peerRecreating = false;
+            });
+        }
+
         function initPeerNode(id, options = {}) {
             return new Promise((resolve) => {
                 myId = id;
                 peerReady = false;
+                peerDisconnectedAt = null;
                 let settled = false;
                 const finish = (ok) => {
                     if (!settled) { settled = true; resolve(ok); }
                 };
 
-                peer = new Peer(id, {
-                    debug: 0,
-                    config: {
-                        iceServers: [
-                            { urls: 'stun:stun.l.google.com:19302' },
-                            { urls: 'stun:stun1.l.google.com:19302' },
-                            { urls: 'stun:stun2.l.google.com:19302' },
-                            { urls: 'stun:global.stun.twilio.com:3478' }
-                        ]
-                    }
-                });
+                const p = new Peer(id, buildPeerConfig());
+                peer = p;
 
-                peer.on('open', () => {
+                p.on('open', () => {
+                    if (peer !== p) return finish(false);
                     peerReady = true;
+                    peerDisconnectedAt = null;
                     persistSession();
                     document.getElementById('my-online-badge').textContent = `@${myId}`;
                     document.getElementById('bottom-nav').style.display = 'grid';
@@ -1696,16 +1728,27 @@
                     finish(true);
                 });
 
-                peer.on('disconnected', () => {
+                p.on('disconnected', () => {
+                    if (peer !== p) return;
                     peerReady = false;
-                    if (peer && !peer.destroyed) {
-                        try { peer.reconnect(); } catch (e) {}
-                    }
+                    if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
+                    try { p.reconnect(); } catch (e) {}
                 });
 
-                peer.on('error', err => {
+                p.on('error', err => {
+                    if (peer !== p) return;
                     const errType = err && err.type ? err.type : '';
-                    if (errType === 'peer-unavailable' || errType === 'network' || errType === 'socket-error' || errType === 'webrtc') {
+                    if (errType === 'peer-unavailable') {
+                        const target = err && err.message ? err.message.split(' ').pop() : '';
+                        if (target && peers[target]) {
+                            peers[target].connecting = false;
+                            peers[target].online = false;
+                        }
+                        return;
+                    }
+                    if (errType === 'network' || errType === 'socket-error' || errType === 'webrtc' || errType === 'server-error') {
+                        peerReady = false;
+                        if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
                         return;
                     }
                     if (!peerReady) {
@@ -1715,12 +1758,13 @@
                     }
                 });
 
-                peer.on('connection', conn => {
+                p.on('connection', conn => {
+                    if (peer !== p) return;
                     bindPeerConnection(conn.peer, conn, true);
-                    renderUserListPage();
                 });
 
-                peer.on('call', call => {
+                p.on('call', call => {
+                    if (peer !== p) return;
                     incomingCallObj = call;
                     incomingCallIsVideo = call.metadata ? call.metadata.video !== false : true;
                     document.getElementById('incoming-caller-name').textContent = `@${call.peer}`;
@@ -1759,7 +1803,7 @@
             if (!peers[peerId]) {
                 peers[peerId] = {
                     conn: null, avatar: null, online: false, connecting: false,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0, connectTimer: null
                 };
             }
             const p = peers[peerId];
@@ -1777,6 +1821,7 @@
             p.connecting = true;
             p.lastConnectAttempt = now;
             if (!p.offlineSince) p.offlineSince = now;
+            if (p.connectTimer) clearTimeout(p.connectTimer);
 
             try {
                 if (p.conn && !p.conn.open) {
@@ -1785,6 +1830,12 @@
                 const conn = peer.connect(peerId, { reliable: true });
                 if (conn) {
                     bindPeerConnection(peerId, conn, false);
+                    p.connectTimer = setTimeout(() => {
+                        if (peers[peerId] && peers[peerId].conn === conn && !conn.open) {
+                            peers[peerId].connecting = false;
+                            try { conn.close(); } catch (e) {}
+                        }
+                    }, CONNECT_TIMEOUT_MS);
                 } else {
                     p.connecting = false;
                 }
@@ -1798,7 +1849,7 @@
             if (!peers[fid]) {
                 peers[fid] = {
                     conn: null, avatar: null, online: false, connecting: false,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: 0, connectTimer: null
                 };
             } else {
                 peers[fid].manualDisconnect = false;
@@ -1827,11 +1878,18 @@
             if (!peers[peerId]) {
                 peers[peerId] = {
                     conn, avatar: null, online: false, connecting: !isIncoming,
-                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: Date.now()
+                    manualDisconnect: false, offlineSince: Date.now(), lastConnectAttempt: Date.now(), connectTimer: null
                 };
             } else {
-                if (peers[peerId].conn && peers[peerId].conn !== conn && !peers[peerId].conn.open) {
-                    try { peers[peerId].conn.close(); } catch (e) {}
+                const prev = peers[peerId].conn;
+                if (prev && prev !== conn) {
+                    if (prev.open && !isIncoming) {
+                        try { conn.close(); } catch (e) {}
+                        return;
+                    }
+                    if (!prev.open) {
+                        try { prev.close(); } catch (e) {}
+                    }
                 }
                 peers[peerId].conn = conn;
                 peers[peerId].manualDisconnect = false;
@@ -1839,7 +1897,11 @@
             }
 
             conn.on('open', () => {
-                if (peers[peerId].conn && peers[peerId].conn !== conn) return;
+                if (!peers[peerId] || peers[peerId].conn !== conn) return;
+                if (peers[peerId].connectTimer) {
+                    clearTimeout(peers[peerId].connectTimer);
+                    peers[peerId].connectTimer = null;
+                }
                 peers[peerId].online = true;
                 peers[peerId].connecting = false;
                 peers[peerId].manualDisconnect = false;
@@ -1860,6 +1922,10 @@
 
             conn.on('close', () => {
                 if (!peers[peerId] || peers[peerId].conn !== conn) return;
+                if (peers[peerId].connectTimer) {
+                    clearTimeout(peers[peerId].connectTimer);
+                    peers[peerId].connectTimer = null;
+                }
                 peers[peerId].online = false;
                 peers[peerId].connecting = false;
                 if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
@@ -1869,6 +1935,10 @@
 
             conn.on('error', () => {
                 if (!peers[peerId] || peers[peerId].conn !== conn) return;
+                if (peers[peerId].connectTimer) {
+                    clearTimeout(peers[peerId].connectTimer);
+                    peers[peerId].connectTimer = null;
+                }
                 peers[peerId].online = false;
                 peers[peerId].connecting = false;
                 if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
@@ -1893,6 +1963,7 @@
             closeUserActionModal();
             if (!pid) return;
             if (peers[pid]) {
+                if (peers[pid].connectTimer) clearTimeout(peers[pid].connectTimer);
                 peers[pid].online = false;
                 peers[pid].connecting = false;
                 peers[pid].manualDisconnect = true;
@@ -1907,7 +1978,10 @@
             const pid = longPressTargetPeer;
             closeUserActionModal();
             if (!pid) return;
-            if (peers[pid] && peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
+            if (peers[pid]) {
+                if (peers[pid].connectTimer) clearTimeout(peers[pid].connectTimer);
+                if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
+            }
             delete peers[pid];
             delete threads[pid];
             delete unreadCounts[pid];
@@ -1933,97 +2007,144 @@
             return last.text || '';
         }
 
+        // Blink-free in-place DOM diffing for the Chats list
         function renderUserListPage() {
             const container = document.getElementById('user-list-container');
             if (!container) return;
             const peerIds = Object.keys(threads);
 
             if (!peerIds.length) {
-                container.innerHTML = `<div class="empty-chats-state">No chats yet.<br>Tap the big <strong>+</strong> button on the right to start a chat with a username.</div>`;
+                if (!container.querySelector('#empty-chats-state')) {
+                    container.innerHTML = `<div class="empty-chats-state" id="empty-chats-state">No chats yet.<br>Tap the big <strong>+</strong> button on the right to start a chat with a username.</div>`;
+                }
                 return;
             }
 
-            container.innerHTML = '';
+            const emptyEl = container.querySelector('#empty-chats-state');
+            if (emptyEl) emptyEl.remove();
+
+            const existingRows = new Map();
+            container.querySelectorAll('.ig-user-row').forEach(r => {
+                existingRows.set(r.dataset.peerId, r);
+            });
+
+            // Remove rows for deleted peers
+            existingRows.forEach((row, pid) => {
+                if (!peerIds.includes(pid)) row.remove();
+            });
+
             peerIds.forEach(pid => {
                 const info = peers[pid];
                 const state = getPeerConnectionState(pid);
                 const unread = unreadCounts[pid] || 0;
+                const previewText = getLastMessagePreview(pid);
+                const avatarSrc = (info && info.avatar) ? info.avatar : '';
+                const dotClass = `status-dot ${state === 'online' ? '' : (state === 'reconnecting' ? 'reconnecting' : 'offline')}`;
 
-                const row = document.createElement('div');
-                row.className = 'ig-user-row';
+                let row = existingRows.get(pid);
+                if (!row) {
+                    row = document.createElement('div');
+                    row.className = 'ig-user-row';
+                    row.dataset.peerId = pid;
 
-                const left = document.createElement('div');
-                left.className = 'ig-user-left';
+                    const left = document.createElement('div');
+                    left.className = 'ig-user-left';
 
-                const dp = document.createElement('div');
-                dp.className = 'ig-user-dp';
-                if (info && info.avatar) {
-                    const img = document.createElement('img');
-                    img.src = info.avatar;
-                    img.alt = pid;
-                    dp.appendChild(img);
-                } else {
-                    dp.textContent = pid.charAt(0).toUpperCase();
-                }
-                const dot = document.createElement('div');
-                dot.className = `status-dot ${state === 'online' ? '' : (state === 'reconnecting' ? 'reconnecting' : 'offline')}`;
-                dp.appendChild(dot);
+                    const dp = document.createElement('div');
+                    dp.className = 'ig-user-dp';
+                    const dpImg = document.createElement('img');
+                    dpImg.alt = pid;
+                    dpImg.style.display = 'none';
+                    const dpLetter = document.createElement('span');
+                    dpLetter.className = 'dp-letter';
+                    dpLetter.textContent = pid.charAt(0).toUpperCase();
+                    const dot = document.createElement('div');
+                    dot.className = dotClass;
+                    dp.appendChild(dpImg);
+                    dp.appendChild(dpLetter);
+                    dp.appendChild(dot);
 
-                const meta = document.createElement('div');
-                meta.className = 'ig-user-meta';
-                const nameEl = document.createElement('div');
-                nameEl.className = 'ig-user-name';
-                nameEl.textContent = `@${pid}`;
-                const subEl = document.createElement('div');
-                subEl.className = 'ig-user-sub';
-                subEl.textContent = getLastMessagePreview(pid);
-                meta.appendChild(nameEl);
-                meta.appendChild(subEl);
+                    const meta = document.createElement('div');
+                    meta.className = 'ig-user-meta';
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'ig-user-name';
+                    nameEl.textContent = `@${pid}`;
+                    const subEl = document.createElement('div');
+                    subEl.className = 'ig-user-sub';
+                    subEl.textContent = previewText;
+                    meta.appendChild(nameEl);
+                    meta.appendChild(subEl);
 
-                left.appendChild(dp);
-                left.appendChild(meta);
+                    left.appendChild(dp);
+                    left.appendChild(meta);
 
-                const right = document.createElement('div');
-                right.className = 'ig-user-right';
-                if (unread > 0) {
-                    const badge = document.createElement('span');
-                    badge.className = 'unread-badge';
-                    badge.textContent = unread;
-                    right.appendChild(badge);
-                }
+                    const right = document.createElement('div');
+                    right.className = 'ig-user-right';
 
-                row.appendChild(left);
-                row.appendChild(right);
+                    row.appendChild(left);
+                    row.appendChild(right);
 
-                let pressTimer = null;
-                let longPressed = false;
-                const startPress = () => {
-                    longPressed = false;
-                    clearTimeout(pressTimer);
-                    pressTimer = setTimeout(() => {
-                        longPressed = true;
+                    let pressTimer = null;
+                    let longPressed = false;
+                    const startPress = () => {
+                        longPressed = false;
+                        clearTimeout(pressTimer);
+                        pressTimer = setTimeout(() => {
+                            longPressed = true;
+                            openUserActionModal(pid);
+                        }, 520);
+                    };
+                    const cancelPress = () => clearTimeout(pressTimer);
+
+                    row.addEventListener('touchstart', startPress, { passive: true });
+                    row.addEventListener('touchend', cancelPress);
+                    row.addEventListener('touchcancel', cancelPress);
+                    row.addEventListener('mousedown', (e) => { if (e.button === 0) startPress(); });
+                    row.addEventListener('mouseup', cancelPress);
+                    row.addEventListener('mouseleave', cancelPress);
+                    row.addEventListener('contextmenu', (e) => {
+                        e.preventDefault();
+                        cancelPress();
                         openUserActionModal(pid);
-                    }, 520);
-                };
-                const cancelPress = () => clearTimeout(pressTimer);
+                    });
+                    row.onclick = () => {
+                        if (longPressed) { longPressed = false; return; }
+                        openChatRoom(pid);
+                    };
 
-                row.addEventListener('touchstart', startPress, { passive: true });
-                row.addEventListener('touchend', cancelPress);
-                row.addEventListener('touchcancel', cancelPress);
-                row.addEventListener('mousedown', (e) => { if (e.button === 0) startPress(); });
-                row.addEventListener('mouseup', cancelPress);
-                row.addEventListener('mouseleave', cancelPress);
-                row.addEventListener('contextmenu', (e) => {
-                    e.preventDefault();
-                    cancelPress();
-                    openUserActionModal(pid);
-                });
-                row.onclick = () => {
-                    if (longPressed) { longPressed = false; return; }
-                    openChatRoom(pid);
-                };
+                    container.appendChild(row);
+                }
 
-                container.appendChild(row);
+                // Update only changed fields in place
+                const dpImg = row.querySelector('.ig-user-dp img');
+                const dpLetter = row.querySelector('.ig-user-dp .dp-letter');
+                if (avatarSrc) {
+                    if (dpImg.getAttribute('src') !== avatarSrc) dpImg.src = avatarSrc;
+                    dpImg.style.display = 'block';
+                    dpLetter.style.display = 'none';
+                } else {
+                    dpImg.style.display = 'none';
+                    dpLetter.style.display = '';
+                }
+
+                const dot = row.querySelector('.status-dot');
+                if (dot.className !== dotClass) dot.className = dotClass;
+
+                const subEl = row.querySelector('.ig-user-sub');
+                if (subEl.textContent !== previewText) subEl.textContent = previewText;
+
+                const right = row.querySelector('.ig-user-right');
+                let badge = right.querySelector('.unread-badge');
+                if (unread > 0) {
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'unread-badge';
+                        right.appendChild(badge);
+                    }
+                    if (badge.textContent !== String(unread)) badge.textContent = unread;
+                } else if (badge) {
+                    badge.remove();
+                }
             });
         }
 
@@ -2036,4 +2157,920 @@
 
             if (isOpen) {
                 try {
-                    p.conn.send(payload
+                    p.conn.send(payload);
+                    uiMsgObj.status = 'sent';
+                } catch (e) {
+                    uiMsgObj.status = 'pending';
+                    enqueuePending(peerId, payload);
+                }
+            } else {
+                uiMsgObj.status = 'pending';
+                enqueuePending(peerId, payload);
+                connectToPeerSafe(peerId, true);
+            }
+
+            persistThreadsAndQueue();
+            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+            renderUserListPage();
+        }
+
+        function enqueuePending(peerId, payload) {
+            if (!pendingQueue[peerId]) pendingQueue[peerId] = [];
+            if (!pendingQueue[peerId].some(item => item.id === payload.id)) pendingQueue[peerId].push(payload);
+        }
+
+        function flushPendingQueueForPeer(peerId) {
+            const p = peers[peerId];
+            if (!p || !p.conn || !p.conn.open) return;
+            const queue = pendingQueue[peerId] || [];
+            if (!queue.length) return;
+
+            const remaining = [];
+            queue.forEach(payload => {
+                try {
+                    p.conn.send(payload);
+                    updateMessageStatus(peerId, payload.id, 'sent');
+                } catch (e) {
+                    remaining.push(payload);
+                }
+            });
+            pendingQueue[peerId] = remaining;
+            persistThreadsAndQueue();
+            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+        }
+
+        function updateMessageStatus(peerId, msgId, newStatus) {
+            const list = threads[peerId] || [];
+            const item = list.find(m => m.id === msgId);
+            if (!item || item.sender !== 'you') return;
+            const rank = { pending: 0, sent: 1, delivered: 2, read: 3 };
+            if ((rank[newStatus] ?? 0) >= (rank[item.status] ?? 0)) {
+                item.status = newStatus;
+                persistThreadsAndQueue();
+            }
+        }
+
+        function deletePendingMessage(peerId, msgId) {
+            if (pendingQueue[peerId]) pendingQueue[peerId] = pendingQueue[peerId].filter(item => item.id !== msgId);
+            removeMessageFromThread(peerId, msgId);
+        }
+
+        function markThreadMessagesRead(peerId) {
+            if (!peerId || !threads[peerId]) return;
+            let changed = false;
+            threads[peerId].forEach(m => {
+                if (m.sender === 'friend' && !m.readSent) {
+                    m.readSent = true;
+                    changed = true;
+                    const p = peers[peerId];
+                    if (p && p.conn && p.conn.open && m.id) {
+                        try { p.conn.send({ type: 'read', id: m.id }); } catch (e) {}
+                    }
+                }
+            });
+            if (changed) persistThreadsAndQueue();
+        }
+
+        function pruneExpiredMessages() {
+            const now = Date.now();
+            let anyDeleted = false;
+            Object.keys(threads).forEach(pid => {
+                const beforeLen = (threads[pid] || []).length;
+                threads[pid] = (threads[pid] || []).filter(m => {
+                    if (!m.createdAt) return true;
+                    return (now - m.createdAt) < AUTO_DELETE_MS;
+                });
+                if (threads[pid].length !== beforeLen) anyDeleted = true;
+            });
+            if (anyDeleted) {
+                persistThreadsAndQueue();
+                if (activeThread && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+                renderUserListPage();
+            }
+        }
+
+        function retryOfflinePeersEvery3s() {
+            if (!myId) return;
+            if (!peer || peer.destroyed) {
+                recreateBrokerPeer();
+                return;
+            }
+            if (peer.disconnected) {
+                if (!peerDisconnectedAt) peerDisconnectedAt = Date.now();
+                if ((Date.now() - peerDisconnectedAt) >= BROKER_RECOVERY_MS) {
+                    recreateBrokerPeer();
+                    return;
+                }
+                try { peer.reconnect(); } catch (e) {}
+                return;
+            }
+            if (!peerReady) return;
+
+            const candidatePeers = new Set([
+                ...Object.keys(peers),
+                ...Object.keys(threads),
+                ...Object.keys(pendingQueue)
+            ]);
+            candidatePeers.forEach(pid => {
+                if (!pid || pid === myId) return;
+                const p = peers[pid];
+                if (p && p.manualDisconnect) return;
+                const isConnected = !!(p && p.online && p.conn && p.conn.open);
+                if (!isConnected) {
+                    connectToPeerSafe(pid, false);
+                } else {
+                    flushPendingQueueForPeer(pid);
+                }
+            });
+            if (activeThread && currentBottomTab === 'chat-room') updateHeaderUI();
+            if (currentBottomTab === 'chats') renderUserListPage();
+        }
+
+        function ensureThread(peerId) {
+            if (!threads[peerId]) threads[peerId] = [];
+            if (unreadCounts[peerId] === undefined) unreadCounts[peerId] = 0;
+        }
+
+        function updateHeaderUI() {
+            const titleEl = document.getElementById('active-thread-title');
+            const subEl = document.getElementById('active-thread-subtitle');
+            const callActions = document.getElementById('direct-call-actions');
+            const letterEl = document.getElementById('active-avatar-letter');
+            const imgEl = document.getElementById('active-avatar-img');
+            const dotEl = document.getElementById('status-indicator');
+
+            if (!activeThread) {
+                titleEl.textContent = 'Select a User';
+                subEl.textContent = 'P2P encrypted · Retry every 3s';
+                callActions.style.display = 'none';
+                dotEl.className = 'status-dot offline';
+                return;
+            }
+
+            const info = peers[activeThread];
+            const state = getPeerConnectionState(activeThread);
+            titleEl.textContent = `@${activeThread}`;
+
+            if (state === 'online') {
+                subEl.textContent = 'Online · P2P encrypted';
+                dotEl.className = 'status-dot';
+                callActions.style.display = 'flex';
+            } else if (state === 'reconnecting') {
+                const elapsed = info && info.offlineSince ? Math.floor((Date.now() - info.offlineSince) / 1000) : 0;
+                const remaining = Math.max(0, Math.ceil(OFFLINE_GRACE_MS / 1000) - elapsed);
+                subEl.textContent = `Reconnecting... (${remaining}s) · Retry every 3s`;
+                dotEl.className = 'status-dot reconnecting';
+                callActions.style.display = 'none';
+            } else {
+                subEl.textContent = 'Offline · Pending messages retry every 3s';
+                dotEl.className = 'status-dot offline';
+                callActions.style.display = 'none';
+            }
+
+            if (info && info.avatar) {
+                imgEl.src = info.avatar;
+                imgEl.style.display = 'block';
+                letterEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                letterEl.style.display = 'block';
+                letterEl.textContent = activeThread.charAt(0).toUpperCase();
+            }
+        }
+
+        function handlePeerData(fromPeerId, data) {
+            if (!data || typeof data !== 'object') return;
+
+            if (data.type === 'profile' && data.avatar) {
+                if (!peers[fromPeerId]) {
+                    peers[fromPeerId] = {
+                        conn: null, avatar: null, online: true, connecting: false,
+                        manualDisconnect: false, offlineSince: null, lastConnectAttempt: 0, connectTimer: null
+                    };
+                }
+                peers[fromPeerId].avatar = data.avatar;
+                if (activeThread === fromPeerId) updateHeaderUI();
+                renderUserListPage();
+                return;
+            }
+
+            if (data.type === 'ack' && data.id) {
+                updateMessageStatus(fromPeerId, data.id, 'delivered');
+                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+                return;
+            }
+
+            if (data.type === 'read' && data.id) {
+                updateMessageStatus(fromPeerId, data.id, 'read');
+                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+                return;
+            }
+
+            if (data.type === 'unsend' && data.id) {
+                removeMessageFromThread(fromPeerId, data.id);
+                return;
+            }
+
+            if (data.type === 'typing') {
+                if (activeThread === fromPeerId && currentBottomTab === 'chat-room') showTyping();
+                return;
+            }
+
+            if (data.id && seenMsgIds.has(data.id)) return;
+            if (data.id) seenMsgIds.add(data.id);
+
+            const p = peers[fromPeerId];
+            if (data.id && p && p.conn && p.conn.open) {
+                try { p.conn.send({ type: 'ack', id: data.id }); } catch (e) {}
+            }
+
+            const nowTs = Date.now();
+            const isViewingThisThread = (activeThread === fromPeerId && currentBottomTab === 'chat-room' && !document.hidden);
+
+            if (data.type === 'text') {
+                hideTyping();
+                pushMessage(fromPeerId, { id: data.id, kind: 'text', sender: 'friend', text: data.text, readSent: isViewingThisThread, createdAt: nowTs });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `New message from @${fromPeerId}`, data.text, fromPeerId);
+                }
+                playPopSound();
+            } else if (data.type === 'images') {
+                hideTyping();
+                pushMessage(fromPeerId, { id: data.id, kind: 'images', sender: 'friend', images: data.images, viewOnce: data.viewOnce, opened: false, readSent: isViewingThisThread, createdAt: nowTs });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `Photo from @${fromPeerId}`, data.viewOnce ? 'Sent a View Once photo' : 'Sent photo(s)', fromPeerId);
+                }
+                playPopSound();
+            } else if (data.type === 'audio') {
+                hideTyping();
+                pushMessage(fromPeerId, { id: data.id, kind: 'audio', sender: 'friend', audio: data.audio, effect: data.effect, readSent: isViewingThisThread, createdAt: nowTs });
+                if (isViewingThisThread && p && p.conn && p.conn.open) {
+                    try { p.conn.send({ type: 'read', id: data.id }); } catch (e) {}
+                } else {
+                    triggerBrowserNotification('msg', `Voice message from @${fromPeerId}`, 'Sent a voice note', fromPeerId);
+                }
+                playPopSound();
+            }
+        }
+
+        function pushMessage(peerId, msgObj) {
+            ensureThread(peerId);
+            if (!msgObj.createdAt) msgObj.createdAt = Date.now();
+            threads[peerId].push(msgObj);
+            persistThreadsAndQueue();
+            if (activeThread === peerId && currentBottomTab === 'chat-room') {
+                renderActiveThreadMessages();
+            } else {
+                unreadCounts[peerId] = (unreadCounts[peerId] || 0) + 1;
+            }
+            renderUserListPage();
+        }
+
+        function addSystemMessage(peerId, text) {
+            ensureThread(peerId);
+            threads[peerId].push({
+                id: 'sys_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                kind: 'system', text, createdAt: Date.now()
+            });
+            persistThreadsAndQueue();
+            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+            renderUserListPage();
+        }
+
+        function getActiveConnection() {
+            if (!activeThread || !peers[activeThread]) return null;
+            const p = peers[activeThread];
+            return (p.conn && p.conn.open) ? p.conn : null;
+        }
+
+        function generateMsgId() {
+            return 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('msg-input');
+            const text = input.value.trim();
+            if (!text || !activeThread) return;
+
+            const msgId = generateMsgId();
+            const payload = { type: 'text', text, id: msgId };
+            const uiMsg = { id: msgId, kind: 'text', sender: 'you', text, status: 'pending', createdAt: Date.now() };
+            queueOrSendPayload(activeThread, payload, uiMsg);
+            input.value = '';
+            safeTrackEvent('message_sent');
+        }
+
+        function unsendMessage(msgId) {
+            const conn = getActiveConnection();
+            if (conn) {
+                try { conn.send({ type: 'unsend', id: msgId }); } catch (e) {}
+            }
+            if (activeThread && pendingQueue[activeThread]) {
+                pendingQueue[activeThread] = pendingQueue[activeThread].filter(p => p.id !== msgId);
+            }
+            removeMessageFromThread(activeThread, msgId);
+        }
+
+        function removeMessageFromThread(peerId, msgId) {
+            if (!peerId || !threads[peerId]) return;
+            threads[peerId] = (threads[peerId] || []).filter(m => m.id !== msgId);
+            persistThreadsAndQueue();
+            if (activeThread === peerId && currentBottomTab === 'chat-room') renderActiveThreadMessages();
+            renderUserListPage();
+        }
+
+        function stageFiles(input) {
+            const files = Array.from(input.files);
+            if (!files.length) return;
+            stagedImages = [];
+            const thumbsContainer = document.getElementById('staging-thumbs');
+            thumbsContainer.innerHTML = '';
+
+            let loaded = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = async e => {
+                    const compressed = await compressImageDataUrl(e.target.result, 900, 0.72);
+                    stagedImages.push(compressed);
+                    const img = document.createElement('img');
+                    img.src = compressed;
+                    thumbsContainer.appendChild(img);
+                    loaded++;
+                    if (loaded === files.length) document.getElementById('staging-bar').style.display = 'flex';
+                };
+                reader.readAsDataURL(file);
+            });
+            input.value = '';
+        }
+
+        function toggleViewOnce() {
+            isViewOnce = !isViewOnce;
+            const btn = document.getElementById('view-once-btn');
+            btn.classList.toggle('active', isViewOnce);
+            btn.innerHTML = `<span class="once-circle">1</span> View Once: ${isViewOnce ? 'ON' : 'OFF'}`;
+        }
+
+        function cancelStaging() {
+            stagedImages = [];
+            isViewOnce = false;
+            document.getElementById('staging-bar').style.display = 'none';
+            const btn = document.getElementById('view-once-btn');
+            btn.classList.remove('active');
+            btn.innerHTML = `<span class="once-circle">1</span> View Once: OFF`;
+        }
+
+        function sendStagedImages() {
+            if (!stagedImages.length || !activeThread) return;
+            const msgId = generateMsgId();
+            const imgsCopy = [...stagedImages];
+            const payload = { type: 'images', images: imgsCopy, viewOnce: isViewOnce, id: msgId };
+            const uiMsg = {
+                id: msgId, kind: 'images', sender: 'you',
+                images: imgsCopy, viewOnce: isViewOnce, opened: false, status: 'pending', createdAt: Date.now()
+            };
+            queueOrSendPayload(activeThread, payload, uiMsg);
+            safeTrackEvent('photo_shared');
+            cancelStaging();
+        }
+
+        async function startVoiceRecording() {
+            if (!activeThread) return;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedChunks = [];
+                voiceRecCancelled = false;
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                    ? 'audio/webm;codecs=opus'
+                    : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+                mediaRecorder = mimeType
+                    ? new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 32000 })
+                    : new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    clearInterval(recTimerInterval);
+                    document.getElementById('voice-recorder-bar').style.display = 'none';
+                    if (voiceRecCancelled || !recordedChunks.length) return;
+
+                    const rawBlob = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
+                    const processedDataUrl = await applyVoiceChangerEffect(rawBlob, selectedVoiceEffect);
+                    const msgId = generateMsgId();
+
+                    if (activeThread) {
+                        const payload = { type: 'audio', audio: processedDataUrl, effect: selectedVoiceEffect, id: msgId };
+                        const uiMsg = {
+                            id: msgId, kind: 'audio', sender: 'you',
+                            audio: processedDataUrl, effect: selectedVoiceEffect, status: 'pending', createdAt: Date.now()
+                        };
+                        queueOrSendPayload(activeThread, payload, uiMsg);
+                    }
+                };
+
+                mediaRecorder.start();
+                recSeconds = 0;
+                document.getElementById('rec-timer').textContent = 'Recording 0:00';
+                document.getElementById('voice-recorder-bar').style.display = 'flex';
+                recTimerInterval = setInterval(() => {
+                    recSeconds++;
+                    const m = Math.floor(recSeconds / 60);
+                    const s = String(recSeconds % 60).padStart(2, '0');
+                    document.getElementById('rec-timer').textContent = `Recording ${m}:${s}`;
+                }, 1000);
+            } catch (err) {
+                alert('Microphone permission is required for voice messages.');
+            }
+        }
+
+        function selectVoiceEffect(btn) {
+            document.querySelectorAll('#voice-effects-row .effect-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            selectedVoiceEffect = btn.dataset.effect;
+        }
+
+        function cancelVoiceRecording() {
+            voiceRecCancelled = true;
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        }
+
+        function stopAndSendVoice() {
+            voiceRecCancelled = false;
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        }
+
+        async function applyVoiceChangerEffect(blob, effect) {
+            if (effect === 'normal') return await blobToDataURL(blob);
+            try {
+                const arrayBuffer = await blob.arrayBuffer();
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                const OfflineAudioCtxClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+                const decodeCtx = new AudioContextClass();
+                const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
+
+                let rate = 1.0;
+                if (effect === 'deep') rate = 0.72;
+                if (effect === 'chipmunk') rate = 1.42;
+                if (effect === 'robot') rate = 0.96;
+
+                const targetRate = Math.min(audioBuffer.sampleRate, 22050);
+                const extraTailSec = effect === 'echo' ? 0.65 : 0;
+                const newLength = Math.max(1, Math.ceil(((audioBuffer.length / audioBuffer.sampleRate) / rate + extraTailSec) * targetRate));
+                const offlineCtx = new OfflineAudioCtxClass(1, newLength, targetRate);
+
+                const source = offlineCtx.createBufferSource();
+                source.buffer = audioBuffer;
+                source.playbackRate.value = rate;
+
+                if (effect === 'deep') {
+                    const bass = offlineCtx.createBiquadFilter();
+                    bass.type = 'lowshelf';
+                    bass.frequency.value = 260;
+                    bass.gain.value = 10;
+                    source.connect(bass);
+                    bass.connect(offlineCtx.destination);
+                } else if (effect === 'chipmunk') {
+                    const treble = offlineCtx.createBiquadFilter();
+                    treble.type = 'highshelf';
+                    treble.frequency.value = 1800;
+                    treble.gain.value = 6;
+                    source.connect(treble);
+                    treble.connect(offlineCtx.destination);
+                } else if (effect === 'robot') {
+                    const ringMod = offlineCtx.createGain();
+                    ringMod.gain.value = 0.5;
+                    const osc = offlineCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.value = 55;
+                    osc.connect(ringMod.gain);
+                    osc.start(0);
+
+                    const bp = offlineCtx.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.frequency.value = 950;
+                    bp.Q.value = 3.2;
+
+                    source.connect(ringMod);
+                    ringMod.connect(bp);
+                    bp.connect(offlineCtx.destination);
+                } else if (effect === 'echo') {
+                    const dry = offlineCtx.createGain();
+                    dry.gain.value = 0.85;
+                    const delay = offlineCtx.createDelay(1.0);
+                    delay.delayTime.value = 0.28;
+                    const feedback = offlineCtx.createGain();
+                    feedback.gain.value = 0.42;
+
+                    source.connect(dry);
+                    dry.connect(offlineCtx.destination);
+
+                    source.connect(delay);
+                    delay.connect(feedback);
+                    feedback.connect(delay);
+                    delay.connect(offlineCtx.destination);
+                } else if (effect === 'radio') {
+                    const hp = offlineCtx.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.value = 600;
+                    const lp = offlineCtx.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.value = 2800;
+                    const comp = offlineCtx.createDynamicsCompressor();
+                    comp.threshold.value = -24;
+                    comp.ratio.value = 12;
+
+                    source.connect(hp);
+                    hp.connect(lp);
+                    lp.connect(comp);
+                    comp.connect(offlineCtx.destination);
+                } else {
+                    source.connect(offlineCtx.destination);
+                }
+
+                source.start(0);
+                const renderedBuffer = await offlineCtx.startRendering();
+                return await blobToDataURL(audioBufferToWav(renderedBuffer));
+            } catch (err) {
+                return await blobToDataURL(blob);
+            }
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function audioBufferToWav(buffer) {
+            const numOfChan = buffer.numberOfChannels;
+            const length = buffer.length * numOfChan * 2 + 44;
+            const out = new ArrayBuffer(length);
+            const view = new DataView(out);
+            const channels = [];
+            let sample = 0, offset = 0, pos = 0;
+            const set16 = d => { view.setUint16(pos, d, true); pos += 2; };
+            const set32 = d => { view.setUint32(pos, d, true); pos += 4; };
+            set32(0x46464952); set32(length - 8); set32(0x45564157);
+            set32(0x20746d66); set32(16); set16(1); set16(numOfChan);
+            set32(buffer.sampleRate); set32(buffer.sampleRate * 2 * numOfChan);
+            set16(numOfChan * 2); set16(16); set32(0x61746164); set32(length - pos - 4);
+            for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
+            while (pos < length) {
+                for (let i = 0; i < numOfChan; i++) {
+                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                    view.setInt16(pos, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+                    pos += 2;
+                }
+                offset++;
+            }
+            return new Blob([out], { type: 'audio/wav' });
+        }
+
+        function sendTyping() {
+            const conn = getActiveConnection();
+            if (conn) {
+                try { conn.send({ type: 'typing' }); } catch (e) {}
+            }
+        }
+        function showTyping() {
+            const ind = document.getElementById('typing-indicator');
+            ind.style.display = 'block';
+            const box = document.getElementById('chat-box');
+            box.appendChild(ind);
+            box.scrollTop = box.scrollHeight;
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(hideTyping, 2000);
+        }
+        function hideTyping() {
+            document.getElementById('typing-indicator').style.display = 'none';
+        }
+
+        function formatDeliveryStatus(status) {
+            if (status === 'read') return '<span class="status-read">✓✓ Read</span>';
+            if (status === 'delivered') return '<span>✓✓ Delivered</span>';
+            if (status === 'sent') return '<span>✓ Sent</span>';
+            return '<span class="status-pending">🕒 Pending (retrying...)</span>';
+        }
+
+        function renderActiveThreadMessages() {
+            const box = document.getElementById('chat-box');
+            const typingEl = document.getElementById('typing-indicator');
+            box.innerHTML = '';
+            box.appendChild(typingEl);
+
+            const list = threads[activeThread] || [];
+            list.forEach(item => {
+                if (item.kind === 'system') {
+                    const div = document.createElement('div');
+                    div.className = 'msg-system';
+                    div.textContent = item.text;
+                    box.insertBefore(div, typingEl);
+                    return;
+                }
+
+                const wrapper = document.createElement('div');
+                wrapper.className = `msg-wrapper ${item.sender}`;
+                wrapper.dataset.msgId = item.id;
+
+                const row = document.createElement('div');
+                row.className = 'msg-row';
+
+                if (item.sender === 'you') {
+                    const unsendBtn = document.createElement('button');
+                    unsendBtn.className = 'unsend-btn';
+                    unsendBtn.textContent = 'Unsend';
+                    unsendBtn.onclick = () => unsendMessage(item.id);
+                    row.appendChild(unsendBtn);
+                }
+
+                const bubble = document.createElement('div');
+                bubble.className = `msg msg-${item.sender}`;
+
+                if (item.kind === 'text') {
+                    bubble.textContent = item.text;
+                } else if (item.kind === 'images') {
+                    if (item.viewOnce) {
+                        const pill = document.createElement('div');
+                        pill.className = `view-once-pill ${item.opened ? 'opened' : ''}`;
+                        pill.innerHTML = `<span class="once-circle">1</span> <span>${item.opened ? 'Opened' : (item.images.length > 1 ? item.images.length + ' View Once Photos' : 'View Once Photo')}</span>`;
+                        if (item.sender === 'friend' && !item.opened) {
+                            pill.onclick = () => {
+                                item.opened = true;
+                                persistThreadsAndQueue();
+                                openImage(item.images[0], true);
+                                renderActiveThreadMessages();
+                            };
+                        } else {
+                            pill.style.cursor = 'default';
+                        }
+                        bubble.appendChild(pill);
+                    } else {
+                        const grid = document.createElement('div');
+                        grid.className = `msg-img-grid ${item.images.length > 1 ? 'multi' : ''}`;
+                        item.images.forEach(src => {
+                            const img = document.createElement('img');
+                            img.src = src;
+                            img.onclick = () => openImage(src, false);
+                            grid.appendChild(img);
+                        });
+                        bubble.appendChild(grid);
+                    }
+                } else if (item.kind === 'audio') {
+                    const wrapAud = document.createElement('div');
+                    wrapAud.className = 'voice-bubble';
+                    const audioEl = document.createElement('audio');
+                    audioEl.controls = true;
+                    audioEl.src = item.audio;
+                    wrapAud.appendChild(audioEl);
+                    bubble.appendChild(wrapAud);
+                    if (item.effect && item.effect !== 'normal') {
+                        const tag = document.createElement('span');
+                        tag.className = 'voice-tag';
+                        tag.textContent = `Voice effect: ${item.effect}`;
+                        bubble.appendChild(tag);
+                    }
+                }
+
+                row.appendChild(bubble);
+                wrapper.appendChild(row);
+
+                if (item.sender === 'you') {
+                    const meta = document.createElement('div');
+                    meta.className = 'msg-meta';
+                    meta.innerHTML = formatDeliveryStatus(item.status || 'sent');
+                    if (item.status === 'pending') {
+                        const delBtn = document.createElement('button');
+                        delBtn.className = 'del-pending-link';
+                        delBtn.textContent = 'Delete';
+                        delBtn.onclick = () => deletePendingMessage(activeThread, item.id);
+                        meta.appendChild(delBtn);
+                    }
+                    wrapper.appendChild(meta);
+                }
+
+                box.insertBefore(wrapper, typingEl);
+            });
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function openImage(src, isOnce) {
+            document.getElementById('full-image').src = src;
+            document.getElementById('once-banner').style.display = isOnce ? 'block' : 'none';
+            document.getElementById('image-modal').style.display = 'flex';
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').style.display = 'none';
+            document.getElementById('full-image').src = '';
+        }
+
+        let sliderDragging = false;
+        let sliderStartX = 0;
+        let sliderCurrentDx = 0;
+
+        function getSlideMaxDx() {
+            const track = document.getElementById('call-slide-track');
+            const thumb = document.getElementById('call-slide-thumb');
+            return Math.max(60, (track.clientWidth - thumb.clientWidth) / 2 - 4);
+        }
+
+        function resetCallSlider() {
+            const thumb = document.getElementById('call-slide-thumb');
+            if (!thumb) return;
+            sliderDragging = false;
+            sliderCurrentDx = 0;
+            thumb.classList.remove('accept-zone', 'decline-zone');
+            thumb.style.transform = 'translateX(0px)';
+        }
+
+        (function initCallSlider() {
+            const thumb = document.getElementById('call-slide-thumb');
+            if (!thumb) return;
+
+            const onStart = (clientX) => {
+                sliderDragging = true;
+                sliderStartX = clientX;
+                sliderCurrentDx = 0;
+            };
+
+            const onMove = (clientX) => {
+                if (!sliderDragging) return;
+                const maxDx = getSlideMaxDx();
+                sliderCurrentDx = Math.max(-maxDx, Math.min(maxDx, clientX - sliderStartX));
+                thumb.style.transform = `translateX(${sliderCurrentDx}px)`;
+                thumb.classList.toggle('accept-zone', sliderCurrentDx > maxDx * 0.45);
+                thumb.classList.toggle('decline-zone', sliderCurrentDx < -maxDx * 0.45);
+            };
+
+            const onEnd = () => {
+                if (!sliderDragging) return;
+                const maxDx = getSlideMaxDx();
+                const dx = sliderCurrentDx;
+                sliderDragging = false;
+                if (dx >= maxDx * 0.7) {
+                    acceptCall();
+                } else if (dx <= -maxDx * 0.7) {
+                    declineCall();
+                } else {
+                    resetCallSlider();
+                }
+            };
+
+            thumb.addEventListener('touchstart', (e) => { onStart(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchmove', (e) => { if (sliderDragging) onMove(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', onEnd);
+
+            thumb.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX); });
+            window.addEventListener('mousemove', (e) => { if (sliderDragging) onMove(e.clientX); });
+            window.addEventListener('mouseup', onEnd);
+        })();
+
+        function setupCallScreenUI(peerName, isVideo) {
+            document.getElementById('video-section').style.display = 'flex';
+            document.getElementById('wa-call-peer-name').textContent = `@${peerName}`;
+            document.getElementById('wa-call-timer').textContent = 'Ringing...';
+            isMicMuted = false;
+            isCamOff = !isVideo;
+            document.getElementById('btn-toggle-mic').classList.remove('active-toggle');
+            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', !isVideo);
+
+            if (isVideo) {
+                document.getElementById('remote-video').style.display = 'block';
+                document.getElementById('local-video').style.display = 'block';
+                document.getElementById('wa-audio-center').style.display = 'none';
+            } else {
+                document.getElementById('remote-video').style.display = 'none';
+                document.getElementById('local-video').style.display = 'none';
+                document.getElementById('wa-audio-center').style.display = 'flex';
+                const av = document.getElementById('wa-audio-avatar');
+                if (peers[peerName] && peers[peerName].avatar) {
+                    av.innerHTML = `<img src="${peers[peerName].avatar}" alt="Peer">`;
+                } else {
+                    av.textContent = peerName.charAt(0).toUpperCase();
+                }
+            }
+        }
+
+        function startCallTimer() {
+            clearInterval(callTimerInterval);
+            callSeconds = 0;
+            document.getElementById('wa-call-timer').textContent = '00:00';
+            callTimerInterval = setInterval(() => {
+                callSeconds++;
+                const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                const s = String(callSeconds % 60).padStart(2, '0');
+                document.getElementById('wa-call-timer').textContent = `${m}:${s}`;
+            }, 1000);
+        }
+
+        async function startVoiceCall() {
+            if (!getActiveConnection()) return;
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+                setupCallScreenUI(activeThread, false);
+                activeCall = peer.call(activeThread, localStream, { metadata: { video: false } });
+                handleCall(activeCall, false);
+            } catch (err) {
+                alert('Microphone permission denied.');
+            }
+        }
+
+        async function startVideoCall() {
+            if (!getActiveConnection()) return;
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById('local-video').srcObject = localStream;
+                setupCallScreenUI(activeThread, true);
+                activeCall = peer.call(activeThread, localStream, { metadata: { video: true } });
+                handleCall(activeCall, true);
+            } catch (err) {
+                alert('Camera/Microphone permission denied.');
+            }
+        }
+
+        async function acceptCall() {
+            document.getElementById('call-modal').style.display = 'none';
+            resetCallSlider();
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: incomingCallIsVideo, audio: true });
+                if (incomingCallIsVideo) document.getElementById('local-video').srcObject = localStream;
+                setupCallScreenUI(incomingCallObj.peer, incomingCallIsVideo);
+                activeCall = incomingCallObj;
+                activeCall.answer(localStream);
+                handleCall(activeCall, incomingCallIsVideo);
+            } catch (err) {
+                alert('Media permissions required to answer.');
+            }
+        }
+
+        function declineCall() {
+            document.getElementById('call-modal').style.display = 'none';
+            resetCallSlider();
+            if (incomingCallObj) incomingCallObj.close();
+        }
+
+        function handleCall(call, isVideo) {
+            call.on('stream', stream => {
+                document.getElementById('remote-video').srcObject = stream;
+                startCallTimer();
+                if (isVideo) safeTrackEvent('video_call_started');
+            });
+            call.on('close', () => endCall());
+        }
+
+        function toggleCallMic() {
+            if (!localStream) return;
+            isMicMuted = !isMicMuted;
+            localStream.getAudioTracks().forEach(t => t.enabled = !isMicMuted);
+            document.getElementById('btn-toggle-mic').classList.toggle('active-toggle', isMicMuted);
+        }
+
+        function toggleCallCamera() {
+            if (!localStream) return;
+            const tracks = localStream.getVideoTracks();
+            if (!tracks.length) return;
+            isCamOff = !isCamOff;
+            tracks.forEach(t => t.enabled = !isCamOff);
+            document.getElementById('btn-toggle-cam').classList.toggle('active-toggle', isCamOff);
+            document.getElementById('local-video').style.opacity = isCamOff ? '0.2' : '1';
+        }
+
+        function endCall() {
+            clearInterval(callTimerInterval);
+            if (activeCall) { activeCall.close(); activeCall = null; }
+            if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+            document.getElementById('video-section').style.display = 'none';
+        }
+
+        setInterval(retryOfflinePeersEvery3s, RECONNECT_INTERVAL_MS);
+        setInterval(pruneExpiredMessages, 5000);
+
+        window.addEventListener('online', () => {
+            peerDisconnectedAt = null;
+            if (peer && !peer.destroyed && peer.disconnected) {
+                try { peer.reconnect(); } catch (e) {}
+            }
+            retryOfflinePeersEvery3s();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && activeThread && currentBottomTab === 'chat-room') {
+                markThreadMessagesRead(activeThread);
+            }
+        });
+
+        syncFullscreenMode();
+        updateNotifButtonsUI();
+        updateNotifStatusText();
+
+        (async function restoreSavedState() {
+            let savedSession = null;
+            try {
+                const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+                if (raw
