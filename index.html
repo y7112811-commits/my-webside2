@@ -1181,7 +1181,6 @@
         const DB_STORE = 'appState';
         const AUTO_DELETE_MS = 3 * 60 * 1000;
         const RECONNECT_INTERVAL_MS = 5 * 1000;
-        const OFFLINE_CYCLE_SEC = 15;
 
         let myId = '';
         let sessionToken = '';
@@ -1720,7 +1719,7 @@
         function openDirectUsernameChat(fid, openRoomNow = true) {
             ensureThread(fid);
             if (!peers[fid]) {
-                peers[fid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                peers[fid] = { conn: null, avatar: null, online: false, manualDisconnect: false };
             }
             if (openRoomNow) {
                 openChatRoom(fid);
@@ -1753,7 +1752,7 @@
         function bindPeerConnection(peerId, conn, isIncoming) {
             ensureThread(peerId);
             if (!peers[peerId]) {
-                peers[peerId] = { conn, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                peers[peerId] = { conn, avatar: null, online: false, manualDisconnect: false };
             } else {
                 peers[peerId].conn = conn;
                 peers[peerId].manualDisconnect = false;
@@ -1762,7 +1761,6 @@
             conn.on('open', () => {
                 peers[peerId].online = true;
                 peers[peerId].manualDisconnect = false;
-                peers[peerId].offlineSince = null;
                 if (myAvatarData) conn.send({ type: 'profile', avatar: myAvatarData });
                 if (!isIncoming) {
                     confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#FF4081', '#7C3AED', '#06B6D4'] });
@@ -1781,7 +1779,6 @@
             conn.on('close', () => {
                 if (peers[peerId]) {
                     peers[peerId].online = false;
-                    peers[peerId].offlineSince = Date.now();
                 }
                 clearChatOnDisconnect(peerId);
                 if (activeThread === peerId) updateHeaderUI();
@@ -1790,7 +1787,6 @@
             conn.on('error', () => {
                 if (peers[peerId]) {
                     peers[peerId].online = false;
-                    if (!peers[peerId].offlineSince) peers[peerId].offlineSince = Date.now();
                 }
                 if (activeThread === peerId) updateHeaderUI();
                 renderUserListPage();
@@ -1815,7 +1811,6 @@
             if (peers[pid]) {
                 peers[pid].online = false;
                 peers[pid].manualDisconnect = true;
-                peers[pid].offlineSince = Date.now();
                 if (peers[pid].conn) { try { peers[pid].conn.close(); } catch (e) {} }
             }
             clearChatOnDisconnect(pid);
@@ -2066,7 +2061,6 @@
                 if (p && p.manualDisconnect) return;
                 const isConnected = !!(p && p.online && p.conn && p.conn.open);
                 if (!isConnected) {
-                    if (p && !p.offlineSince) p.offlineSince = Date.now();
                     try {
                         const c = peer.connect(pid, { reliable: true });
                         bindPeerConnection(pid, c, false);
@@ -2105,8 +2099,7 @@
             if (isOnline) {
                 subEl.textContent = 'Direct P2P · Online · 3m delete';
             } else {
-                const elapsed = info && info.offlineSince ? Math.min(OFFLINE_CYCLE_SEC, Math.floor((Date.now() - info.offlineSince) / 1000)) : 0;
-                subEl.textContent = `Offline (${elapsed}s) · Retry every 5s`;
+                subEl.textContent = 'Offline · Retry every 5s';
             }
             callActions.style.display = isOnline ? 'flex' : 'none';
             dotEl.classList.toggle('offline', !isOnline);
@@ -2126,7 +2119,7 @@
             if (!data || typeof data !== 'object') return;
 
             if (data.type === 'profile' && data.avatar) {
-                if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true, manualDisconnect: false, offlineSince: null };
+                if (!peers[fromPeerId]) peers[fromPeerId] = { conn: null, avatar: null, online: true, manualDisconnect: false };
                 peers[fromPeerId].avatar = data.avatar;
                 if (activeThread === fromPeerId) updateHeaderUI();
                 renderUserListPage();
@@ -2807,7 +2800,7 @@
                 if (savedThreads.threads) {
                     Object.keys(savedThreads.threads).forEach(pid => {
                         threads[pid] = savedThreads.threads[pid];
-                        peers[pid] = { conn: null, avatar: null, online: false, manualDisconnect: false, offlineSince: Date.now() };
+                        peers[pid] = { conn: null, avatar: null, online: false, manualDisconnect: false };
                     });
                 }
                 if (savedThreads.pendingQueue) {
